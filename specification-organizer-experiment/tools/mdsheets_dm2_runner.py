@@ -67,7 +67,9 @@ from tools.mdsheets_dm2_client import (
 )
 
 DEFAULT_UNITS_PATH = EXPERIMENT_DIR / "ledger" / "units" / "mdsheets_units.json"
+DEFAULT_EXT_UNITS_PATH = EXPERIMENT_DIR / "ledger" / "units" / "mdsheets_units_ext.json"
 DEFAULT_OUTPUT_ROOT = EXPERIMENT_DIR / "results" / "mdsheets-dm2"
+DEFAULT_EXT_OUTPUT_ROOT = EXPERIMENT_DIR / "results" / "mdsheets-dm2-ext"
 DEFAULT_CORPUS_DIR = REPO_ROOT / "md_sheets"
 PROFILE_SCHEMA_PATH = (
     EXPERIMENT_DIR
@@ -75,6 +77,10 @@ PROFILE_SCHEMA_PATH = (
     / "dm2-semantic-extraction-record-v2.mdsheets.schema.json"
 )
 UNITS_SCHEMA = "chron-llm/mdsheets-units/1"
+UNITS_EXT_SCHEMA = "chron-llm/mdsheets-units-ext/1"
+UNIT_SCHEMAS = (UNITS_SCHEMA, UNITS_EXT_SCHEMA)
+P1_CORPUS_FILES = ("1-74.md", "75-99.md", "100-124.md")
+P1_GATE_STEPS = ("STEP-1a", "STEP-120")
 
 LLMCall = Callable[[str], "tuple[str, dict[str, Any], dict[str, Any]]"]
 # LLMCall contract: prompt -> (raw_output, request_payload, metadata)
@@ -112,21 +118,39 @@ def validator_schema_profile(schema_path: Path) -> Iterator[None]:
 
 def load_units(path: Path) -> dict[str, Any]:
     artifact = json.loads(path.read_text(encoding="utf-8"))
-    if artifact.get("schema") != UNITS_SCHEMA:
+    if artifact.get("schema") not in UNIT_SCHEMAS:
         raise ValueError(
-            f"units artifact schema mismatch: expected {UNITS_SCHEMA!r}, "
+            f"units artifact schema mismatch: expected one of {UNIT_SCHEMAS!r}, "
             f"got {artifact.get('schema')!r}"
         )
     return artifact
 
 
-def load_corpus(corpus_dir: Path) -> dict[str, list[str]]:
+def corpus_names(artifact: dict[str, Any]) -> tuple[str, ...]:
+    """Corpus files come from the units artifact's corpus_files freeze record
+    (both schemas carry it); the P1 three-file list is the fallback."""
+    names = [cf["file"] for cf in artifact.get("corpus_files", [])]
+    return tuple(names) if names else P1_CORPUS_FILES
+
+
+def gate_steps_for(artifact: dict[str, Any]) -> tuple[str, str]:
+    """Gate steps are deterministic from the artifact. P1 uses the recorded
+    small/large sanity chapters (STEP-1a, STEP-120). The Freeze-02 extension
+    pass takes the smallest and largest unit by n_chars (unit_id as stable
+    tie-break) — same small/large sanity intent, derived without LLM choice."""
+    if artifact.get("schema") == UNITS_EXT_SCHEMA:
+        ordered = sorted(artifact["units"], key=lambda u: (u["n_chars"], u["unit_id"]))
+        return (ordered[0]["step"], ordered[-1]["step"])
+    return P1_GATE_STEPS
+
+
+def load_corpus(corpus_dir: Path, names: tuple[str, ...] | None = None) -> dict[str, list[str]]:
     """{filename: lines with keepends}, P1 convention (CRLF-safe)."""
     return {
         name: (corpus_dir / name)
         .read_text(encoding="utf-8")
         .splitlines(keepends=True)
-        for name in ("1-74.md", "75-99.md", "100-124.md")
+        for name in (names or P1_CORPUS_FILES)
     }
 
 
@@ -422,13 +446,17 @@ def plan_units(
     return to_run, skipped
 
 
-def gate_block(root: Path, log_entries: list[dict[str, Any]]) -> dict[str, Any]:
-    """Gate: step-1a + step-120, schema-pass + semantic-pass per step."""
+def gate_block(root: Path, log_entries: list[dict[str, Any]],
+               steps: tuple[str, ...] | None = None) -> dict[str, Any]:
+    """Gate: sanity-chapter steps, schema-pass + semantic-pass per step.
+    steps defaults to the P1 pair (STEP-1a, STEP-120); the extension pass
+    derives its pair deterministically via gate_steps_for()."""
+    steps = tuple(steps) if steps else P1_GATE_STEPS
     ok_steps = {
         e["step"] for e in log_entries if e.get("status") == "OK"
     }
-    gate: dict[str, Any] = {}
-    for step in ("STEP-1a", "STEP-120"):
+    gate: dict[str, Any] = {"policy_steps": list(steps)}
+    for step in steps:
         rec = root / f"{step}.dm2.json"
         has_ok_logline = step in ok_steps
         if rec.is_file() and has_ok_logline:
@@ -454,7 +482,7 @@ def gate_block(root: Path, log_entries: list[dict[str, Any]]) -> dict[str, Any]:
             "reason": reason,
         }
     gate["all_required_pass"] = all(
-        gate[k]["status"] == "PASS" for k in ("step-1a", "step-120")
+        gate[k]["status"] == "PASS" for k in (s.lower() for s in steps)
     )
     return gate
 
@@ -465,6 +493,7 @@ def run(
     root: Path = DEFAULT_OUTPUT_ROOT,
     corpus_dir: Path = DEFAULT_CORPUS_DIR,
     steps: list[str] | None = None,
+    gate_steps: list[str] | None = None,
     limit: int | None = None,
     max_attempts: int = 2,
     llm_call: LLMCall | None = None,
@@ -473,7 +502,7 @@ def run(
 ) -> dict[str, Any]:
     root.mkdir(parents=True, exist_ok=True)
     artifact = load_units(units_path)
-    corpus = load_corpus(corpus_dir)
+    corpus = load_corpus(corpus_dir, corpus_names(artifact))
     log_path = root / "extraction_log.jsonl"
     resume = resume_state(read_log(log_path))
     to_run, skipped = plan_units(artifact, steps, limit, resume, root)
@@ -559,7 +588,8 @@ def run(
     n_ok_total = sum(1 for e in log_entries if e.get("status") == "OK")
     set_check = {
         "policy": "1unit=1record enforced per-record by identity checks; "
-        "set-level validate_semantic_extraction_set runs only on a full 127-unit pass",
+        "set-level validate_semantic_extraction_set runs only on a full "
+        f"{len(artifact['units'])}-unit pass",
         "records_present": len(list(root.glob("*.dm2.json"))),
         "units_total": len(artifact["units"]),
         "set_status": "NOT_ATTEMPTED (partial run)"
@@ -646,7 +676,8 @@ def run(
             "dry_run": dry_run,
         },
         "set_check": set_check,
-        "gate": gate_block(root, log_entries),
+        "gate": gate_block(root, log_entries,
+                           tuple(gate_steps) if gate_steps else gate_steps_for(artifact)),
         "provenance": {
             "request_raw": "work/request/<unit_id>.attempt-<n>.request.json",
             "raw_output": "work/raw/<unit_id>.attempt-<n>.raw.txt",
@@ -667,13 +698,21 @@ def run(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--units", type=Path, default=DEFAULT_UNITS_PATH)
-    parser.add_argument("--root", type=Path, default=DEFAULT_OUTPUT_ROOT)
+    parser.add_argument("--root", type=Path, default=None,
+                       help="output root; defaults to results/mdsheets-dm2 for the P1 "
+                       "artifact and results/mdsheets-dm2-ext for the Freeze-02 extension artifact")
     parser.add_argument("--corpus-dir", type=Path, default=DEFAULT_CORPUS_DIR)
     parser.add_argument(
         "--steps",
         type=lambda s: [x.strip() for x in s.split(",")],
         default=None,
         help="comma-separated unit steps, e.g. STEP-1a,STEP-120",
+    )
+    parser.add_argument(
+        "--gate-steps",
+        type=lambda s: [x.strip() for x in s.split(",")],
+        default=None,
+        help="comma-separated gate steps; default derived from the units artifact schema",
     )
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--max-attempts", type=int, default=2)
@@ -684,12 +723,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    units_path = args.units.resolve()
+    root = args.root
+    if root is None:
+        schema = load_units(units_path)["schema"]
+        root = DEFAULT_EXT_OUTPUT_ROOT if schema == UNITS_EXT_SCHEMA else DEFAULT_OUTPUT_ROOT
+    root = root.resolve()
+
     try:
         report = run(
-            units_path=args.units,
-            root=args.root,
-            corpus_dir=args.corpus_dir,
+            units_path=units_path,
+            root=root,
+            corpus_dir=args.corpus_dir.resolve(),
             steps=args.steps,
+            gate_steps=args.gate_steps,
             limit=args.limit,
             max_attempts=args.max_attempts,
             dry_run=args.dry_run,
@@ -698,7 +745,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"BACKEND BLOCKER: {exc}", file=sys.stderr)
         return 2
     print(json.dumps(report["gate"], indent=2, ensure_ascii=False))
-    print(f"status={report['status']} report={args.root / 'report.json'}")
+    print(f"status={report['status']} report={root / 'report.json'}")
     return 0 if report["status"] == "COMPLETED" else 1
 
 

@@ -12,7 +12,10 @@ report.json:
   4. evidence phrases are exact substrings of the canonical source and
      evidence lines lie inside the unit line span
   5. unresolved preservation: ledger unresolved_segments still match the
-     corpus byte-for-byte (preamble 1-74.md L1-33, OUTSIDE_H1_BOUNDARY)
+     corpus byte-for-byte (preamble 1-74.md L1-33, OUTSIDE_H1_BOUNDARY).
+     For the Freeze-02 extension artifact (schema
+     chron-llm/mdsheets-units-ext/1, ADR-006 scope extension) the contract
+     is zero unresolved segments: all chapter content is unitized.
   6. corpus layer untouched: observed_sha256 in ledger == live file digests
 
 Exit 0 iff every check passes for every unit; MISSING_EVIDENCE != PASS:
@@ -35,8 +38,10 @@ from tools.mdsheets_dm2_runner import (  # noqa: E402
     DEFAULT_CORPUS_DIR,
     DEFAULT_UNITS_PATH,
     PROFILE_SCHEMA_PATH,
+    UNITS_EXT_SCHEMA,
     UnitReconstructionError,
     canonical_from_unit,
+    corpus_names,
     load_corpus,
     load_units,
     reconstruct_unit,
@@ -60,7 +65,7 @@ def main() -> int:
 
     results = Path(args.results)
     units = load_units(Path(args.units))
-    corpus = load_corpus(Path(args.corpus))
+    corpus = load_corpus(Path(args.corpus), corpus_names(units))
 
     log_entries = [
         json.loads(l)
@@ -120,19 +125,25 @@ def main() -> int:
                 if not (u["line_start"] <= n <= u["line_end"]):
                     fail(uid, step, "evidence_line_span", str(n))
 
-    # 5. unresolved preservation
-    for seg in units.get("unresolved_segments", []):
-        lines = corpus[seg["file"]]
-        live = "".join(lines[seg["line_start"] - 1: seg["line_end"]])
-        if live != seg["text"]:
-            failures.append({"unit_id": seg["segment_id"], "step": "-",
-                             "check": "unresolved_text_mismatch"})
-        if seg.get("reason_code") != "OUTSIDE_H1_BOUNDARY":
-            failures.append({"unit_id": seg["segment_id"], "step": "-",
-                             "check": "unresolved_reason_changed"})
-    if not units.get("unresolved_segments"):
-        failures.append({"unit_id": "-", "step": "-",
-                         "check": "unresolved_segments_empty"})
+    # 5. unresolved layer (schema-dependent contract)
+    unresolved = units.get("unresolved_segments", [])
+    if units.get("schema") == UNITS_EXT_SCHEMA:
+        if unresolved:
+            failures.append({"unit_id": "-", "step": "-",
+                             "check": "unresolved_segments_nonzero_ext"})
+    else:
+        for seg in unresolved:
+            lines = corpus[seg["file"]]
+            live = "".join(lines[seg["line_start"] - 1: seg["line_end"]])
+            if live != seg["text"]:
+                failures.append({"unit_id": seg["segment_id"], "step": "-",
+                                 "check": "unresolved_text_mismatch"})
+            if seg.get("reason_code") != "OUTSIDE_H1_BOUNDARY":
+                failures.append({"unit_id": seg["segment_id"], "step": "-",
+                                 "check": "unresolved_reason_changed"})
+        if not unresolved:
+            failures.append({"unit_id": "-", "step": "-",
+                             "check": "unresolved_segments_empty"})
 
     # 6. corpus untouched vs ledger freeze record
     for cf in units["corpus_files"]:

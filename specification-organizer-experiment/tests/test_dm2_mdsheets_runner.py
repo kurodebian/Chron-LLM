@@ -21,12 +21,17 @@ from tools.dm2_extraction import build_dm2_prompt
 from tools.mdsheets_dm2_client import sha256_text
 from tools.mdsheets_dm2_runner import (
     DEFAULT_CORPUS_DIR,
+    DEFAULT_EXT_UNITS_PATH,
     DEFAULT_UNITS_PATH,
+    P1_GATE_STEPS,
     PROFILE_SCHEMA_PATH,
+    UNITS_EXT_SCHEMA,
     UnitReconstructionError,
     canonical_from_unit,
+    corpus_names,
     extract_one_unit,
     gate_block,
+    gate_steps_for,
     load_corpus,
     load_units,
     reconstruct_unit,
@@ -475,3 +480,58 @@ def test_transport_error_logged_and_run_continues(tmp_path):
     )
     assert report2["run"]["skipped_resume"] == ["mdsu0002"]
     assert report2["run"]["ok_this_run"] == ["mdsu0001"]
+
+
+# ---------------- Freeze-02 extension artifact (ADR-006 scope extension)
+
+EXT_ARTIFACT = load_units(DEFAULT_EXT_UNITS_PATH)
+EXT_CORPUS = load_corpus(DEFAULT_CORPUS_DIR, corpus_names(EXT_ARTIFACT))
+
+
+def test_ext_artifact_contract():
+    assert EXT_ARTIFACT["schema"] == UNITS_EXT_SCHEMA
+    assert EXT_ARTIFACT["n_units"] == 99
+    assert EXT_ARTIFACT["units"][0]["unit_id"] == "mdsu0128"
+    assert EXT_ARTIFACT["units"][-1]["unit_id"] == "mdsu0226"
+    assert [u["seq"] for u in EXT_ARTIFACT["units"]] == list(range(128, 227))
+    assert EXT_ARTIFACT["unresolved_segments"] == []
+    assert [cf["file"] for cf in EXT_ARTIFACT["corpus_files"]] == [
+        "125-149.md", "150-174.md", "175-199.md", "200-218.md",
+    ]
+
+
+def test_ext_all_units_reconstruct():
+    # reconstruct_unit raises on any sha/anchor mismatch
+    for unit in EXT_ARTIFACT["units"]:
+        reconstruct_unit(unit, EXT_CORPUS)
+
+
+def test_ext_gate_steps_deterministic():
+    ordered = sorted(EXT_ARTIFACT["units"], key=lambda u: (u["n_chars"], u["unit_id"]))
+    assert gate_steps_for(EXT_ARTIFACT) == (ordered[0]["step"], ordered[-1]["step"])
+    assert gate_steps_for(EXT_ARTIFACT) == ("STEP-161a", "STEP-148")
+    assert gate_steps_for(ARTIFACT) == P1_GATE_STEPS
+
+
+def test_ext_run_gate_and_resume(tmp_path):
+    root = tmp_path / "dm2-ext"
+    report = run(units_path=DEFAULT_EXT_UNITS_PATH, root=root,
+                 steps=["STEP-161a", "STEP-148"], llm_call=fake_llm())
+    assert report["gate"]["all_required_pass"] is True
+    assert report["gate"]["policy_steps"] == ["STEP-161a", "STEP-148"]
+    assert report["status"] == "COMPLETED"
+    assert report["set_check"]["set_status"] == "NOT_ATTEMPTED (partial run)"
+    assert len(list(root.glob("*.dm2.json"))) == 2
+    report2 = run(units_path=DEFAULT_EXT_UNITS_PATH, root=root, llm_call=fake_llm())
+    assert sorted(report2["run"]["skipped_resume"]) == ["mdsu0151", "mdsu0166"]
+    assert len(report2["run"]["planned_this_run"]) == 97
+    assert len(list(root.glob("*.dm2.json"))) == 99
+
+
+def test_ext_dry_run_full(tmp_path):
+    report = run(units_path=DEFAULT_EXT_UNITS_PATH, root=tmp_path / "dry",
+                 llm_call=fake_llm(), dry_run=True)
+    assert len(report["run"]["planned_this_run"]) == 99
+    assert report["run"]["skipped_resume"] == []
+    assert report["unit_source"]["reconstruction_errors"] == []
+    assert report["gate"]["all_required_pass"] is False
