@@ -1,0 +1,229 @@
+{
+ "schema_version": "chron-llm/sip-reuse-matrix/1",
+ "generated_at": "2026-11-24",
+ "platform": "chron-llm-specification-intelligence-platform v1 (commit 80f685b, tag sip-v1)",
+ "corpora": [
+  "A_STEP-219+",
+  "B_Chron-OS_Runtime_Spec",
+  "C_Unrelated_Technical_Spec",
+  "D_Governance_Documents",
+  "E_Regulatory_Documents"
+ ],
+ "stages": {
+  "DM1": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM2": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM3": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM4": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM4B": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM4C": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM5": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "SUPPORTED",
+   "C_Unrelated_Technical_Spec": "SUPPORTED",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "SUPPORTED"
+  },
+  "DM6": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "SUPPORTED",
+   "C_Unrelated_Technical_Spec": "SUPPORTED",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "SUPPORTED"
+  },
+  "DM7": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM8": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM9": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM10": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "SUPPORTED",
+   "C_Unrelated_Technical_Spec": "SUPPORTED",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "SUPPORTED"
+  },
+  "DM11": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "SUPPORTED",
+   "C_Unrelated_Technical_Spec": "SUPPORTED",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "SUPPORTED"
+  },
+  "DM12": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM13": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM14A": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM15": {
+   "A_STEP-219+": "SUPPORTED",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "SUPPORTED",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM15B": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM16": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM17": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM18": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM19": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM20": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "NOT_SUPPORTED",
+   "C_Unrelated_Technical_Spec": "NOT_SUPPORTED",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  },
+  "DM21": {
+   "A_STEP-219+": "PARTIAL",
+   "B_Chron-OS_Runtime_Spec": "PARTIAL",
+   "C_Unrelated_Technical_Spec": "PARTIAL",
+   "D_Governance_Documents": "PARTIAL",
+   "E_Regulatory_Documents": "PARTIAL"
+  }
+ },
+ "stability": {
+  "DM1": "CORPUS_SPECIFIC",
+  "DM2": "EXPERIMENTAL",
+  "DM3": "CONDITIONAL",
+  "DM4": "CONDITIONAL",
+  "DM4B": "CONDITIONAL",
+  "DM4C": "CONDITIONAL",
+  "DM5": "STABLE",
+  "DM6": "STABLE",
+  "DM7": "CONDITIONAL",
+  "DM8": "CONDITIONAL",
+  "DM9": "CONDITIONAL",
+  "DM10": "STABLE",
+  "DM11": "STABLE",
+  "DM12": "CORPUS_SPECIFIC",
+  "DM13": "CORPUS_SPECIFIC",
+  "DM14A": "CORPUS_SPECIFIC",
+  "DM15": "CONDITIONAL",
+  "DM15B": "CORPUS_SPECIFIC",
+  "DM16": "CORPUS_SPECIFIC",
+  "DM17": "CORPUS_SPECIFIC",
+  "DM18": "CORPUS_SPECIFIC",
+  "DM19": "CORPUS_SPECIFIC",
+  "DM20": "CORPUS_SPECIFIC",
+  "DM21": "CORPUS_SPECIFIC"
+ },
+ "automation": {
+  "full": 4,
+  "partial": 14,
+  "manual": 6,
+  "fully_automatable_pct": 16.7,
+  "automatable_with_config_pct": 75.0
+ },
+ "human_dependency_stages": [
+  "DM2",
+  "DM4B",
+  "DM6",
+  "DM7",
+  "DM9",
+  "DM12",
+  "DM13",
+  "DM14A",
+  "DM16",
+  "DM17",
+  "DM18",
+  "DM19"
+ ]
+}

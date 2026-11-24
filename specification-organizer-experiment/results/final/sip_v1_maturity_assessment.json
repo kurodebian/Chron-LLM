@@ -1,0 +1,39 @@
+{
+ "schema_version": "chron-llm/sip-maturity-assessment/1",
+ "generated_at": "2026-11-24",
+ "maturity": {
+  "classification": "Experimental Platform",
+  "justification": [
+   "stage mix: {'CORPUS_SPECIFIC': 11, 'EXPERIMENTAL': 1, 'CONDITIONAL': 8, 'STABLE': 4}",
+   "proven on exactly one corpus (STEP-1..218 md_sheets); corpus-locked assertions in DM21 freeze",
+   "Stage A-C tools reusable with configuration (unit adapter + lexicon tables)",
+   "Stage D-E tools embed authored enumerations and verbatim corpus anchors — not reusable without re-authoring",
+   "DM2 extraction depends on external inference backend whose model identity provenance is unverified client-side",
+   "evidence-only discipline enforced (no inference markers honored in all tools), so platform never fabricates closure; automation cannot close authority gaps"
+  ],
+  "not_operational_because": "no corpus-adapter abstraction; corpus-specific literals in 11 of 22 stage tools; freeze manifest asserts corpus-locked metrics"
+ },
+ "reuse_readiness": {
+  "same_corpus_extension_STEP_219_plus": "READY (Stage A-C supported; Stage D-E partial — anchors must be re-derived when policy-bearing units appear)",
+  "unrelated_corpus": "NOT_READY (DM9+ requires governance semantics; DM12-DM20 authored to this corpus)"
+ },
+ "q1_step219_immediately": "yes-with-config: DM1/DM2 run on STEP-219+ units after unitizer extension (already proven by STEP-125..218 extension run); Stage D/E only fire on corpus-specific policy anchors",
+ "q2_unrelated_corpus": "partial only through DM1-DM11; DM9 onward NOT_SUPPORTED without governance semantics",
+ "q3_greatest_risk": "silent vocabulary coupling: DM7/DM8/DM9 lexicon tables tuned to this corpus's Japanese/English governance tokens; on another corpus they produce empty or mis-classified inventories without raising errors (evidence-only gates suppress failure)",
+ "q4_irreducible_human_activities": [
+  "constitution ratification (adopting authority act — DM18: 0 ratification tokens in corpus)",
+  "closure-clause adoption (3 DM17 clauses)",
+  "definition of undefined authorities (24 A6 entities, DM9)",
+  "adjudication of ambiguous predicates (2, DM6) and unresolved actors (DM4B)",
+  "DM2 extraction review and server-side model identity attestation"
+ ],
+ "q5_maturity": "Experimental Platform",
+ "q6_sip_v2_minimum": [
+  "corpus adapter abstraction: input reader + per-corpus lexicon/taxonomy config files, replacing embedded tables",
+  "parameterized DM15B/DM16/DM17: policy-unit anchor selectable per corpus instead of STEP-45 literals",
+  "DM18 subject enumeration derived from DM8/DM9 artifacts instead of authored lists",
+  "DM21 freeze asserts from manifest-generated values, not hard-coded corpus metrics",
+  "model identity provenance enforced from server response (memory fact: backend serves iq2_xs regardless of requested model)",
+  "coverage warnings: empty/mis-classified inventory detection so vocabulary mismatch fails loudly"
+ ]
+}
