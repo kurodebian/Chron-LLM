@@ -1,0 +1,37 @@
+{
+  "unit_id": "mdsu0205",
+  "line_start": 20208,
+  "line_end": 21041,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "規範契約を定義する",
+      "検証対象は実行開始時に固定し、検証中に入力を差し替えない。",
+      "validation_id: REQUIRED",
+      "必須入力の欠落は無条件 PASS を許可しない。",
+      "`UNKNOWN`、`INDETERMINATE`、`NOT_EVALUATED` を PASS に変換しない。",
+      "Validator PASS は Adoption・Global Acceptance・Freeze を自動成立させない。",
+      "これらを一つの PASS に集約して、未解決の不明点や未評価範囲を隠してはならない。"
+    ],
+    "lines": [
+      20237,
+      20299,
+      20302,
+      20814,
+      20829,
+      20832,
+      21013
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

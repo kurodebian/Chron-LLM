@@ -1,0 +1,23 @@
+{
+  "unit_id": "mdsu0190",
+  "line_start": 7099,
+  "line_end": 7976,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本 STEP では、STEP-182 の Cross-System Provenance・Tamper-Evident Audit Chain・Evidence Correlation・Audit Completeness を前提として、監査ポリシーのバージョン固定、Trust Root の統治、鍵のローテーションと失効、過去時点の署名検証、長期保存証拠の有効性評価を規範化する。"
+    ],
+    "lines": [7101]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "other",
+    "semantic_strength": "weak",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

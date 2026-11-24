@@ -1,0 +1,3930 @@
+{
+  "schema_version": "chron-llm/dm4c-invariant-clusters/1",
+  "cluster_count": 264,
+  "clusters": [
+    {
+      "cluster_id": "CL-001",
+      "subject": "Acceptance",
+      "invariant_ids": [
+        "DM4C-00015",
+        "DM4C-00088",
+        "DM4C-00089"
+      ],
+      "invariant_count": 3,
+      "classes": {
+        "I3 Authority": 3
+      },
+      "source_steps": [
+        "STEP-217",
+        "STEP-57"
+      ]
+    },
+    {
+      "cluster_id": "CL-002",
+      "subject": "ACCEPTANCE_SUSPENDED",
+      "invariant_ids": [
+        "DM4C-00001"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-115"
+      ]
+    },
+    {
+      "cluster_id": "CL-003",
+      "subject": "ACCEPTED",
+      "invariant_ids": [
+        "DM4C-00003",
+        "DM4C-00004"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-130",
+        "STEP-134"
+      ]
+    },
+    {
+      "cluster_id": "CL-004",
+      "subject": "ACCEPTED_FOR_SCOPE",
+      "invariant_ids": [
+        "DM4C-00002"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-50"
+      ]
+    },
+    {
+      "cluster_id": "CL-005",
+      "subject": "ACCEPTED_WITH_EXPLICIT_LIMITATIONS",
+      "invariant_ids": [
+        "DM4C-00076"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-79"
+      ]
+    },
+    {
+      "cluster_id": "CL-006",
+      "subject": "ADJUDICATION",
+      "invariant_ids": [
+        "DM4C-00005"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-177"
+      ]
+    },
+    {
+      "cluster_id": "CL-007",
+      "subject": "ADJUDICATOR",
+      "invariant_ids": [
+        "DM4C-00006"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-185"
+      ]
+    },
+    {
+      "cluster_id": "CL-008",
+      "subject": "ADL-INV-01",
+      "invariant_ids": [
+        "DM4C-00134"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-122"
+      ]
+    },
+    {
+      "cluster_id": "CL-009",
+      "subject": "ADL-OPEN-02",
+      "invariant_ids": [
+        "DM4C-00090",
+        "DM4C-00135"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-122",
+        "STEP-65"
+      ]
+    },
+    {
+      "cluster_id": "CL-010",
+      "subject": "ADL-T-12",
+      "invariant_ids": [
+        "DM4C-00136"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-65"
+      ]
+    },
+    {
+      "cluster_id": "CL-011",
+      "subject": "ADV-03",
+      "invariant_ids": [
+        "DM4C-00137"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-43"
+      ]
+    },
+    {
+      "cluster_id": "CL-012",
+      "subject": "AG-155-019",
+      "invariant_ids": [
+        "DM4C-00188"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-155b"
+      ]
+    },
+    {
+      "cluster_id": "CL-013",
+      "subject": "AG-168-08",
+      "invariant_ids": [
+        "DM4C-00189"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-168"
+      ]
+    },
+    {
+      "cluster_id": "CL-014",
+      "subject": "AG-177-02",
+      "invariant_ids": [
+        "DM4C-00190"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-177"
+      ]
+    },
+    {
+      "cluster_id": "CL-015",
+      "subject": "AOI-OPEN-18",
+      "invariant_ids": [
+        "DM4C-00191"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-110"
+      ]
+    },
+    {
+      "cluster_id": "CL-016",
+      "subject": "API",
+      "invariant_ids": [
+        "DM4C-00358"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-192"
+      ]
+    },
+    {
+      "cluster_id": "CL-017",
+      "subject": "APPROVED",
+      "invariant_ids": [
+        "DM4C-00007"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-84"
+      ]
+    },
+    {
+      "cluster_id": "CL-018",
+      "subject": "ATF-OPEN-05",
+      "invariant_ids": [
+        "DM4C-00138"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-112"
+      ]
+    },
+    {
+      "cluster_id": "CL-019",
+      "subject": "ATOMIC_SCOPE",
+      "invariant_ids": [
+        "DM4C-00348"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-211"
+      ]
+    },
+    {
+      "cluster_id": "CL-020",
+      "subject": "Attempt",
+      "invariant_ids": [
+        "DM4C-00072"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-203"
+      ]
+    },
+    {
+      "cluster_id": "CL-021",
+      "subject": "Audit",
+      "invariant_ids": [
+        "DM4C-00335"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-35"
+      ]
+    },
+    {
+      "cluster_id": "CL-022",
+      "subject": "Authority",
+      "invariant_ids": [
+        "DM4C-00062",
+        "DM4C-00091",
+        "DM4C-00092",
+        "DM4C-00093",
+        "DM4C-00094",
+        "DM4C-00142",
+        "DM4C-00192",
+        "DM4C-00193"
+      ],
+      "invariant_count": 8,
+      "classes": {
+        "I3 Authority": 8
+      },
+      "source_steps": [
+        "STEP-124",
+        "STEP-162b",
+        "STEP-198",
+        "STEP-51",
+        "STEP-57",
+        "STEP-58",
+        "STEP-60"
+      ]
+    },
+    {
+      "cluster_id": "CL-023",
+      "subject": "AUTHORITY_GAP",
+      "invariant_ids": [
+        "DM4C-00008"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-108"
+      ]
+    },
+    {
+      "cluster_id": "CL-024",
+      "subject": "authority_matrix.md",
+      "invariant_ids": [
+        "DM4C-00139"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-160",
+        "STEP-161b"
+      ]
+    },
+    {
+      "cluster_id": "CL-025",
+      "subject": "authority_ref",
+      "invariant_ids": [
+        "DM4C-00140"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-26"
+      ]
+    },
+    {
+      "cluster_id": "CL-026",
+      "subject": "AUTHORITY_VALIDATOR",
+      "invariant_ids": [
+        "DM4C-00141"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-85"
+      ]
+    },
+    {
+      "cluster_id": "CL-027",
+      "subject": "Authorization",
+      "invariant_ids": [
+        "DM4C-00016",
+        "DM4C-00194"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-142",
+        "STEP-61"
+      ]
+    },
+    {
+      "cluster_id": "CL-028",
+      "subject": "Authorized",
+      "invariant_ids": [
+        "DM4C-00195"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-164"
+      ]
+    },
+    {
+      "cluster_id": "CL-029",
+      "subject": "Bootstrap",
+      "invariant_ids": [
+        "DM4C-00017"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-197"
+      ]
+    },
+    {
+      "cluster_id": "CL-030",
+      "subject": "Canonical",
+      "invariant_ids": [
+        "DM4C-00018",
+        "DM4C-00307",
+        "DM4C-00343",
+        "DM4C-00349",
+        "DM4C-00371"
+      ],
+      "invariant_count": 5,
+      "classes": {
+        "I3 Authority": 2,
+        "I4 Safety": 3
+      },
+      "source_steps": [
+        "STEP-102",
+        "STEP-115",
+        "STEP-118",
+        "STEP-170",
+        "STEP-208"
+      ]
+    },
+    {
+      "cluster_id": "CL-031",
+      "subject": "Capability",
+      "invariant_ids": [
+        "DM4C-00037",
+        "DM4C-00095",
+        "DM4C-00274",
+        "DM4C-00294"
+      ],
+      "invariant_count": 4,
+      "classes": {
+        "I3 Authority": 4
+      },
+      "source_steps": [
+        "STEP-125",
+        "STEP-42"
+      ]
+    },
+    {
+      "cluster_id": "CL-032",
+      "subject": "CCC-ART-03",
+      "invariant_ids": [
+        "DM4C-00143"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-143"
+      ]
+    },
+    {
+      "cluster_id": "CL-033",
+      "subject": "CCC-GATE-E",
+      "invariant_ids": [
+        "DM4C-00144"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-143"
+      ]
+    },
+    {
+      "cluster_id": "CL-034",
+      "subject": "CCI-OPEN-08",
+      "invariant_ids": [
+        "DM4C-00145"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-142"
+      ]
+    },
+    {
+      "cluster_id": "CL-035",
+      "subject": "CCI-OPEN-11",
+      "invariant_ids": [
+        "DM4C-00146"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-142"
+      ]
+    },
+    {
+      "cluster_id": "CL-036",
+      "subject": "CCV-OPEN-01",
+      "invariant_ids": [
+        "DM4C-00196"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-88"
+      ]
+    },
+    {
+      "cluster_id": "CL-037",
+      "subject": "Certificate",
+      "invariant_ids": [
+        "DM4C-00019",
+        "DM4C-00357"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-140",
+        "STEP-142"
+      ]
+    },
+    {
+      "cluster_id": "CL-038",
+      "subject": "CERTIFIED",
+      "invariant_ids": [
+        "DM4C-00197"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-160"
+      ]
+    },
+    {
+      "cluster_id": "CL-039",
+      "subject": "Chron-LLM",
+      "invariant_ids": [
+        "DM4C-00035"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-182"
+      ]
+    },
+    {
+      "cluster_id": "CL-040",
+      "subject": "Closure",
+      "invariant_ids": [
+        "DM4C-00096"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-209"
+      ]
+    },
+    {
+      "cluster_id": "CL-041",
+      "subject": "CLOSURE_CANDIDATE",
+      "invariant_ids": [
+        "DM4C-00147"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-162b"
+      ]
+    },
+    {
+      "cluster_id": "CL-042",
+      "subject": "Commit",
+      "invariant_ids": [
+        "DM4C-00020",
+        "DM4C-00046",
+        "DM4C-00047",
+        "DM4C-00070",
+        "DM4C-00285",
+        "DM4C-00320"
+      ],
+      "invariant_count": 6,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 2,
+        "I5 Provenance": 2,
+        "I7 Determinism": 1
+      },
+      "source_steps": [
+        "STEP-118",
+        "STEP-138",
+        "STEP-153",
+        "STEP-192",
+        "STEP-28",
+        "STEP-39"
+      ]
+    },
+    {
+      "cluster_id": "CL-043",
+      "subject": "COMPLETE_WITH_LIMITATIONS",
+      "invariant_ids": [
+        "DM4C-00077"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-86"
+      ]
+    },
+    {
+      "cluster_id": "CL-044",
+      "subject": "CON-T-17",
+      "invariant_ids": [
+        "DM4C-00148"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-39"
+      ]
+    },
+    {
+      "cluster_id": "CL-045",
+      "subject": "Consumer",
+      "invariant_ids": [
+        "DM4C-00021",
+        "DM4C-00022",
+        "DM4C-00097",
+        "DM4C-00297",
+        "DM4C-00303"
+      ],
+      "invariant_count": 5,
+      "classes": {
+        "I3 Authority": 2,
+        "I4 Safety": 2,
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-136",
+        "STEP-141",
+        "STEP-142",
+        "STEP-153",
+        "STEP-177"
+      ]
+    },
+    {
+      "cluster_id": "CL-046",
+      "subject": "Contract",
+      "invariant_ids": [
+        "DM4C-00098"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-197"
+      ]
+    },
+    {
+      "cluster_id": "CL-047",
+      "subject": "CONVERGED_WITH_CONSTRAINTS",
+      "invariant_ids": [
+        "DM4C-00078"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-143"
+      ]
+    },
+    {
+      "cluster_id": "CL-048",
+      "subject": "Coverage",
+      "invariant_ids": [
+        "DM4C-00198"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-115"
+      ]
+    },
+    {
+      "cluster_id": "CL-049",
+      "subject": "CPD-OPEN-03",
+      "invariant_ids": [
+        "DM4C-00149"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-141"
+      ]
+    },
+    {
+      "cluster_id": "CL-050",
+      "subject": "CPG-INV-11",
+      "invariant_ids": [
+        "DM4C-00099"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-114"
+      ]
+    },
+    {
+      "cluster_id": "CL-051",
+      "subject": "CPG-T-11",
+      "invariant_ids": [
+        "DM4C-00150"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-114"
+      ]
+    },
+    {
+      "cluster_id": "CL-052",
+      "subject": "CRO-OPEN-07",
+      "invariant_ids": [
+        "DM4C-00100"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-62"
+      ]
+    },
+    {
+      "cluster_id": "CL-053",
+      "subject": "CRP-INV-08",
+      "invariant_ids": [
+        "DM4C-00151"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-127"
+      ]
+    },
+    {
+      "cluster_id": "CL-054",
+      "subject": "CRP-OPEN-01",
+      "invariant_ids": [
+        "DM4C-00152"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-127"
+      ]
+    },
+    {
+      "cluster_id": "CL-055",
+      "subject": "CRP-OPEN-02",
+      "invariant_ids": [
+        "DM4C-00153"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-127"
+      ]
+    },
+    {
+      "cluster_id": "CL-056",
+      "subject": "CRP-T-06",
+      "invariant_ids": [
+        "DM4C-00154"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-127"
+      ]
+    },
+    {
+      "cluster_id": "CL-057",
+      "subject": "D11",
+      "invariant_ids": [
+        "DM4C-00199"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-167"
+      ]
+    },
+    {
+      "cluster_id": "CL-058",
+      "subject": "DEFERRED_WITH_AUTHORITY",
+      "invariant_ids": [
+        "DM4C-00079"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-54"
+      ]
+    },
+    {
+      "cluster_id": "CL-059",
+      "subject": "Delegation",
+      "invariant_ids": [
+        "DM4C-00101"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-42"
+      ]
+    },
+    {
+      "cluster_id": "CL-060",
+      "subject": "DELETION_AUTHORIZED",
+      "invariant_ids": [
+        "DM4C-00009"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-180"
+      ]
+    },
+    {
+      "cluster_id": "CL-061",
+      "subject": "Digest",
+      "invariant_ids": [
+        "DM4C-00052",
+        "DM4C-00102"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-112",
+        "STEP-124"
+      ]
+    },
+    {
+      "cluster_id": "CL-062",
+      "subject": "DIP-OPEN-06",
+      "invariant_ids": [
+        "DM4C-00155"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-84"
+      ]
+    },
+    {
+      "cluster_id": "CL-063",
+      "subject": "DLC-T-01",
+      "invariant_ids": [
+        "DM4C-00200"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-81"
+      ]
+    },
+    {
+      "cluster_id": "CL-064",
+      "subject": "DMS-OPEN-11",
+      "invariant_ids": [
+        "DM4C-00201"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-75"
+      ]
+    },
+    {
+      "cluster_id": "CL-065",
+      "subject": "DMS-OPEN-16",
+      "invariant_ids": [
+        "DM4C-00202"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-75"
+      ]
+    },
+    {
+      "cluster_id": "CL-066",
+      "subject": "DR-09_AUTHORITY_DRIFT",
+      "invariant_ids": [
+        "DM4C-00156"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-118"
+      ]
+    },
+    {
+      "cluster_id": "CL-067",
+      "subject": "DRA-OPEN-14",
+      "invariant_ids": [
+        "DM4C-00203"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-79"
+      ]
+    },
+    {
+      "cluster_id": "CL-068",
+      "subject": "EAL-G-D",
+      "invariant_ids": [
+        "DM4C-00157"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-125"
+      ]
+    },
+    {
+      "cluster_id": "CL-069",
+      "subject": "EAL-INV-04",
+      "invariant_ids": [
+        "DM4C-00158"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-125"
+      ]
+    },
+    {
+      "cluster_id": "CL-070",
+      "subject": "EAL-OPEN-03",
+      "invariant_ids": [
+        "DM4C-00159"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-125"
+      ]
+    },
+    {
+      "cluster_id": "CL-071",
+      "subject": "ECL-OPEN-11",
+      "invariant_ids": [
+        "DM4C-00160"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-86"
+      ]
+    },
+    {
+      "cluster_id": "CL-072",
+      "subject": "ECL-OPEN-15",
+      "invariant_ids": [
+        "DM4C-00161"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-86"
+      ]
+    },
+    {
+      "cluster_id": "CL-073",
+      "subject": "EVA-T-03",
+      "invariant_ids": [
+        "DM4C-00162"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-57"
+      ]
+    },
+    {
+      "cluster_id": "CL-074",
+      "subject": "EVENT_EMITTED",
+      "invariant_ids": [
+        "DM4C-00284"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-213"
+      ]
+    },
+    {
+      "cluster_id": "CL-075",
+      "subject": "Exception",
+      "invariant_ids": [
+        "DM4C-00204"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-114"
+      ]
+    },
+    {
+      "cluster_id": "CL-076",
+      "subject": "exception_policy_ref",
+      "invariant_ids": [
+        "DM4C-00080"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-61"
+      ]
+    },
+    {
+      "cluster_id": "CL-077",
+      "subject": "EXCLUSIVE",
+      "invariant_ids": [
+        "DM4C-00163"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-181"
+      ]
+    },
+    {
+      "cluster_id": "CL-078",
+      "subject": "Execution",
+      "invariant_ids": [
+        "DM4C-00325"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-128"
+      ]
+    },
+    {
+      "cluster_id": "CL-079",
+      "subject": "expected_inventory_ref",
+      "invariant_ids": [
+        "DM4C-00081"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-172"
+      ]
+    },
+    {
+      "cluster_id": "CL-080",
+      "subject": "Fail-Safe",
+      "invariant_ids": [
+        "DM4C-00306"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-156"
+      ]
+    },
+    {
+      "cluster_id": "CL-081",
+      "subject": "FAILED",
+      "invariant_ids": [
+        "DM4C-00316"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-128"
+      ]
+    },
+    {
+      "cluster_id": "CL-082",
+      "subject": "Fence",
+      "invariant_ids": [
+        "DM4C-00103"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-130"
+      ]
+    },
+    {
+      "cluster_id": "CL-083",
+      "subject": "Fencing",
+      "invariant_ids": [
+        "DM4C-00282",
+        "DM4C-00344"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-152",
+        "STEP-75"
+      ]
+    },
+    {
+      "cluster_id": "CL-084",
+      "subject": "Finding",
+      "invariant_ids": [
+        "DM4C-00040"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-153"
+      ]
+    },
+    {
+      "cluster_id": "CL-085",
+      "subject": "FLC-T-06",
+      "invariant_ids": [
+        "DM4C-00164"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-55"
+      ]
+    },
+    {
+      "cluster_id": "CL-086",
+      "subject": "Fleet",
+      "invariant_ids": [
+        "DM4C-00023"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-186"
+      ]
+    },
+    {
+      "cluster_id": "CL-087",
+      "subject": "G-159-020",
+      "invariant_ids": [
+        "DM4C-00205"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-159"
+      ]
+    },
+    {
+      "cluster_id": "CL-088",
+      "subject": "G-164-20",
+      "invariant_ids": [
+        "DM4C-00206"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-164"
+      ]
+    },
+    {
+      "cluster_id": "CL-089",
+      "subject": "G-B",
+      "invariant_ids": [
+        "DM4C-00024"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-124"
+      ]
+    },
+    {
+      "cluster_id": "CL-090",
+      "subject": "GOV-T-02",
+      "invariant_ids": [
+        "DM4C-00165"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-45"
+      ]
+    },
+    {
+      "cluster_id": "CL-091",
+      "subject": "Governance",
+      "invariant_ids": [
+        "DM4C-00370"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-113"
+      ]
+    },
+    {
+      "cluster_id": "CL-092",
+      "subject": "History",
+      "invariant_ids": [
+        "DM4C-00063"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-81"
+      ]
+    },
+    {
+      "cluster_id": "CL-093",
+      "subject": "ID",
+      "invariant_ids": [
+        "DM4C-00283"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I7 Determinism": 1
+      },
+      "source_steps": [
+        "STEP-204"
+      ]
+    },
+    {
+      "cluster_id": "CL-094",
+      "subject": "idempotency_key",
+      "invariant_ids": [
+        "DM4C-00082"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-146"
+      ]
+    },
+    {
+      "cluster_id": "CL-095",
+      "subject": "Identity",
+      "invariant_ids": [
+        "DM4C-00104"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-42"
+      ]
+    },
+    {
+      "cluster_id": "CL-096",
+      "subject": "Incident",
+      "invariant_ids": [
+        "DM4C-00105",
+        "DM4C-00106"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-214",
+        "STEP-44"
+      ]
+    },
+    {
+      "cluster_id": "CL-097",
+      "subject": "INV-160-19",
+      "invariant_ids": [
+        "DM4C-00207"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-160"
+      ]
+    },
+    {
+      "cluster_id": "CL-098",
+      "subject": "INV-169-06",
+      "invariant_ids": [
+        "DM4C-00208"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-169"
+      ]
+    },
+    {
+      "cluster_id": "CL-099",
+      "subject": "IRC-G-R",
+      "invariant_ids": [
+        "DM4C-00068"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-128"
+      ]
+    },
+    {
+      "cluster_id": "CL-100",
+      "subject": "IRC-OPEN-13",
+      "invariant_ids": [
+        "DM4C-00166"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-128"
+      ]
+    },
+    {
+      "cluster_id": "CL-101",
+      "subject": "Issuance",
+      "invariant_ids": [
+        "DM4C-00209"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-161b"
+      ]
+    },
+    {
+      "cluster_id": "CL-102",
+      "subject": "ISSUED_BY",
+      "invariant_ids": [
+        "DM4C-00167"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-162b"
+      ]
+    },
+    {
+      "cluster_id": "CL-103",
+      "subject": "Issuer",
+      "invariant_ids": [
+        "DM4C-00210"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-142"
+      ]
+    },
+    {
+      "cluster_id": "CL-104",
+      "subject": "IV-DECISION",
+      "invariant_ids": [
+        "DM4C-00168"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-208"
+      ]
+    },
+    {
+      "cluster_id": "CL-105",
+      "subject": "Kernel",
+      "invariant_ids": [
+        "DM4C-00025",
+        "DM4C-00026",
+        "DM4C-00107",
+        "DM4C-00108",
+        "DM4C-00211",
+        "DM4C-00212",
+        "DM4C-00213",
+        "DM4C-00214",
+        "DM4C-00215",
+        "DM4C-00304"
+      ],
+      "invariant_count": 10,
+      "classes": {
+        "I3 Authority": 10
+      },
+      "source_steps": [
+        "STEP-121",
+        "STEP-122",
+        "STEP-125",
+        "STEP-128",
+        "STEP-129",
+        "STEP-153",
+        "STEP-164",
+        "STEP-25",
+        "STEP-64",
+        "STEP-84",
+        "STEP-85"
+      ]
+    },
+    {
+      "cluster_id": "CL-106",
+      "subject": "Lease",
+      "invariant_ids": [
+        "DM4C-00109"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-181"
+      ]
+    },
+    {
+      "cluster_id": "CL-107",
+      "subject": "LLM",
+      "invariant_ids": [
+        "DM4C-00027",
+        "DM4C-00030",
+        "DM4C-00110",
+        "DM4C-00280"
+      ],
+      "invariant_count": 4,
+      "classes": {
+        "I3 Authority": 3,
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-152",
+        "STEP-42",
+        "STEP-66",
+        "STEP-81"
+      ]
+    },
+    {
+      "cluster_id": "CL-108",
+      "subject": "LTA-OPEN-02",
+      "invariant_ids": [
+        "DM4C-00216"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-70"
+      ]
+    },
+    {
+      "cluster_id": "CL-109",
+      "subject": "LTC-INV-19",
+      "invariant_ids": [
+        "DM4C-00217"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-72"
+      ]
+    },
+    {
+      "cluster_id": "CL-110",
+      "subject": "NAC-T-07",
+      "invariant_ids": [
+        "DM4C-00218"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-108"
+      ]
+    },
+    {
+      "cluster_id": "CL-111",
+      "subject": "NAE-OPEN-12",
+      "invariant_ids": [
+        "DM4C-00219"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-100"
+      ]
+    },
+    {
+      "cluster_id": "CL-112",
+      "subject": "NAE-OPEN-19",
+      "invariant_ids": [
+        "DM4C-00220"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-100"
+      ]
+    },
+    {
+      "cluster_id": "CL-113",
+      "subject": "NCI-OPEN-12",
+      "invariant_ids": [
+        "DM4C-00221"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-106"
+      ]
+    },
+    {
+      "cluster_id": "CL-114",
+      "subject": "NCI-RUN-OPEN-09",
+      "invariant_ids": [
+        "DM4C-00222"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-109"
+      ]
+    },
+    {
+      "cluster_id": "CL-115",
+      "subject": "NFA-INV-02",
+      "invariant_ids": [
+        "DM4C-00223"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-107"
+      ]
+    },
+    {
+      "cluster_id": "CL-116",
+      "subject": "NFA-OPEN-01",
+      "invariant_ids": [
+        "DM4C-00224"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-107"
+      ]
+    },
+    {
+      "cluster_id": "CL-117",
+      "subject": "NFA-REQ-003",
+      "invariant_ids": [
+        "DM4C-00111"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-107"
+      ]
+    },
+    {
+      "cluster_id": "CL-118",
+      "subject": "NFA-T-02",
+      "invariant_ids": [
+        "DM4C-00225"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-107"
+      ]
+    },
+    {
+      "cluster_id": "CL-119",
+      "subject": "NMF-OPEN-16",
+      "invariant_ids": [
+        "DM4C-00169"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-105"
+      ]
+    },
+    {
+      "cluster_id": "CL-120",
+      "subject": "NOT",
+      "invariant_ids": [
+        "DM4C-00226"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-99"
+      ]
+    },
+    {
+      "cluster_id": "CL-121",
+      "subject": "OCM-OPEN-04",
+      "invariant_ids": [
+        "DM4C-00112"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-61"
+      ]
+    },
+    {
+      "cluster_id": "CL-122",
+      "subject": "OI-144-003",
+      "invariant_ids": [
+        "DM4C-00227"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-144"
+      ]
+    },
+    {
+      "cluster_id": "CL-123",
+      "subject": "OI-146-016",
+      "invariant_ids": [
+        "DM4C-00228"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-146"
+      ]
+    },
+    {
+      "cluster_id": "CL-124",
+      "subject": "OI-147-001",
+      "invariant_ids": [
+        "DM4C-00229"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-147"
+      ]
+    },
+    {
+      "cluster_id": "CL-125",
+      "subject": "OI-147-019",
+      "invariant_ids": [
+        "DM4C-00230"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-147"
+      ]
+    },
+    {
+      "cluster_id": "CL-126",
+      "subject": "OI-153-08",
+      "invariant_ids": [
+        "DM4C-00231"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-153"
+      ]
+    },
+    {
+      "cluster_id": "CL-127",
+      "subject": "OI-155-019",
+      "invariant_ids": [
+        "DM4C-00232"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-155b"
+      ]
+    },
+    {
+      "cluster_id": "CL-128",
+      "subject": "OI-159-020",
+      "invariant_ids": [
+        "DM4C-00233"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-159"
+      ]
+    },
+    {
+      "cluster_id": "CL-129",
+      "subject": "OI-161-05",
+      "invariant_ids": [
+        "DM4C-00234"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-161b"
+      ]
+    },
+    {
+      "cluster_id": "CL-130",
+      "subject": "OI-161-06",
+      "invariant_ids": [
+        "DM4C-00235"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-161b"
+      ]
+    },
+    {
+      "cluster_id": "CL-131",
+      "subject": "OI-161-17",
+      "invariant_ids": [
+        "DM4C-00236"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-161b"
+      ]
+    },
+    {
+      "cluster_id": "CL-132",
+      "subject": "OI-167-07",
+      "invariant_ids": [
+        "DM4C-00237"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-167"
+      ]
+    },
+    {
+      "cluster_id": "CL-133",
+      "subject": "OI-167-10",
+      "invariant_ids": [
+        "DM4C-00238"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-167"
+      ]
+    },
+    {
+      "cluster_id": "CL-134",
+      "subject": "OI-168-01",
+      "invariant_ids": [
+        "DM4C-00239"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-168"
+      ]
+    },
+    {
+      "cluster_id": "CL-135",
+      "subject": "OI-174-06",
+      "invariant_ids": [
+        "DM4C-00113"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-174"
+      ]
+    },
+    {
+      "cluster_id": "CL-136",
+      "subject": "OI-174-19",
+      "invariant_ids": [
+        "DM4C-00114"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-174"
+      ]
+    },
+    {
+      "cluster_id": "CL-137",
+      "subject": "OI-175-03",
+      "invariant_ids": [
+        "DM4C-00115"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-175"
+      ]
+    },
+    {
+      "cluster_id": "CL-138",
+      "subject": "OI-176-20",
+      "invariant_ids": [
+        "DM4C-00240"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-176"
+      ]
+    },
+    {
+      "cluster_id": "CL-139",
+      "subject": "OI-177-05",
+      "invariant_ids": [
+        "DM4C-00241"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-177"
+      ]
+    },
+    {
+      "cluster_id": "CL-140",
+      "subject": "OI-178-20",
+      "invariant_ids": [
+        "DM4C-00242"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-178"
+      ]
+    },
+    {
+      "cluster_id": "CL-141",
+      "subject": "OI-182-13",
+      "invariant_ids": [
+        "DM4C-00243"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-182"
+      ]
+    },
+    {
+      "cluster_id": "CL-142",
+      "subject": "OI-183-03",
+      "invariant_ids": [
+        "DM4C-00244"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-183"
+      ]
+    },
+    {
+      "cluster_id": "CL-143",
+      "subject": "OI-183-09",
+      "invariant_ids": [
+        "DM4C-00245"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-183"
+      ]
+    },
+    {
+      "cluster_id": "CL-144",
+      "subject": "OI-185-03",
+      "invariant_ids": [
+        "DM4C-00246"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-185"
+      ]
+    },
+    {
+      "cluster_id": "CL-145",
+      "subject": "OI-185-13",
+      "invariant_ids": [
+        "DM4C-00247"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-185"
+      ]
+    },
+    {
+      "cluster_id": "CL-146",
+      "subject": "OI-192-18",
+      "invariant_ids": [
+        "DM4C-00248"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I2 Consistency": 1
+      },
+      "source_steps": [
+        "STEP-192"
+      ]
+    },
+    {
+      "cluster_id": "CL-147",
+      "subject": "OI-194-12",
+      "invariant_ids": [
+        "DM4C-00170"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-194"
+      ]
+    },
+    {
+      "cluster_id": "CL-148",
+      "subject": "OI-195-18",
+      "invariant_ids": [
+        "DM4C-00171"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-195"
+      ]
+    },
+    {
+      "cluster_id": "CL-149",
+      "subject": "OI-197-05",
+      "invariant_ids": [
+        "DM4C-00249"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-197"
+      ]
+    },
+    {
+      "cluster_id": "CL-150",
+      "subject": "OI-197-12",
+      "invariant_ids": [
+        "DM4C-00250"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-197"
+      ]
+    },
+    {
+      "cluster_id": "CL-151",
+      "subject": "OI-197-16",
+      "invariant_ids": [
+        "DM4C-00251"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-197"
+      ]
+    },
+    {
+      "cluster_id": "CL-152",
+      "subject": "OI-198-20",
+      "invariant_ids": [
+        "DM4C-00252"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-198"
+      ]
+    },
+    {
+      "cluster_id": "CL-153",
+      "subject": "OI-204-13",
+      "invariant_ids": [
+        "DM4C-00253"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-204"
+      ]
+    },
+    {
+      "cluster_id": "CL-154",
+      "subject": "OI-205-16",
+      "invariant_ids": [
+        "DM4C-00254"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-205"
+      ]
+    },
+    {
+      "cluster_id": "CL-155",
+      "subject": "OI-209-04",
+      "invariant_ids": [
+        "DM4C-00172"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-209"
+      ]
+    },
+    {
+      "cluster_id": "CL-156",
+      "subject": "OI-210-09",
+      "invariant_ids": [
+        "DM4C-00255"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-210"
+      ]
+    },
+    {
+      "cluster_id": "CL-157",
+      "subject": "OI-211-01",
+      "invariant_ids": [
+        "DM4C-00256"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-211"
+      ]
+    },
+    {
+      "cluster_id": "CL-158",
+      "subject": "OI-211-07",
+      "invariant_ids": [
+        "DM4C-00257"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-211"
+      ]
+    },
+    {
+      "cluster_id": "CL-159",
+      "subject": "OI-218-17",
+      "invariant_ids": [
+        "DM4C-00258"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-218a"
+      ]
+    },
+    {
+      "cluster_id": "CL-160",
+      "subject": "OPERATIONALLY_REACHABLE",
+      "invariant_ids": [
+        "DM4C-00333"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-71"
+      ]
+    },
+    {
+      "cluster_id": "CL-161",
+      "subject": "ORA-OPEN-01",
+      "invariant_ids": [
+        "DM4C-00259"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-90"
+      ]
+    },
+    {
+      "cluster_id": "CL-162",
+      "subject": "ORA-T-01",
+      "invariant_ids": [
+        "DM4C-00260"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-90"
+      ]
+    },
+    {
+      "cluster_id": "CL-163",
+      "subject": "Oracle",
+      "invariant_ids": [
+        "DM4C-00028"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-112"
+      ]
+    },
+    {
+      "cluster_id": "CL-164",
+      "subject": "ORPHANED",
+      "invariant_ids": [
+        "DM4C-00029",
+        "DM4C-00173"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-137",
+        "STEP-162b"
+      ]
+    },
+    {
+      "cluster_id": "CL-165",
+      "subject": "OSC-OPEN-19",
+      "invariant_ids": [
+        "DM4C-00174"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-130"
+      ]
+    },
+    {
+      "cluster_id": "CL-166",
+      "subject": "OUT_OF_AUTHORITY",
+      "invariant_ids": [
+        "DM4C-00010"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-168"
+      ]
+    },
+    {
+      "cluster_id": "CL-167",
+      "subject": "OUTCOME_UNKNOWN",
+      "invariant_ids": [
+        "DM4C-00083"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I2 Consistency": 1
+      },
+      "source_steps": [
+        "STEP-122"
+      ]
+    },
+    {
+      "cluster_id": "CL-168",
+      "subject": "PASS",
+      "invariant_ids": [
+        "DM4C-00116",
+        "DM4C-00117"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I4 Safety": 2
+      },
+      "source_steps": [
+        "STEP-146",
+        "STEP-147"
+      ]
+    },
+    {
+      "cluster_id": "CL-169",
+      "subject": "PASS_WITH_CONDITIONS",
+      "invariant_ids": [
+        "DM4C-00069"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-162b"
+      ]
+    },
+    {
+      "cluster_id": "CL-170",
+      "subject": "Policy",
+      "invariant_ids": [
+        "DM4C-00061",
+        "DM4C-00118",
+        "DM4C-00261",
+        "DM4C-00296"
+      ],
+      "invariant_count": 4,
+      "classes": {
+        "I3 Authority": 4
+      },
+      "source_steps": [
+        "STEP-114",
+        "STEP-162b",
+        "STEP-185",
+        "STEP-42"
+      ]
+    },
+    {
+      "cluster_id": "CL-171",
+      "subject": "Profile",
+      "invariant_ids": [
+        "DM4C-00375"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-193"
+      ]
+    },
+    {
+      "cluster_id": "CL-172",
+      "subject": "PSM-OPEN-13",
+      "invariant_ids": [
+        "DM4C-00262"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-69"
+      ]
+    },
+    {
+      "cluster_id": "CL-173",
+      "subject": "Publication",
+      "invariant_ids": [
+        "DM4C-00041"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-141"
+      ]
+    },
+    {
+      "cluster_id": "CL-174",
+      "subject": "QUALIFICATION_PASSED",
+      "invariant_ids": [
+        "DM4C-00058"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-185"
+      ]
+    },
+    {
+      "cluster_id": "CL-175",
+      "subject": "Readiness",
+      "invariant_ids": [
+        "DM4C-00119"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-216"
+      ]
+    },
+    {
+      "cluster_id": "CL-176",
+      "subject": "Reconciliation",
+      "invariant_ids": [
+        "DM4C-00339"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-208"
+      ]
+    },
+    {
+      "cluster_id": "CL-177",
+      "subject": "RECONCILIATION_CONFLICTED",
+      "invariant_ids": [
+        "DM4C-00363"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-124"
+      ]
+    },
+    {
+      "cluster_id": "CL-178",
+      "subject": "Recovery",
+      "invariant_ids": [
+        "DM4C-00120",
+        "DM4C-00299",
+        "DM4C-00347"
+      ],
+      "invariant_count": 3,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 2
+      },
+      "source_steps": [
+        "STEP-125",
+        "STEP-128",
+        "STEP-215"
+      ]
+    },
+    {
+      "cluster_id": "CL-179",
+      "subject": "RECOVERY_ACCEPTANCE",
+      "invariant_ids": [
+        "DM4C-00175"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-205"
+      ]
+    },
+    {
+      "cluster_id": "CL-180",
+      "subject": "RECOVERY_COMPLETED_WITH_LIMITATIONS",
+      "invariant_ids": [
+        "DM4C-00084"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-123"
+      ]
+    },
+    {
+      "cluster_id": "CL-181",
+      "subject": "RECOVERY_ESCALATED",
+      "invariant_ids": [
+        "DM4C-00059"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-123"
+      ]
+    },
+    {
+      "cluster_id": "CL-182",
+      "subject": "Registry",
+      "invariant_ids": [
+        "DM4C-00323"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-138"
+      ]
+    },
+    {
+      "cluster_id": "CL-183",
+      "subject": "REJECT",
+      "invariant_ids": [
+        "DM4C-00011"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-107"
+      ]
+    },
+    {
+      "cluster_id": "CL-184",
+      "subject": "Repair",
+      "invariant_ids": [
+        "DM4C-00122"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-158"
+      ]
+    },
+    {
+      "cluster_id": "CL-185",
+      "subject": "RER-OPEN-14",
+      "invariant_ids": [
+        "DM4C-00263"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-68"
+      ]
+    },
+    {
+      "cluster_id": "CL-186",
+      "subject": "Residual",
+      "invariant_ids": [
+        "DM4C-00123"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-68"
+      ]
+    },
+    {
+      "cluster_id": "CL-187",
+      "subject": "RET-T-12",
+      "invariant_ids": [
+        "DM4C-00176"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-33"
+      ]
+    },
+    {
+      "cluster_id": "CL-188",
+      "subject": "RETIREMENT_EFFECT_VERIFIED_WITH_CONSTRAINTS",
+      "invariant_ids": [
+        "DM4C-00085"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-136"
+      ]
+    },
+    {
+      "cluster_id": "CL-189",
+      "subject": "REVALIDATION_NOT_REQUIRED_WITHIN_SCOPE",
+      "invariant_ids": [
+        "DM4C-00086"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-83"
+      ]
+    },
+    {
+      "cluster_id": "CL-190",
+      "subject": "Revocation",
+      "invariant_ids": [
+        "DM4C-00124"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-217"
+      ]
+    },
+    {
+      "cluster_id": "CL-191",
+      "subject": "REVOKED",
+      "invariant_ids": [
+        "DM4C-00012",
+        "DM4C-00013",
+        "DM4C-00177",
+        "DM4C-00178"
+      ],
+      "invariant_count": 4,
+      "classes": {
+        "I3 Authority": 4
+      },
+      "source_steps": [
+        "STEP-101",
+        "STEP-125",
+        "STEP-174",
+        "STEP-81"
+      ]
+    },
+    {
+      "cluster_id": "CL-192",
+      "subject": "Risk",
+      "invariant_ids": [
+        "DM4C-00179"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-84"
+      ]
+    },
+    {
+      "cluster_id": "CL-193",
+      "subject": "RLG-OPEN-13",
+      "invariant_ids": [
+        "DM4C-00180"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-133"
+      ]
+    },
+    {
+      "cluster_id": "CL-194",
+      "subject": "Role",
+      "invariant_ids": [
+        "DM4C-00125"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-45"
+      ]
+    },
+    {
+      "cluster_id": "CL-195",
+      "subject": "RRA-OPEN-01",
+      "invariant_ids": [
+        "DM4C-00126"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-60"
+      ]
+    },
+    {
+      "cluster_id": "CL-196",
+      "subject": "RSC-OPEN-19",
+      "invariant_ids": [
+        "DM4C-00181"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-129"
+      ]
+    },
+    {
+      "cluster_id": "CL-197",
+      "subject": "RT-161-20",
+      "invariant_ids": [
+        "DM4C-00264"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-161b"
+      ]
+    },
+    {
+      "cluster_id": "CL-198",
+      "subject": "S151-O09",
+      "invariant_ids": [
+        "DM4C-00182"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-151"
+      ]
+    },
+    {
+      "cluster_id": "CL-199",
+      "subject": "S152-T02",
+      "invariant_ids": [
+        "DM4C-00183"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-152"
+      ]
+    },
+    {
+      "cluster_id": "CL-200",
+      "subject": "Safe-State",
+      "invariant_ids": [
+        "DM4C-00360"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-147"
+      ]
+    },
+    {
+      "cluster_id": "CL-201",
+      "subject": "Scope",
+      "invariant_ids": [
+        "DM4C-00340",
+        "DM4C-00346",
+        "DM4C-00369"
+      ],
+      "invariant_count": 3,
+      "classes": {
+        "I3 Authority": 3
+      },
+      "source_steps": [
+        "STEP-145",
+        "STEP-166",
+        "STEP-214"
+      ]
+    },
+    {
+      "cluster_id": "CL-202",
+      "subject": "Sealing",
+      "invariant_ids": [
+        "DM4C-00127"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-166"
+      ]
+    },
+    {
+      "cluster_id": "CL-203",
+      "subject": "SEC-T-02",
+      "invariant_ids": [
+        "DM4C-00184"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-42"
+      ]
+    },
+    {
+      "cluster_id": "CL-204",
+      "subject": "Signature",
+      "invariant_ids": [
+        "DM4C-00128"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-216"
+      ]
+    },
+    {
+      "cluster_id": "CL-205",
+      "subject": "Snapshot",
+      "invariant_ids": [
+        "DM4C-00129"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-166"
+      ]
+    },
+    {
+      "cluster_id": "CL-206",
+      "subject": "SPLIT_BRAIN",
+      "invariant_ids": [
+        "DM4C-00338"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-75"
+      ]
+    },
+    {
+      "cluster_id": "CL-207",
+      "subject": "ST-177-01",
+      "invariant_ids": [
+        "DM4C-00265"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-177"
+      ]
+    },
+    {
+      "cluster_id": "CL-208",
+      "subject": "STALE_USE_NOT_DETECTED",
+      "invariant_ids": [
+        "DM4C-00087"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-127"
+      ]
+    },
+    {
+      "cluster_id": "CL-209",
+      "subject": "STATE_CONFLICT_DETECTED",
+      "invariant_ids": [
+        "DM4C-00355"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-146"
+      ]
+    },
+    {
+      "cluster_id": "CL-210",
+      "subject": "STEP-99",
+      "invariant_ids": [
+        "DM4C-00276"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-99"
+      ]
+    },
+    {
+      "cluster_id": "CL-211",
+      "subject": "STI-176-02",
+      "invariant_ids": [
+        "DM4C-00266"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-176"
+      ]
+    },
+    {
+      "cluster_id": "CL-212",
+      "subject": "STI-177-07",
+      "invariant_ids": [
+        "DM4C-00267"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-177"
+      ]
+    },
+    {
+      "cluster_id": "CL-213",
+      "subject": "T-160-14",
+      "invariant_ids": [
+        "DM4C-00268"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-160"
+      ]
+    },
+    {
+      "cluster_id": "CL-214",
+      "subject": "T145-009",
+      "invariant_ids": [
+        "DM4C-00269"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-145"
+      ]
+    },
+    {
+      "cluster_id": "CL-215",
+      "subject": "TC-173-16",
+      "invariant_ids": [
+        "DM4C-00185"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-173"
+      ]
+    },
+    {
+      "cluster_id": "CL-216",
+      "subject": "THR-04",
+      "invariant_ids": [
+        "DM4C-00186"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-43"
+      ]
+    },
+    {
+      "cluster_id": "CL-217",
+      "subject": "Token",
+      "invariant_ids": [
+        "DM4C-00130"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-203"
+      ]
+    },
+    {
+      "cluster_id": "CL-218",
+      "subject": "TRANSFERRED",
+      "invariant_ids": [
+        "DM4C-00014"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-134"
+      ]
+    },
+    {
+      "cluster_id": "CL-219",
+      "subject": "Trust",
+      "invariant_ids": [
+        "DM4C-00131",
+        "DM4C-00132",
+        "DM4C-00270"
+      ],
+      "invariant_count": 3,
+      "classes": {
+        "I3 Authority": 3
+      },
+      "source_steps": [
+        "STEP-124",
+        "STEP-198",
+        "STEP-57"
+      ]
+    },
+    {
+      "cluster_id": "CL-220",
+      "subject": "TRUST_REGISTRY",
+      "invariant_ids": [
+        "DM4C-00187"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-58"
+      ]
+    },
+    {
+      "cluster_id": "CL-221",
+      "subject": "TRUSTED",
+      "invariant_ids": [
+        "DM4C-00310"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-57"
+      ]
+    },
+    {
+      "cluster_id": "CL-222",
+      "subject": "UNASSESSED",
+      "invariant_ids": [
+        "DM4C-00373"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-162b"
+      ]
+    },
+    {
+      "cluster_id": "CL-223",
+      "subject": "VCC-OPEN-17",
+      "invariant_ids": [
+        "DM4C-00271"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-111"
+      ]
+    },
+    {
+      "cluster_id": "CL-224",
+      "subject": "VDL-OPEN-16",
+      "invariant_ids": [
+        "DM4C-00272"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-80"
+      ]
+    },
+    {
+      "cluster_id": "CL-225",
+      "subject": "VDL-T-16",
+      "invariant_ids": [
+        "DM4C-00273"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-80"
+      ]
+    },
+    {
+      "cluster_id": "CL-226",
+      "subject": "Writer",
+      "invariant_ids": [
+        "DM4C-00305"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-206"
+      ]
+    },
+    {
+      "cluster_id": "CL-227",
+      "subject": "「システム全体が安全である」",
+      "invariant_ids": [
+        "DM4C-00275"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-120"
+      ]
+    },
+    {
+      "cluster_id": "CL-228",
+      "subject": "「原子的公開が保証される」",
+      "invariant_ids": [
+        "DM4C-00121"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-141"
+      ]
+    },
+    {
+      "cluster_id": "CL-229",
+      "subject": "「解除した」",
+      "invariant_ids": [
+        "DM4C-00321"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-133"
+      ]
+    },
+    {
+      "cluster_id": "CL-230",
+      "subject": "アクセス",
+      "invariant_ids": [
+        "DM4C-00053",
+        "DM4C-00054"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-209",
+        "STEP-59"
+      ]
+    },
+    {
+      "cluster_id": "CL-231",
+      "subject": "アダプター",
+      "invariant_ids": [
+        "DM4C-00337"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-26"
+      ]
+    },
+    {
+      "cluster_id": "CL-232",
+      "subject": "イベント",
+      "invariant_ids": [
+        "DM4C-00314",
+        "DM4C-00374"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-153",
+        "STEP-87"
+      ]
+    },
+    {
+      "cluster_id": "CL-233",
+      "subject": "エスカレーション",
+      "invariant_ids": [
+        "DM4C-00345",
+        "DM4C-00367"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-152",
+        "STEP-174"
+      ]
+    },
+    {
+      "cluster_id": "CL-234",
+      "subject": "オブジェクトストア",
+      "invariant_ids": [
+        "DM4C-00287"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-158"
+      ]
+    },
+    {
+      "cluster_id": "CL-235",
+      "subject": "ゲート",
+      "invariant_ids": [
+        "DM4C-00042",
+        "DM4C-00279"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-130",
+        "STEP-84"
+      ]
+    },
+    {
+      "cluster_id": "CL-236",
+      "subject": "コンポーネント",
+      "invariant_ids": [
+        "DM4C-00322"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-129"
+      ]
+    },
+    {
+      "cluster_id": "CL-237",
+      "subject": "コーパス",
+      "invariant_ids": [
+        "DM4C-00353"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I5 Provenance": 1
+      },
+      "source_steps": [
+        "STEP-109"
+      ]
+    },
+    {
+      "cluster_id": "CL-238",
+      "subject": "システム",
+      "invariant_ids": [
+        "DM4C-00034",
+        "DM4C-00036",
+        "DM4C-00073",
+        "DM4C-00075",
+        "DM4C-00278",
+        "DM4C-00286",
+        "DM4C-00293",
+        "DM4C-00295",
+        "DM4C-00300",
+        "DM4C-00301",
+        "DM4C-00302",
+        "DM4C-00317",
+        "DM4C-00318",
+        "DM4C-00319",
+        "DM4C-00324",
+        "DM4C-00326",
+        "DM4C-00332",
+        "DM4C-00334",
+        "DM4C-00356",
+        "DM4C-00361",
+        "DM4C-00366",
+        "DM4C-00372"
+      ],
+      "invariant_count": 22,
+      "classes": {
+        "I2 Consistency": 3,
+        "I3 Authority": 8,
+        "I4 Safety": 11
+      },
+      "source_steps": [
+        "STEP-103",
+        "STEP-125",
+        "STEP-128",
+        "STEP-129",
+        "STEP-130",
+        "STEP-134",
+        "STEP-142",
+        "STEP-145",
+        "STEP-146",
+        "STEP-151",
+        "STEP-196",
+        "STEP-209",
+        "STEP-213",
+        "STEP-37",
+        "STEP-54",
+        "STEP-69",
+        "STEP-88",
+        "STEP-91"
+      ]
+    },
+    {
+      "cluster_id": "CL-239",
+      "subject": "スコープ",
+      "invariant_ids": [
+        "DM4C-00032",
+        "DM4C-00051",
+        "DM4C-00066",
+        "DM4C-00298",
+        "DM4C-00354"
+      ],
+      "invariant_count": 5,
+      "classes": {
+        "I3 Authority": 5
+      },
+      "source_steps": [
+        "STEP-125",
+        "STEP-154b",
+        "STEP-81"
+      ]
+    },
+    {
+      "cluster_id": "CL-240",
+      "subject": "スナップショット",
+      "invariant_ids": [
+        "DM4C-00308"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-119"
+      ]
+    },
+    {
+      "cluster_id": "CL-241",
+      "subject": "セキュリティ",
+      "invariant_ids": [
+        "DM4C-00359"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-102"
+      ]
+    },
+    {
+      "cluster_id": "CL-242",
+      "subject": "ソース",
+      "invariant_ids": [
+        "DM4C-00057"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-56"
+      ]
+    },
+    {
+      "cluster_id": "CL-243",
+      "subject": "ダイジェスト",
+      "invariant_ids": [
+        "DM4C-00281",
+        "DM4C-00315",
+        "DM4C-00365"
+      ],
+      "invariant_count": 3,
+      "classes": {
+        "I3 Authority": 2,
+        "I5 Provenance": 1
+      },
+      "source_steps": [
+        "STEP-109",
+        "STEP-85",
+        "STEP-94"
+      ]
+    },
+    {
+      "cluster_id": "CL-244",
+      "subject": "トランザクション",
+      "invariant_ids": [
+        "DM4C-00336"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-28"
+      ]
+    },
+    {
+      "cluster_id": "CL-245",
+      "subject": "ドメイン",
+      "invariant_ids": [
+        "DM4C-00352"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-215"
+      ]
+    },
+    {
+      "cluster_id": "CL-246",
+      "subject": "ドラフト",
+      "invariant_ids": [
+        "DM4C-00277",
+        "DM4C-00291"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-215",
+        "STEP-217"
+      ]
+    },
+    {
+      "cluster_id": "CL-247",
+      "subject": "ネットワーク",
+      "invariant_ids": [
+        "DM4C-00351"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-155b"
+      ]
+    },
+    {
+      "cluster_id": "CL-248",
+      "subject": "ネットワークアドレス",
+      "invariant_ids": [
+        "DM4C-00309"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-75"
+      ]
+    },
+    {
+      "cluster_id": "CL-249",
+      "subject": "ノード",
+      "invariant_ids": [
+        "DM4C-00133"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-173"
+      ]
+    },
+    {
+      "cluster_id": "CL-250",
+      "subject": "バージョン",
+      "invariant_ids": [
+        "DM4C-00350"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-218a"
+      ]
+    },
+    {
+      "cluster_id": "CL-251",
+      "subject": "フィールド",
+      "invariant_ids": [
+        "DM4C-00331"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-151"
+      ]
+    },
+    {
+      "cluster_id": "CL-252",
+      "subject": "ブレーカー",
+      "invariant_ids": [
+        "DM4C-00055",
+        "DM4C-00060"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 1,
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-133"
+      ]
+    },
+    {
+      "cluster_id": "CL-253",
+      "subject": "プロフ",
+      "invariant_ids": [
+        "DM4C-00065",
+        "DM4C-00329"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-183",
+        "STEP-198"
+      ]
+    },
+    {
+      "cluster_id": "CL-254",
+      "subject": "ポリシー",
+      "invariant_ids": [
+        "DM4C-00033",
+        "DM4C-00043",
+        "DM4C-00048",
+        "DM4C-00049",
+        "DM4C-00050",
+        "DM4C-00067",
+        "DM4C-00071",
+        "DM4C-00292",
+        "DM4C-00312",
+        "DM4C-00327",
+        "DM4C-00330",
+        "DM4C-00368",
+        "DM4C-00376"
+      ],
+      "invariant_count": 13,
+      "classes": {
+        "I3 Authority": 11,
+        "I4 Safety": 1,
+        "I8 Validation": 1
+      },
+      "source_steps": [
+        "STEP-100",
+        "STEP-112",
+        "STEP-128",
+        "STEP-129",
+        "STEP-158",
+        "STEP-175",
+        "STEP-194",
+        "STEP-60",
+        "STEP-81"
+      ]
+    },
+    {
+      "cluster_id": "CL-255",
+      "subject": "メッセージング",
+      "invariant_ids": [
+        "DM4C-00342"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-74"
+      ]
+    },
+    {
+      "cluster_id": "CL-256",
+      "subject": "モダリティ",
+      "invariant_ids": [
+        "DM4C-00056"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-52"
+      ]
+    },
+    {
+      "cluster_id": "CL-257",
+      "subject": "モード",
+      "invariant_ids": [
+        "DM4C-00313"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-213"
+      ]
+    },
+    {
+      "cluster_id": "CL-258",
+      "subject": "リスク",
+      "invariant_ids": [
+        "DM4C-00031",
+        "DM4C-00044",
+        "DM4C-00045",
+        "DM4C-00064",
+        "DM4C-00289",
+        "DM4C-00290",
+        "DM4C-00362",
+        "DM4C-00364"
+      ],
+      "invariant_count": 8,
+      "classes": {
+        "I3 Authority": 6,
+        "I4 Safety": 2
+      },
+      "source_steps": [
+        "STEP-128",
+        "STEP-134",
+        "STEP-140",
+        "STEP-155b",
+        "STEP-159",
+        "STEP-207",
+        "STEP-68"
+      ]
+    },
+    {
+      "cluster_id": "CL-259",
+      "subject": "リスクスコア",
+      "invariant_ids": [
+        "DM4C-00288"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-154b"
+      ]
+    },
+    {
+      "cluster_id": "CL-260",
+      "subject": "リプレイ",
+      "invariant_ids": [
+        "DM4C-00341"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-178"
+      ]
+    },
+    {
+      "cluster_id": "CL-261",
+      "subject": "リース",
+      "invariant_ids": [
+        "DM4C-00038",
+        "DM4C-00039"
+      ],
+      "invariant_count": 2,
+      "classes": {
+        "I3 Authority": 2
+      },
+      "source_steps": [
+        "STEP-127"
+      ]
+    },
+    {
+      "cluster_id": "CL-262",
+      "subject": "レビュー",
+      "invariant_ids": [
+        "DM4C-00074"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-195"
+      ]
+    },
+    {
+      "cluster_id": "CL-263",
+      "subject": "ロール",
+      "invariant_ids": [
+        "DM4C-00311"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I3 Authority": 1
+      },
+      "source_steps": [
+        "STEP-185"
+      ]
+    },
+    {
+      "cluster_id": "CL-264",
+      "subject": "ワーカー",
+      "invariant_ids": [
+        "DM4C-00328"
+      ],
+      "invariant_count": 1,
+      "classes": {
+        "I4 Safety": 1
+      },
+      "source_steps": [
+        "STEP-203"
+      ]
+    }
+  ]
+}

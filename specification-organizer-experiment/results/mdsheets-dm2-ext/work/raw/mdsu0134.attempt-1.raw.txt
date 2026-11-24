@@ -1,0 +1,33 @@
+{
+  "unit_id": "mdsu0134",
+  "line_start": 7003,
+  "line_end": 8214,
+  "source_text": "",
+  "semantic_kind": "Unclassified",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-131 — Safe-State Transition Completion Ledger / Residual Risk Reconciliation / Post-Transition Recovery Authorization Contract**",
+      "本案における MUST / MUST NOT は、正式採用された場合に適用される規範要件を表す。",
+      "各状態は、明示された判定条件、証拠、決定主体に結び付けなければならない。",
+      "次の変換は禁止する。"
+    ],
+    "lines": [7003, 7084, 7098, 7135]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "ambiguous",
+    "reason": "multiple_plausible_interpretations",
+    "candidate_kinds": [
+      "Heading",
+      "Requirement",
+      "Constraint",
+      "Definition",
+      "State"
+    ]
+  }
+}

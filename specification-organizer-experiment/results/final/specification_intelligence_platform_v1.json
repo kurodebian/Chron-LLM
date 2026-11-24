@@ -1,0 +1,403 @@
+{
+  "platform": "chron-llm-specification-intelligence-platform",
+  "version": "v1",
+  "frozen_at": "2026-11-24T14:33:06.933502+00:00",
+  "corpus": {
+    "name": "md_sheets STEP-1..STEP-218",
+    "files": [
+      "md_sheets/1-74.md",
+      "md_sheets/75-99.md",
+      "md_sheets/100-124.md",
+      "md_sheets/150-174.md",
+      "md_sheets/175-199.md",
+      "md_sheets/200-218.md"
+    ],
+    "canonical_units": 226
+  },
+  "stages": [
+    {
+      "stage": "A",
+      "name": "Corpus -> Semantic Records",
+      "steps": [
+        {
+          "id": "DM1",
+          "purpose": "canonicalization / unitization",
+          "tools": [
+            "tools/a1_segment.py",
+            "tools/run_a1a_corpus.py",
+            "tools/mdsheets_unitize.py",
+            "tools/mdsheets_unitize_ext.py"
+          ],
+          "artifact": "ledger/units/mdsheets_units.json",
+          "metrics": {
+            "units": 127,
+            "ext_units": 99,
+            "total_records": 226
+          }
+        },
+        {
+          "id": "DM2",
+          "purpose": "semantic classification (kind/modality/scope)",
+          "tools": [
+            "tools/mdsheets_dm2_runner.py",
+            "tools/mdsheets_dm2_client.py",
+            "tools/mdsheets_dm2_verify.py"
+          ],
+          "artifact": "results/mdsheets-dm2/ + results/mdsheets-dm2-ext/",
+          "metrics": {
+            "records": 226
+          }
+        }
+      ]
+    },
+    {
+      "stage": "B",
+      "name": "Semantic -> Facts",
+      "steps": [
+        {
+          "id": "DM3",
+          "purpose": "atomic fact extraction (actor/subject/predicate/object)",
+          "tools": [
+            "tools/dm3_extract.py"
+          ],
+          "artifact": "results/dm3/dm3_fact_inventory.json",
+          "metrics": {
+            "facts": 402,
+            "holds": 12463,
+            "records_emitting_facts": 138
+          }
+        }
+      ]
+    },
+    {
+      "stage": "C",
+      "name": "Facts -> Governance Structures",
+      "steps": [
+        {
+          "id": "DM4",
+          "purpose": "actor resolution",
+          "tools": [
+            "tools/dm4_resolve.py"
+          ],
+          "artifact": "results/dm4/dm4_actor_resolution.json",
+          "metrics": {
+            "resolved": 5087,
+            "unresolved": 7017
+          }
+        },
+        {
+          "id": "DM4B",
+          "purpose": "actor adjudication",
+          "tools": [
+            "tools/dm4b_adjudicate.py"
+          ],
+          "artifact": "results/dm4/dm4_actor_adjudication.json",
+          "metrics": {
+            "reviewed": 4568,
+            "confirmed": 373,
+            "rejected": 0
+          }
+        },
+        {
+          "id": "DM4C",
+          "purpose": "invariant extraction",
+          "tools": [
+            "tools/dm4c_invariants.py"
+          ],
+          "artifact": "results/dm4c/invariant_inventory.json",
+          "metrics": {
+            "invariants": 376
+          }
+        },
+        {
+          "id": "DM5",
+          "purpose": "kernel IR generation (SBCL-verified)",
+          "tools": [
+            "tools/dm5_kernel_ir.py"
+          ],
+          "artifact": "results/dm5/kernel_ir_manifest.json",
+          "metrics": {
+            "ir_nodes": 80,
+            "sbcl_validation": "{'parsed_forms': 80, 'kinds_ok': True, 'provenance_ok': True, 'raw': 'This is SBCL 2.2.9.debian, an implementation of ANSI Common Lisp.\\nMore information about SBCL is available at <http://www.sbcl.org/>.\\n\\nSBCL is free software, provided as is, with absolutely no warranty.\\nIt is mostly in the public domain; some portions are provided under\\nBSD-style licenses.  See the CREDITS and COPYING files in the\\ndistribution for more information.\\nPARSED-FORMS: 80\\nKINDS-OK: T\\nPROVENANCE-OK: T'}"
+          }
+        },
+        {
+          "id": "DM6",
+          "purpose": "predicate adjudication",
+          "tools": [
+            "tools/dm6_predicates.py"
+          ],
+          "artifact": "results/dm6/predicate_inventory.json",
+          "metrics": {
+            "unique_predicates": 3,
+            "explicit_nodes": 66
+          }
+        },
+        {
+          "id": "DM7",
+          "purpose": "state vocabulary discovery",
+          "tools": [
+            "tools/dm7_states.py"
+          ],
+          "artifact": "results/dm7/kernel_state_inventory.json",
+          "metrics": {
+            "candidates": 31
+          }
+        },
+        {
+          "id": "DM8",
+          "purpose": "ontology construction",
+          "tools": [
+            "tools/dm8_ontology.py"
+          ],
+          "artifact": "results/dm8/kernel_ontology.json",
+          "metrics": {
+            "entities": 231
+          }
+        },
+        {
+          "id": "DM9",
+          "purpose": "authority model construction",
+          "tools": [
+            "tools/dm9_authority.py"
+          ],
+          "artifact": "results/dm9/authority_model.json",
+          "metrics": {
+            "authority_entities": 35
+          }
+        },
+        {
+          "id": "DM10",
+          "purpose": "verified state model",
+          "tools": [
+            "tools/dm10_state_model.py"
+          ],
+          "artifact": "results/dm10/kernel_state_model.json",
+          "metrics": {
+            "verified_states": 16
+          }
+        }
+      ]
+    },
+    {
+      "stage": "D",
+      "name": "Governance -> Constitution",
+      "steps": [
+        {
+          "id": "DM11",
+          "purpose": "transition evidence inventory",
+          "tools": [
+            "tools/dm11_transition_evidence.py"
+          ],
+          "artifact": "results/dm11/transition_evidence_inventory.json",
+          "metrics": {
+            "evidence_entries": 49,
+            "directed_edges": 0
+          }
+        },
+        {
+          "id": "DM12",
+          "purpose": "constitution reconstruction",
+          "tools": [
+            "tools/dm12_constitution.py"
+          ],
+          "artifact": "results/final/constitution_reconstruction.md + constitutional_principles.json",
+          "metrics": {
+            "layers": 18,
+            "principles": 9,
+            "kernel_components": 8
+          }
+        },
+        {
+          "id": "DM13",
+          "purpose": "constitutional gap analysis",
+          "tools": [
+            "tools/dm13_gap_closure.py"
+          ],
+          "artifact": "results/final/constitutional_gap_closure.json",
+          "metrics": {
+            "gaps": 8
+          }
+        },
+        {
+          "id": "DM14A",
+          "purpose": "completeness criteria + scores",
+          "tools": [
+            "tools/dm14a_completeness.py"
+          ],
+          "artifact": "results/final/constitution_completeness_report.md + closure_prerequisites.json + project_completion_scores.json",
+          "metrics": {
+            "blocking_gaps": 4,
+            "specification_intelligence_percent": 62.0,
+            "constitution_percent": 62.5
+          }
+        },
+        {
+          "id": "DM15",
+          "purpose": "governance policy recovery (search)",
+          "tools": [
+            "tools/dm15_policy_recovery.py"
+          ],
+          "artifact": "results/final/governance_policy_references.json",
+          "metrics": {
+            "governance_policy_references": 4,
+            "policy_infrastructure_headings": 63
+          }
+        },
+        {
+          "id": "DM15B",
+          "purpose": "STEP-45 equivalence validation",
+          "tools": [
+            "tools/dm15b_equivalence.py"
+          ],
+          "artifact": "results/final/governance_policy_equivalence.json",
+          "metrics": {
+            "verdict": "PARTIAL_EQUIVALENT"
+          }
+        },
+        {
+          "id": "DM16",
+          "purpose": "closure adjudication",
+          "tools": [
+            "tools/dm16_step45_completeness.py"
+          ],
+          "artifact": "results/final/step45_completeness_adjudication.json",
+          "metrics": {
+            "unresolved_items_45_14": 15,
+            "unaccepted_status_fields_45_15": 7,
+            "closure_sequence_minimal": 4,
+            "can_be_ratified_today": false
+          }
+        }
+      ]
+    },
+    {
+      "stage": "E",
+      "name": "Constitution -> Closure",
+      "steps": [
+        {
+          "id": "DM17",
+          "purpose": "closure draft synthesis (3 normative clauses)",
+          "tools": [
+            "tools/dm17_closure_draft.py"
+          ],
+          "artifact": "results/final/governance_policy_v1_draft.md + governance_policy_traceability.json",
+          "metrics": {
+            "clauses": 3,
+            "evidence_citations": 27,
+            "new_concept_tokens": 0
+          }
+        },
+        {
+          "id": "DM18",
+          "purpose": "ratification analysis",
+          "tools": [
+            "tools/dm18_ratification_analysis.py"
+          ],
+          "artifact": "results/final/ratification_matrix.json + constitutional_authority_chain.json",
+          "metrics": {
+            "ratification_subjects": 16,
+            "authority_status_counts": {
+              "DEFINED": 1,
+              "PARTIALLY_DEFINED": 11,
+              "UNDEFINED": 4
+            },
+            "ratification_tokens_in_corpus": 0
+          }
+        },
+        {
+          "id": "DM19",
+          "purpose": "authority-of-authority adjudication",
+          "tools": [
+            "tools/dm19_bootstrap_analysis.py"
+          ],
+          "artifact": "results/final/constitutional_bootstrap_analysis.json",
+          "metrics": {
+            "classification": "C_EXTERNAL_RESPONSIBILITY"
+          }
+        },
+        {
+          "id": "DM20",
+          "purpose": "acceptance record",
+          "tools": [
+            "tools/dm20_acceptance_record.py"
+          ],
+          "artifact": "results/final/constitution_acceptance_record.md",
+          "metrics": {
+            "status": {
+              "constitution_v1": "NOT RATIFIED",
+              "governance_policy_v1": "DRAFT (adoption CONDITIONAL)",
+              "completeness_justified_percent": 62.5
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pipeline_contract": [
+    "Evidence-only: every output entry cites corpus evidence; adjudication never fills gaps.",
+    "No inference of cause, loss, authority, or transitions; contradictions preserved verbatim.",
+    "Every stage artifact records forbidden_constraints_honored where the task defined forbidden constraints.",
+    "Deterministic re-execution: downstream stages read only on-disk prior artifacts; verbatim citations are re-audited against md_sheets at generation time.",
+    "The pipeline records constitutional status; it never performs adoption or ratification (DM20 status: Constitution NOT RATIFIED).",
+    "Corpus-specific parts are DM1 unitization and DM2 backend runner only; stages DM3..DM20 are corpus-agnostic over the DM2 record schema."
+  ],
+  "checksums": {
+    "tools/a1_segment.py": "9b214da0472e8c825f2bb0d361fce0ef67c3da83605ae8d270f79cb89bbd35ab",
+    "tools/run_a1a_corpus.py": "db9ef95fcb32ea43da6eb0d468e8dced36d753a5447faa3262f9315758608a9c",
+    "tools/mdsheets_unitize.py": "c104339ef46b9d615669b5ae4d18d9bf47b3098b856685589e950a1785db6088",
+    "tools/mdsheets_unitize_ext.py": "299e8237539883380b3c81c758badab9bfa51efd7612b55a1b5c5cc9e95aa64b",
+    "tools/mdsheets_dm2_runner.py": "cdb4ead90be77e3925c3330292e3812b52857ab54121bee6b9c342760a000665",
+    "tools/mdsheets_dm2_client.py": "82ca541aa7fab84e2a36be5d1f34de6785a54380c44ff465ba4b200abe11c75f",
+    "tools/mdsheets_dm2_verify.py": "e569aa64c4a4562a16c30fffbb7bdd82935263994fd6946bb1fecd2381c642a1",
+    "tools/dm3_extract.py": "fba8526958ae679c30bc5f1eaf9e6a314be46521030b2302499c6e2aa891dc6d",
+    "tools/dm4_resolve.py": "a75351ef83c1b42a18f75e891527dfe2fb1f2eb6a9d313f7e422b794acb675c5",
+    "tools/dm4b_adjudicate.py": "b2c9c7a28ee6923aa455cba3fc89497bcb4fe013e903a4f4ebf00fe42d0caa9f",
+    "tools/dm4c_invariants.py": "7fd42f4a4177cc8f4b553bcb1efb0983f7292fb2547893ab5706cbd754306f04",
+    "tools/dm5_kernel_ir.py": "66791b6520b6c8f0cff2d676afe613ade567955e95d49e54b2bdbe91f6eab4c1",
+    "tools/dm6_predicates.py": "90a24623bdcfa4da28d2c165007ad82929c6fdee78c4bbbbdcb26fc1faaaf67d",
+    "tools/dm7_states.py": "2f7e62d428f9255b580fa67e4a19311d26b09a84ccc3d7187fc42a29c07674f7",
+    "tools/dm8_ontology.py": "ccf4916731334c0ea12c7a58ea5dc36b6bfeccda2e2948c32d20ad53af6fd013",
+    "tools/dm9_authority.py": "0c4bfd1884e156089412579abf407809e53f8b5078dc8121e62447ad0f95b351",
+    "tools/dm10_state_model.py": "3b7e16f5f66bb84c9309357e928a5aa0ccf325d491b752e31072a3fc3720d103",
+    "tools/dm11_transition_evidence.py": "21b9a1157aa4045c8bda7e079c8072093b4147ddd5bc5e35d3961b29f791bbdc",
+    "tools/dm12_constitution.py": "1379e2075969c342635443e6fbc4994a730f1f83a49e226293ebbd73cb041418",
+    "tools/dm13_gap_closure.py": "607a93730de2a8eb985efa93bef2775cc7f29621e8b5248438aec06e4038cfed",
+    "tools/dm14a_completeness.py": "5f4642738804d6062553bcfe5ea7b4a34513f210b68688f18da07337c319e7b9",
+    "tools/dm15_policy_recovery.py": "9ac355ff8e7b5783fdb6453c10416b2801cfde14725a29ed8db2bb07f64b8b69",
+    "tools/dm15b_equivalence.py": "982434312426069795b36deee4476382554fa7c747863a3a69fd06dd58ba87e1",
+    "tools/dm16_step45_completeness.py": "0f06a7ebdbd05cb444c102c54e5522d7c30292c091c6892e0215e2b633c442f6",
+    "tools/dm17_closure_draft.py": "b0ba9d91124918a232e226fe2d3046ce62bda70aec2dbcae1e3532f32d044464",
+    "tools/dm18_ratification_analysis.py": "a3d28c05db03e5ba5549423ca7d7e8bf1ecff96e6fb565590c216474bfcd7565",
+    "tools/dm19_bootstrap_analysis.py": "97db26e9f92d8a40c26634c465322d7679bd673de618c742a4eb16cfe2afcceb",
+    "tools/dm20_acceptance_record.py": "ba1187d6e7d14eacd074df6b1d42cd02da4b16b03d6056d85d56c9825940c65d",
+    "results/dm3/dm3_fact_summary.json": "822b081c17553396b56c3802f4974c61c38e7b92d0a02173425d8ff8d48dcd9a",
+    "results/dm3/dm3_fact_inventory.json": "d62f28e8ad117d82f4dcc99f48e1f012b998f7364b3caaf17903028ed6998379",
+    "results/dm4/dm4_actor_resolution.json": "450b953c87fb069cb0c53e4d83ace678f29b1d85f60e2f44365d772c67b74b4b",
+    "results/dm4/dm4_actor_adjudication.json": "38ef36565c0a3fa6e5e0e55c037089b6e37347085dbb65a9b74a3544a25e4d2a",
+    "results/dm4c/invariant_inventory.json": "af4d26ecfc9cdd9021d9741dd5a5d2933dc5d67066c719d4d99860e5a4961a54",
+    "results/dm5/kernel_ir_manifest.json": "60e454597d43bb04b552cc61d3eedfb6a6273ee6c6a67a72ae2cbc9f3206444f",
+    "results/dm6/predicate_inventory.json": "b8e0e4f167da3906c41bc2f45a03ece8da6048303b5f1cb3cc9c8c65e7b799af",
+    "results/dm7/kernel_state_inventory.json": "b6610888979eb5d79b0d7de9f37e3061d1913bf9b5fc2f329115cf82b4a59df7",
+    "results/dm8/kernel_ontology.json": "a3cce3a600e2b066af8f21e2c670fb71094dd4d9ff2cec5995c9f449f0bb8ebc",
+    "results/dm9/authority_model.json": "1bcbe27d928b6132be2f5adc1ce5f46589f6763b47fbd480088163234faefbdd",
+    "results/dm10/kernel_state_model.json": "1afa15990c9d763d6ea2be0bc8f9dc073a6f416cd08303591f406b9a2d7d3184",
+    "results/dm11/transition_evidence_inventory.json": "79943c6fe672fb9f36b56100ba968673620e4a17dcbd9a9c59b21c51fbc0612d",
+    "results/final/constitutional_principles.json": "751c96c1e8378a8d786dac33c78f9f31722b090744aafd027520002ebbb3cde4",
+    "results/final/constitution_reconstruction.md": "ad653f980f9b4e56ad2b8c216b05b5f0da26a9a2c20ab8b68c7d7f05f54697ed",
+    "results/final/constitutional_gap_closure.json": "fffcc8bafe3a289a802dbb6b6a8c691213a89b0a28674143b9337b2cb38e9961",
+    "results/final/closure_prerequisites.json": "fa857b0e5932ac3d52af5aa7e455df3df54549efdc9c216ad4a7dcbdd195deef",
+    "results/final/project_completion_scores.json": "95173e87b120889a94b13130cb58b97919e39c17096de2d1a77161459c18f8d0",
+    "results/final/governance_policy_references.json": "6a358f81d8f650b71120057ec973e726de884cd10c17ce2265b7e2f8ff1e1739",
+    "results/final/governance_policy_equivalence.json": "6a8e835b7ba2563870d22489874766ba27fc221b4f475bc2a44d2f0f5df9ebab",
+    "results/final/step45_completeness_adjudication.json": "4c6f799d83c9a7c4a7ed31b47a7d06ec651a491576b36847029540fd59c2a394",
+    "results/final/governance_policy_v1_draft.md": "891395770c9302ee65c699126f6fdd57b0b8b13b5e1cc6735a640dadf73f2476",
+    "results/final/governance_policy_traceability.json": "0d286822689f89086500d4c44b46596a19b2dd6b28bb564e92544c01487ce4e5",
+    "results/final/ratification_matrix.json": "5c3471e9c65b538743ced19fe61e5173a401816c0d7884e3262384f2a84878da",
+    "results/final/constitutional_authority_chain.json": "9e47b7d98a6073d1d39331086a45429358ba1311dcf9fed4b29bef55f7360693",
+    "results/final/constitutional_bootstrap_analysis.json": "2658dd456dc05ed07454262a3f8a9471591d9168ccaac76ffe736281a65043e1",
+    "results/final/constitution_acceptance_record.md": "84bdd8696c72ebb381a63d8803dd343891225c9592abb361c59f7589e420c8c3",
+    "ledger/units/mdsheets_units.json": "6da70ea7fcf6c9b6a1f73bda3e785cead98610b6605bf9674de5443ab0437d1b"
+  },
+  "verified_metrics_note": "all metrics above were read from on-disk stage artifacts at freeze time and asserted programmatically"
+}

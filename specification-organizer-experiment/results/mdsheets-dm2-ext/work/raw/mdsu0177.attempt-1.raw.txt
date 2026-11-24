@@ -1,0 +1,29 @@
+{
+  "unit_id": "mdsu0177",
+  "line_start": 21345,
+  "line_end": 22254,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本契約は、Canonical Commit適格性評価と認可を通過した提案が、Kernelを通じてCanonical Historyへ永続化されるまでのトランザクション境界、重複防止、クラッシュ復旧、結果照合を規定する。",
+      "実装は、物理操作の順序、原子性、耐久性、クラッシュ時の判定規則を別途定義しなければならない。",
+      "Idempotency Keyは、少なくとも次の情報に拘束されなければならない。",
+      "Canonical Appendは、宣言された永続化プロトコルに基づき、復旧時にも同じCommit成立判定が可能でなければならない。",
+      "Receiptは、実際に確認できたCommit状態を表さなければならない。",
+      "Replayは次の操作を行ってはならない。",
+      "Canonical CommitはKernelの認可されたCommit経路のみを通る。"
+    ],
+    "lines": [21382, 21498, 21575, 21644, 21712, 21956, 22015]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

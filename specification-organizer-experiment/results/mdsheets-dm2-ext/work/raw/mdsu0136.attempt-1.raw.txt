@@ -1,0 +1,35 @@
+{
+  "unit_id": "mdsu0136",
+  "line_start": 9558,
+  "line_end": 10840,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本案の MUST / MUST NOT は、正式採用された場合の規範要件を表す。",
+      "以下を必須設計原則とする。",
+      "失敗の反復と、同一原因の反復を区別する。",
+      "原因の特定と、再試行の許可を区別する。",
+      "不明・競合・不足した証拠を、正常性へ暗黙に変換しない。",
+      "Canonical History の更新権限を Kernel に限定する。",
+      "LLM の提案は、原因分類・再試行許可・解除許可・安定性認定の唯一の根拠になってはならない。",
+      "古い許可を暗黙に現行として扱ってはならない。",
+      "解除許可を推定してはならない。",
+      "再認定結果から無制限の能力解放を導いてはならない。"
+    ],
+    "lines": [
+      9558,
+      10840
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

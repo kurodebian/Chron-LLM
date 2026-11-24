@@ -1,0 +1,30 @@
+{
+  "unit_id": "mdsu0128",
+  "line_start": 1,
+  "line_end": 1190,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本契約は、STEP-124 の信頼評価を再定義しない。また、証拠を受理したことだけを理由として、Recovery の実行、Canonical History の変更、またはサービス再開を許可しない。",
+      "本契約の目的は、証拠の受理状態が後から変更・失効・無効化された場合に、その証拠に依存して生成された下流判断を特定し、必要な再評価を強制し、Recovery の再認可を明示的な判定として管理することである。",
+      "本契約は、以下を実施・保証するものではない。",
+      "`MUST`",
+      "`MUST NOT`",
+      "`SHOULD`",
+      "`MAY`",
+      "必須の非同値関係"
+    ],
+    "lines": [26, 47, 62, 80, 81, 82, 83, 92]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "unit_id": "mdsu0182",
+  "line_start": 1,
+  "line_end": 1209,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本 STEP では、STEP-174 で検出・要求・実行された停止または安全縮退について、停止後の結果照合、未確定 Commit、外部副作用、補償処理、残留義務、再起動、再稼働認可の再評価を規範化します。",
+      "照合範囲は明示的に固定しなければなりません。",
+      "これらの区別は、記録、状態遷移、API、テスト、受入判定のすべてで保持しなければなりません。",
+      "再起動前に、以下を確認しなければなりません。"
+    ],
+    "lines": [3, 95, 108, 626]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

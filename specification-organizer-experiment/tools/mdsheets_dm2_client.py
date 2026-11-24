@@ -247,6 +247,10 @@ def call_openai_chat(
         "api": "openai",
         "endpoint": f"{config.base_url}/chat/completions",
         "model": model,
+        # Adjudication 2026-11-21 (option B): server-reported model identifier
+        # per attempt, recorded verbatim from the response. `model` above stays
+        # the requested config value; identity claims derive from this field.
+        "model_reported": response.get("model"),
         "sampling_parameters": {
             "temperature": config.temperature,
             "seed": config.seed,

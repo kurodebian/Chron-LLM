@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0215",
+  "line_start": 7355,
+  "line_end": 8717,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-208 は、STEP-207 において提案・承認・実行された可能性のある History Reconciliation の結果を、実行主体とは独立した検証主体が評価し、その正当性・完全性・整合性・証拠充足性を判定するための契約を定義する。",
+      "本契約の目的は、Reconciliation の実行成功をそのまま正当性の証明として扱わず、変更前後の Canonical History、証拠、権限、整合性アンカー、依存する Proof・Projection・Attestation を別々に検証し、結果に基づいて後続処理を制御することである。",
+      "本契約は、検証・証拠構成・判定条件を定義する。",
+      "必須入力が欠落・矛盾・検証不能の場合、通常の検証を開始してはならない。",
+      "検証主体は結果を報告できるが、独立検証の実施だけを根拠に Canonical History を変更してはならない。"
+    ],
+    "lines": [7355, 8717]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "component-specific"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

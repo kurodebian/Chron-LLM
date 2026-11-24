@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0184",
+  "line_start": 2012,
+  "line_end": 2811,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本契約は、次の5つの制御領域を定義します。",
+      "本契約は、正規 History の直接書換え、評価結果からの自動承認、失効の暗黙的な伝播完了、または未確認の全体受容を許可しません。",
+      "各段階は独立した結果を持ちます。前段階の成功を後段階の成功として扱ってはなりません。",
+      "実際の職務分離、複数承認の要否、署名要件は、既存の権限ポリシーと照合したうえで確定しなければなりません。",
+      "条件を機械的に強制できない場合、文書上の記載だけを根拠に「強制済み」としてはなりません。"
+    ],
+    "lines": [2054, 2062, 2081, 2107, 2249]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

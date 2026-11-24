@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0220",
+  "line_start": 13156,
+  "line_end": 14380,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Canonical History Governance Runtime Enforcement Observability / Decision Traceability / Enforcement Drift Detection / Audit Evidence Contract",
+      "本契約は、Canonical History Governance に関する Runtime Policy Enforcement の観測、Decision Traceability、Enforcement Drift Detection、Audit Evidence の完全性、および Monitoring Failure の扱いを規定する。",
+      "本契約の中心的な規範は、観測できたことと実際に起きたこと、ログに記録されたことと検証されたこと、Drift を検出したことと原因が確定したことを、厳密に分離する点にある。"
+    ],
+    "lines": [13156, 14380]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

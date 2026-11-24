@@ -1,0 +1,571 @@
+{
+  "dm": "DM16",
+  "unresolved_item_count_45_14": 15,
+  "unaccepted_status_fields_45_15": [
+    {
+      "line": 12408,
+      "verbatim": "GOVERNANCE\\_AUTHORITY            \\= UNRESOLVED"
+    },
+    {
+      "line": 12410,
+      "verbatim": "RISK\\_ACCEPTANCE\\_POLICY          \\= UNRESOLVED"
+    },
+    {
+      "line": 12412,
+      "verbatim": "EVIDENCE\\_ACCEPTANCE\\_RULES       \\= DRAFT"
+    },
+    {
+      "line": 12414,
+      "verbatim": "CHANGE\\_APPROVAL\\_CONTRACT        \\= DRAFT"
+    },
+    {
+      "line": 12416,
+      "verbatim": "FREEZE\\_GATE                     \\= PROPOSED"
+    },
+    {
+      "line": 12418,
+      "verbatim": "PRODUCTION\\_AUTHORIZATION        \\= SEPARATE\\_GATE\\_REQUIRED"
+    },
+    {
+      "line": 12420,
+      "verbatim": "COMPLIANCE\\_CONFORMANCE          \\= NOT\\_VERIFIED"
+    }
+  ],
+  "items": {
+    "Governance Authority Registry": {
+      "line": 12388,
+      "verbatim": "1. Governance Authority Registry — 承認権限の定義・保存・失効方式。",
+      "referenced_requirement": "closure_prerequisites G1: DM4C-00370: 別途採用された Governance Policy に従う",
+      "principles": [
+        {
+          "id": "P8",
+          "statement": "LLM output is confined to candidate generation and critique; adjudication author"
+        }
+      ],
+      "kernel_component": "adjudication_anchor",
+      "obligation": "transition_approval_authority",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "権限レジストリ",
+          "line_excerpt": "\"object\": \"| `AUTHORITY` | 権限主体・権限レジストリ上の識別対象 |\","
+        },
+        {
+          "file": "results/dm4/dm4_actor_resolution.json",
+          "token": "Governance Authority Registry",
+          "line_excerpt": "\"evidence_phrase\": \"Governance Authority Registry — 承認権限の定義・保存・失効方式\","
+        },
+        {
+          "file": "results/dm4c/invariant_inventory.json",
+          "token": "権限レジストリ",
+          "line_excerpt": "\"assertion\": \"| `AUTHORITY` | 権限主体・権限レジストリ上の識別対象 |\","
+        }
+      ],
+      "minimum_closure": "承認権限の定義・保存・失効方式。"
+    },
+    "Role Separation": {
+      "line": 12389,
+      "verbatim": "2. Role Separation — 同一主体による提案・承認・実行・検証の許容範囲。",
+      "referenced_requirement": "1-74.md:11981 — 職務分離の例外、緊急時の兼務、代替承認者の条件は未確定とする。",
+      "principles": [
+        {
+          "id": "P8",
+          "statement": "LLM output is confined to candidate generation and critique; adjudication author"
+        },
+        {
+          "id": "P4",
+          "statement": "Every permission is paired with an explicit prohibition (guard + deterrence); pr"
+        }
+      ],
+      "kernel_component": "adjudication_anchor",
+      "obligation": "exception_requester_approval_authority",
+      "obligation_class": "NOT_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "職務分離",
+          "line_excerpt": "\"object\": \"職務分離が要求される場合、単一主体による全工程の実行を許可してはならない。具体的な分離要件が未確定の場合は、既存の権限・セキュリティ契約との整合を確認する\","
+        },
+        {
+          "file": "results/dm4/dm4_actor_resolution.json",
+          "token": "職務分離",
+          "line_excerpt": "\"evidence_phrase\": \"## **45.4. Authority と職務分離**\","
+        },
+        {
+          "file": "results/dm4c/invariant_inventory.json",
+          "token": "職務分離",
+          "line_excerpt": "\"assertion\": \"| OI-177-05 | 裁定者・承認者・実行者の職務分離 |\","
+        }
+      ],
+      "minimum_closure": "同一主体による提案・承認・実行・検証の許容範囲。"
+    },
+    "Risk Taxonomy": {
+      "line": 12390,
+      "verbatim": "3. Risk Taxonomy — リスク分類、評価尺度、重大度の閾値。",
+      "referenced_requirement": "175-199.md:21224 — Finding の存在だけでは、違反の重大性や裁定上の影響は確定しない。重大度・影響範囲・ブロッカー該当性は、適用される Validation Profile と Governance Policy によって決定する。",
+      "principles": [
+        {
+          "id": "P4",
+          "statement": "Every permission is paired with an explicit prohibition (guard + deterrence); pr"
+        }
+      ],
+      "kernel_component": "validation_gate_plane",
+      "obligation": "final_prohibition_conditions",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm10/kernel_state_model.json",
+          "token": "重大度",
+          "line_excerpt": "\"evidence_phrase\": \"重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_inventory.json",
+          "token": "重大度",
+          "line_excerpt": "\"phrase\": \"重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_report.md",
+          "token": "重大度",
+          "line_excerpt": "| E-048 | 重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない | DM3-00287, DM4C-00373, D"
+        }
+      ],
+      "minimum_closure": "リスク分類、評価尺度、重大度の閾値。"
+    },
+    "Risk Acceptance Policy": {
+      "line": 12391,
+      "verbatim": "4. Risk Acceptance Policy — 受容可能なリスクと受容禁止条件。",
+      "referenced_requirement": "100-124.md:6925 — リスク例外を受容した Finding は、原則として「修正済み」として Closure しない。例外を保持した状態と残留リスクを明示し、別途採用されたポリシーで例外付き Closure を認める場合のみ、その区別を維持した状態を使用する。",
+      "principles": [
+        {
+          "id": "P1",
+          "statement": "Canonical History is the sole canonical truth; only the Kernel Commit Authority "
+        },
+        {
+          "id": "P2",
+          "statement": "No component may modify Canonical History outside the Commit Protocol; direct mu"
+        },
+        {
+          "id": "P9",
+          "statement": "Replication is evidence, not authority: replica counts or digest agreement never"
+        }
+      ],
+      "kernel_component": "commit_authority_boundary",
+      "obligation": "final_prohibition_conditions",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm11/transition_evidence_inventory.json",
+          "token": "Risk Acceptance",
+          "line_excerpt": "\"phrase\": \"Residual Risk Acceptance — 復旧後に残存するリスクが明示され、権限を持つ主体によって受容または拒否されたか\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_report.md",
+          "token": "Risk Acceptance",
+          "line_excerpt": "| E-015 | T5 NonTransition | Residual Risk Acceptance — 復旧後に残存するリスクが明示され、権限を持つ主体によって受容または拒否されたか |"
+        },
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "Risk Acceptance",
+          "line_excerpt": "\"object\": \"Residual Risk Acceptance — 復旧後に残存するリスクが明示され、権限を持つ主体によって受容または拒否されたか\","
+        }
+      ],
+      "minimum_closure": "受容可能なリスクと受容禁止条件。"
+    },
+    "Evidence Trust Model": {
+      "line": 12392,
+      "verbatim": "5. Evidence Trust Model — 証拠の来歴・真正性・独立性の評価方式。",
+      "referenced_requirement": "1-74.md:12099 — ## **45.7. Evidence Acceptance / Compliance Evidence**",
+      "principles": [
+        {
+          "id": "P5",
+          "statement": "Authority is evidence-bound: operations require authority evidence bound to iden"
+        },
+        {
+          "id": "P4",
+          "statement": "Every permission is paired with an explicit prohibition (guard + deterrence); pr"
+        }
+      ],
+      "kernel_component": "evidence_registry",
+      "obligation": "recognition_requirements",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "Evidence Trust",
+          "line_excerpt": "\"evidence_phrase\": \"STEP-124 — Recovery Evidence Trust / External Execution Attestation / Reconciliation Autho"
+        },
+        {
+          "file": "results/dm4/dm4_actor_resolution.json",
+          "token": "Evidence Trust",
+          "line_excerpt": "\"evidence_phrase\": \"STEP-124 — Recovery Evidence Trust / External Execution Attestation / Reconciliation Autho"
+        },
+        {
+          "file": "results/final/governance_policy_references.json",
+          "token": "Evidence Registry",
+          "line_excerpt": "\"heading\": \"# **Step 58 — Evidence Registry / Trust Policy Versioning / Acceptance Decision Ledger Contract**\""
+        }
+      ],
+      "minimum_closure": "証拠の来歴・真正性・独立性の評価方式。"
+    },
+    "Approval Signature": {
+      "line": 12393,
+      "verbatim": "6. Approval Signature — 承認の署名・ダイジェスト・時刻の検証方式。",
+      "referenced_requirement": "closure_prerequisites G8: Digest は改変検出の一要素であり、作成主体の真正性、承認権限、実行の実在性、意味的正しさを単独で証明しない。真正性が要求される場合は、既存の署名・鍵管理・権限検証契約に接続する",
+      "principles": [
+        {
+          "id": "P5",
+          "statement": "Authority is evidence-bound: operations require authority evidence bound to iden"
+        }
+      ],
+      "kernel_component": "evidence_registry",
+      "obligation": "transition_approval_authority",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm11/transition_evidence_inventory.json",
+          "token": "署名",
+          "line_excerpt": "\"phrase\": \"Signature検証に成功した場合も、署名主体の権限、署名時のPolicy、鍵の有効性、署名対象Claimの真偽を別途検証する\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_report.md",
+          "token": "署名",
+          "line_excerpt": "| E-025 | | Trust / Key Lifecycle | 署名・主体・権限・取消しの検証 | `NOT_VERIFIED` | | DM3-00358, DM4C-00270 |"
+        },
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "署名",
+          "line_excerpt": "\"object\": \"ただし、ダイジェストだけでは、作成者の真正性、実行主体の権限、時刻の信頼性、対象ファイルの規範的権威は証明されない。必要な場合は署名、信頼できる時刻証拠、権限記録、独立検証を別途要求する\","
+        }
+      ],
+      "minimum_closure": "承認の署名・ダイジェスト・時刻の検証方式。"
+    },
+    "Decision Revocation": {
+      "line": 12394,
+      "verbatim": "7. Decision Revocation — 承認取消・失効・再審査の意味。",
+      "referenced_requirement": "1-74.md:12259 — 4. 承認の失効・期限・条件を明示する。",
+      "principles": [
+        {
+          "id": "P5",
+          "statement": "Authority is evidence-bound: operations require authority evidence bound to iden"
+        },
+        {
+          "id": "P6",
+          "statement": "Revocation propagates: invalidation of a decision must revalidate dependents; re"
+        }
+      ],
+      "kernel_component": "authorization_revocation_propagation",
+      "obligation": "final_prohibition_conditions",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm10/kernel_state_model.json",
+          "token": "失効",
+          "line_excerpt": "\"失効\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_inventory.json",
+          "token": "失効",
+          "line_excerpt": "\"失効\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_report.md",
+          "token": "失効",
+          "line_excerpt": "| E-001 | * `REVOKED`: 権限ある主体による失効が正式に記録された状態 | REVOKED | DM3-00306, DM4C-00012 |"
+        }
+      ],
+      "minimum_closure": "承認取消・失効・再審査の意味。"
+    },
+    "Freeze Scope": {
+      "line": 12395,
+      "verbatim": "8. Freeze Scope — Freeze 対象を仕様・実装・テスト・環境のどこまで含めるか。",
+      "referenced_requirement": "1-74.md:12430 — Step 45 では、提案・承認・実行・検証・Risk Acceptance・Freeze・Production Authorization を別々の決定として定義した。ただし、権限レジストリ、Risk Acceptance Policy、証拠受入規則、Freeze の正式条件は未確定である。Governance の完全性や外部規範への適合性は証明されていない。",
+      "principles": [
+        {
+          "id": "P1",
+          "statement": "Canonical History is the sole canonical truth; only the Kernel Commit Authority "
+        }
+      ],
+      "kernel_component": "NONE_KERNEL",
+      "obligation": "transition_approval_authority",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/architecture/dm2_baseline_snapshot_2026-11-23.md",
+          "token": "FROZEN",
+          "line_excerpt": "FREEZE STATUS: FROZEN — any change to the 226 records or logs invalidates"
+        },
+        {
+          "file": "results/architecture/dm2_to_ir_mapping.md",
+          "token": "FROZEN",
+          "line_excerpt": "IR node can be traced back to the frozen baseline digest inventory."
+        },
+        {
+          "file": "results/dm10/kernel_state_model.json",
+          "token": "Freeze",
+          "line_excerpt": "\"freeze condition\": ["
+        }
+      ],
+      "minimum_closure": "Freeze 対象を仕様・実装・テスト・環境のどこまで含めるか。"
+    },
+    "Freeze Exit Criteria": {
+      "line": 12396,
+      "verbatim": "9. Freeze Exit Criteria — Freeze 後の変更・解除・再承認の条件。",
+      "referenced_requirement": "1-74.md:12430 — Step 45 では、提案・承認・実行・検証・Risk Acceptance・Freeze・Production Authorization を別々の決定として定義した。ただし、権限レジストリ、Risk Acceptance Policy、証拠受入規則、Freeze の正式条件は未確定である。Governance の完全性や外部規範への適合性は証明されていない。",
+      "principles": [
+        {
+          "id": "P1",
+          "statement": "Canonical History is the sole canonical truth; only the Kernel Commit Authority "
+        }
+      ],
+      "kernel_component": "NONE_KERNEL",
+      "obligation": "transition_approval_authority",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/architecture/dm2_baseline_snapshot_2026-11-23.md",
+          "token": "FROZEN",
+          "line_excerpt": "FREEZE STATUS: FROZEN — any change to the 226 records or logs invalidates"
+        },
+        {
+          "file": "results/architecture/dm2_to_ir_mapping.md",
+          "token": "FROZEN",
+          "line_excerpt": "IR node can be traced back to the frozen baseline digest inventory."
+        },
+        {
+          "file": "results/dm3/dm3_extraction_report.md",
+          "token": "FROZEN",
+          "line_excerpt": "Inputs: the frozen DM2 baseline (226 records, aggregate digest"
+        }
+      ],
+      "minimum_closure": "Freeze 後の変更・解除・再承認の条件。"
+    },
+    "Production Gate": {
+      "line": 12397,
+      "verbatim": "10. Production Gate — Freeze と運用開始の依存関係。",
+      "referenced_requirement": "1-74.md:12300 — Freeze は Production Authorization と同義ではない。",
+      "principles": [],
+      "kernel_component": "NONE_KERNEL",
+      "obligation": null,
+      "obligation_class": null,
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "PRODUCTION",
+          "line_excerpt": "\"evidence_phrase\": \"DRY\\\\_RUN\\\\_RESULT MUST\\\\_NOT\\\\_BE\\\\_TREATED\\\\_AS\\\\_PRODUCTION\\\\_EXECUTION\\\\_RESULT.\","
+        },
+        {
+          "file": "results/impl_verification/adoption_note_dm2_reconstruction_2026-11-23.md",
+          "token": "PRODUCTION",
+          "line_excerpt": "literal markers, not byte-identical reproductions of the never-completed"
+        },
+        {
+          "file": "results/impl_verification/state_note_2026-11-23.md",
+          "token": "PRODUCTION",
+          "line_excerpt": "marker rule table); NOT byte-identical reproduction of the original LLM"
+        }
+      ],
+      "minimum_closure": "Freeze と運用開始の依存関係。"
+    },
+    "Compliance Mapping": {
+      "line": 12398,
+      "verbatim": "11. Compliance Mapping — 外部規範と内部 Contract の対応関係。",
+      "referenced_requirement": "175-199.md:19952 — 2. Contract Adoption — 特定の契約・バージョンが、権限を持つ主体によって正式採用されたか。",
+      "principles": [],
+      "kernel_component": "NONE_KERNEL",
+      "obligation": null,
+      "obligation_class": null,
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/final/constitution_completeness_report.md",
+          "token": "ratification",
+          "line_excerpt": "Special handling: G4 ← DM9 method statement; G5 ← corpus VERSION draft field + measured ratification absence; "
+        },
+        {
+          "file": "results/final/constitutional_gap_closure.json",
+          "token": "ratification",
+          "line_excerpt": "\"gap\": \"Normative ratification (draft status)\","
+        },
+        {
+          "file": "results/final/gap_closure_report.md",
+          "token": "ratification",
+          "line_excerpt": "| G5 | Normative ratification (draft status) | UNDEFINED | — | no | no | — |"
+        }
+      ],
+      "minimum_closure": "外部規範と内部 Contract の対応関係。"
+    },
+    "Audit Independence": {
+      "line": 12399,
+      "verbatim": "12. Audit Independence — 独立検証者の要件と例外。",
+      "referenced_requirement": "1-74.md:12399 — 12. Audit Independence — 独立検証者の要件と例外。",
+      "principles": [
+        {
+          "id": "P5",
+          "statement": "Authority is evidence-bound: operations require authority evidence bound to iden"
+        }
+      ],
+      "kernel_component": "evidence_registry",
+      "obligation": null,
+      "obligation_class": null,
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm10/kernel_state_model.json",
+          "token": "監査",
+          "line_excerpt": "\"監査\""
+        },
+        {
+          "file": "results/dm11/transition_evidence_inventory.json",
+          "token": "監査",
+          "line_excerpt": "\"phrase\": \"| `CCI-OPEN-11` | Quarantine の権限 | 隔離・解除の決定主体、証拠、監査要件\","
+        },
+        {
+          "file": "results/dm11/transition_evidence_report.md",
+          "token": "監査",
+          "line_excerpt": "| E-043 | 状態遷移には、遷移元・遷移先・実行主体・判定根拠・証拠参照・対象バージョンを記録する。状態の変更だけで過去の監査記録を上書きしてはならない | 実行主体 | DM3-00401, DM4C-00350"
+        }
+      ],
+      "minimum_closure": "独立検証者の要件と例外。"
+    },
+    "Emergency Change": {
+      "line": 12400,
+      "verbatim": "13. Emergency Change — 緊急変更の承認・事後検証・期限。",
+      "referenced_requirement": "1-74.md:11981 — 職務分離の例外、緊急時の兼務、代替承認者の条件は未確定とする。",
+      "principles": [
+        {
+          "id": "P4",
+          "statement": "Every permission is paired with an explicit prohibition (guard + deterrence); pr"
+        }
+      ],
+      "kernel_component": "prohibition_guard_set",
+      "obligation": "exception_requester_approval_authority",
+      "obligation_class": "NOT_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm3/dm3_fact_inventory.json",
+          "token": "緊急",
+          "line_excerpt": "\"object\": \"Incident の重大度、対応期限、エスカレーション、または管理者からの口頭・非構造化指示だけで、必要な Authorization を代替してはならない。ただし、別の採用済み契約が緊急権限を明示"
+        },
+        {
+          "file": "results/dm4/dm4_actor_resolution.json",
+          "token": "緊急",
+          "line_excerpt": "\"evidence_phrase\": \"Emergency Authority — 緊急操作の権限と制約。通常の Commit 規則との関係\","
+        },
+        {
+          "file": "results/dm4c/invariant_inventory.json",
+          "token": "緊急",
+          "line_excerpt": "\"assertion\": \"Incident の重大度、対応期限、エスカレーション、または管理者からの口頭・非構造化指示だけで、必要な Authorization を代替してはならない。ただし、別の採用済み契約が緊急権限"
+        }
+      ],
+      "minimum_closure": "緊急変更の承認・事後検証・期限。"
+    },
+    "Decision Persistence": {
+      "line": 12401,
+      "verbatim": "14. Decision Persistence — Governance Decision の保存先と Canonical History との関係。",
+      "referenced_requirement": "1-74.md:12315 — 承認証拠が存在するだけで Canonical Mutation を実行してはならない。Commit は引き続き Kernel の決定権に属する。",
+      "principles": [
+        {
+          "id": "P2",
+          "statement": "No component may modify Canonical History outside the Commit Protocol; direct mu"
+        },
+        {
+          "id": "P7",
+          "statement": "Recovery and replay are deterministic reconstructions of state from canonical hi"
+        },
+        {
+          "id": "P1",
+          "statement": "Canonical History is the sole canonical truth; only the Kernel Commit Authority "
+        }
+      ],
+      "kernel_component": "canonical_history_ledger",
+      "obligation": "transition_approval_authority",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/architecture/codegen_gap_analysis.md",
+          "token": "commit",
+          "line_excerpt": "value}, actions [commit, reject, defer, retry, retry-penalty, abort], and"
+        },
+        {
+          "file": "results/dm10/kernel_state_model.json",
+          "token": "commit",
+          "line_excerpt": "\"evidence_phrase\": \"定義候補：主体別権限、認可結果、Commit 状態遷移、GATED 境界、対象への認可束縛、不変条件、受入試験\","
+        },
+        {
+          "file": "results/dm10/state_model_report.md",
+          "token": "commit",
+          "line_excerpt": "DM11_TRANSITION_EVIDENCE_INVENTORY — verbatim inventory of explicit transition/lifecycle statements in dm3 fac"
+        }
+      ],
+      "minimum_closure": "Governance Decision の保存先と Canonical History との関係。"
+    },
+    "Conflicting Decisions": {
+      "line": 12402,
+      "verbatim": "15. Conflicting Decisions — 競合する承認・拒否・Risk Acceptance の裁定規則。",
+      "referenced_requirement": "closure_prerequisites G7: `OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない",
+      "principles": [
+        {
+          "id": "P8",
+          "statement": "LLM output is confined to candidate generation and critique; adjudication author"
+        },
+        {
+          "id": "P3",
+          "statement": "Uncertainty is preserved, never collapsed: an unknown outcome is not abandonment"
+        }
+      ],
+      "kernel_component": "uncertainty_preservation",
+      "obligation": "transition_approval_authority",
+      "obligation_class": "PARTIALLY_SATISFIED",
+      "completion_evidence_elsewhere": [
+        {
+          "file": "results/dm10/kernel_state_model.json",
+          "token": "矛盾",
+          "line_excerpt": "\"phrase\": \"PASS の宣言には、対象 Scope、Baseline、Window、Policy Version、評価時点、Evidence Manifest、判定主体を付ける。未実行試験、欠測データ、未解決の"
+        },
+        {
+          "file": "results/dm11/transition_evidence_inventory.json",
+          "token": "矛盾",
+          "line_excerpt": "\"phrase\": \"PASS の宣言には、対象 Scope、Baseline、Window、Policy Version、評価時点、Evidence Manifest、判定主体を付ける。未実行試験、欠測データ、未解決の"
+        },
+        {
+          "file": "results/dm11/transition_evidence_report.md",
+          "token": "矛盾",
+          "line_excerpt": "| E-013 | PASS の宣言には、対象 Scope、Baseline、Window、Policy Version、評価時点、Evidence Manifest、判定主体を付ける。未実行試験、欠測データ、未解決の矛"
+        }
+      ],
+      "minimum_closure": "競合する承認・拒否・Risk Acceptance の裁定規則。"
+    }
+  },
+  "closure_sequence_minimal": [
+    "Governance Authority Registry (45.14-1)",
+    "Role Separation bounds (45.14-2)",
+    "Contract Adoption clause with authority (175-199.md:19952)",
+    "Conflicting Decisions rule (closure G7 obligation clause)"
+  ],
+  "dependency_order": [
+    "Registry before everything (45.5.2-6 承認主体の権限と適用範囲が検証されている; 45.9.1-1 Identity+Authority 検証)",
+    "Role Separation before exception/emergency items (11981)",
+    "Evidence Acceptance formalization before Freeze authorization (45.10.2 Evidence Acceptance が成立)",
+    "Adoption/ratification clause before COMPLIANCE_CONFORMANCE verification (G5)",
+    "Adoption clause before Governance Policy ratification signature",
+    "Approval Signature deferred with G8 (DM14A: G8 DEFERRED)"
+  ],
+  "completion_readiness_percent": 40,
+  "readiness_rubric": "DM15B obligations SATISFIED=1.0 / PARTIAL=0.5 / NOT=0.0, mean over 5",
+  "can_be_ratified_today": false,
+  "ratification_blockers": [
+    {
+      "verbatim": "STATUS                  \\= DRAFT",
+      "file": "1-74.md"
+    },
+    {
+      "evidence": "GOVERNANCE\\_AUTHORITY            \\= UNRESOLVED"
+    },
+    {
+      "evidence": "175-199.md:19952 — 2. Contract Adoption — 特定の契約・バージョンが、権限を持つ主体によって正式採用されたか。"
+    },
+    {
+      "evidence": "DM14A: ratification clause measured 0 hits across corpus"
+    }
+  ],
+  "smallest_change": "三条の定義条項のみ: (1) Governance Authority Registry の承認権限定義・保存・失効方式、(2) 職務分離の許容範囲定義、(3) 権限を持つ主体による正式採用条項の追加（175-199.md の採用要求条項に従う）。残りの 12 項目は v1.0 採用の前提ではない（kernel outline に freeze/production コンポーネントなし、署名は G8 DEFERRED、commit境界・失効伝播・矛盾保持は既に kernel 側証拠存在）。"
+}

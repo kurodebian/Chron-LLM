@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0160",
+  "line_start": 5873,
+  "line_end": 6918,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-155 — Assurance Control-Plane Integrity / Trigger-to-Decision Traceability / Scheduler Completeness / Monitoring Independence / Fail-Safe Degradation Contract**",
+      "本STEPでは、STEP-154までに定義した継続的保証・再評価・閉包監視の仕組み自体を監査対象とし、トリガーの発生から保証判断・制約反映・回復確認までの完全な追跡可能性を規範化します。",
+      "主要な設計原則は、監視対象が正常であることと、監視機構が正常に動作していることを分離することです。監視機構の故障、イベントの欠落、スケジューラの停止、キュー飽和、再評価の未実行を検出できない状態を、正常な保証状態として扱ってはなりません。"
+    ],
+    "lines": [5873, 5875, 5877]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "component-specific"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0186",
+  "line_start": 3536,
+  "line_end": 4524,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-179 — Replay Checkpoint Integrity / Incremental Reconstruction / History Compaction Safety / Projection Rebuild Reconciliation / Recovery Certification Contract",
+      "本STEPでは、STEP-178の決定再生・決定論的状態再構築・取消し競合・伝播回復の契約を前提に、Checkpointの完全性、Incremental Reconstructionの同値性、History Compactionの安全性、Projection再構築の整合性、Recovery Certificationの成立条件を規定する。"
+    ],
+    "lines": [3536, 3538]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0221",
+  "line_start": 14381,
+  "line_end": 15648,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本契約は、STEP-213 の Observability、Decision Traceability、Drift Detection および Monitoring Gap から得られた情報を、Incident Triage、Evidence-Based Severity Assessment、Impact Assessment、Containment Authorization、Escalation、Containment Verification に接続するための規範を定義する。",
+      "必須の権限、証拠、Containment 条件または Closure 条件が未解決の場合、該当する操作・Incident に対して無条件の実行許可または Closure を認めてはならない。"
+    ],
+    "lines": [14381, 15648]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

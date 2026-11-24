@@ -1,0 +1,31 @@
+{
+  "unit_id": "mdsu0185",
+  "line_start": 2812,
+  "line_end": 3535,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "単一の成功状態に圧縮しないこと",
+      "本契約は次の領域を定義します。",
+      "主張することを禁止します",
+      "持たなければなりません"
+    ],
+    "lines": [
+      2816,
+      2856,
+      2865,
+      2898
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

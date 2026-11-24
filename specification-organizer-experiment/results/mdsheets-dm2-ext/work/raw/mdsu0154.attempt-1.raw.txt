@@ -1,0 +1,26 @@
+{
+  "unit_id": "mdsu0154",
+  "line_start": 1203,
+  "line_end": 2575,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-151 は、閉包証明の発行後に発生する変化を検出・分類し、証明の現行性を再評価し、必要に応じて無効化・失効・下流消費者への伝播・再閉包評価を行うための規範契約である。",
+      "本 STEP は、監視の実行、リポジトリへの変更、証明の発行・失効、運用再開、Freeze を自動的に許可するものではない。",
+      "`MUST`：必須。",
+      "`MUST NOT`：禁止。"
+    ],
+    "lines": [1287, 1291, 1295, 1296]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

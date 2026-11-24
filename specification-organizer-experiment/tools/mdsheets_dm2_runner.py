@@ -355,6 +355,9 @@ def extract_one_unit(
         "client": {
             "api": metadata.get("api", "openai"),
             "model": metadata.get("model"),
+            # Adjudication 2026-11-21 (option B): server-reported identifier,
+            # logged per attempt alongside the requested config value.
+            "model_reported": metadata.get("model_reported"),
             "sampling_parameters": metadata.get("sampling_parameters"),
             "grammar_mode": metadata.get("grammar_mode"),
             "finish_reason": metadata.get("finish_reason"),

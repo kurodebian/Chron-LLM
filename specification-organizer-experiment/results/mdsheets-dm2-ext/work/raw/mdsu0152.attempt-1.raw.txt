@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0152",
+  "line_start": 27894,
+  "line_end": 29181,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-149 governs the lifecycle of the cross-consumer currentness certificate introduced by STEP-148.",
+      "Its prior successful issuance MUST NOT be treated as proof that the same conditions still hold after relevant state changes.",
+      "STEP-149 MUST preserve the identity and evidence of the original assessment.",
+      "Re-certification MUST create a new, linked decision and certificate revision or identity according to the adopted identity policy.",
+      "It MUST NOT rewrite the original assessment as if the regression had never occurred."
+    ],
+    "lines": [27941, 27945, 28056]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "dm": "DM15B",
+  "step45_location": {
+    "file": "1-74.md",
+    "line_start": 11855,
+    "line_end": 12449,
+    "lines": 595
+  },
+  "step45_status_lines": [
+    {
+      "line": 11861,
+      "verbatim": "STATUS                  \\= DRAFT"
+    },
+    {
+      "line": 11871,
+      "verbatim": "GOVERNANCE\\_CONFORMANCE   \\= NOT\\_VERIFIED"
+    },
+    {
+      "line": 12406,
+      "verbatim": "STEP-45                         \\= DRAFT"
+    },
+    {
+      "line": 12408,
+      "verbatim": "GOVERNANCE\\_AUTHORITY            \\= UNRESOLVED"
+    },
+    {
+      "line": 12440,
+      "verbatim": "STATUS                \\= NOT\\_STARTED"
+    }
+  ],
+  "obligations": {
+    "transition_approval_authority": {
+      "classification": "PARTIALLY_SATISFIED",
+      "defining_hits": [
+        {
+          "line": 11978,
+          "verbatim": "* Freeze Authority は、対象成果物と Gate の判定条件に基づいて決定する。  "
+        },
+        {
+          "line": 11979,
+          "verbatim": "* Production Authority は、Freeze 判定だけでなく運用開始・再開に必要な条件を確認する。"
+        },
+        {
+          "line": 12296,
+          "verbatim": "* Freeze Authority が判定を行っている。"
+        }
+      ],
+      "structure_hits": [
+        {
+          "line": 11926,
+          "verbatim": "## **45.3. Governance の決定領域**"
+        },
+        {
+          "line": 11930,
+          "verbatim": "| 決定領域 | 対象 | 決定結果の意味 |"
+        },
+        {
+          "line": 12032,
+          "verbatim": "6. 承認主体の権限と適用範囲が検証されている。  "
+        },
+        {
+          "line": 12256,
+          "verbatim": "1. 承認者の Identity と Authority を検証する。  "
+        }
+      ],
+      "unresolved_hits": [
+        {
+          "line": 12430,
+          "verbatim": "Step 45 では、提案・承認・実行・検証・Risk Acceptance・Freeze・Production Authorization を別々の決定として定義した。ただし、権限レジストリ、Risk Acceptance Policy、証拠受入規則、Freeze の正式条件は未確定である。Governance の完全性や外部規範への適合性は証明されていない。"
+        }
+      ]
+    },
+    "recognition_requirements": {
+      "classification": "PARTIALLY_SATISFIED",
+      "defining_hits": [],
+      "structure_hits": [
+        {
+          "line": 11923,
+          "verbatim": "7. 未解決事項を隠すことで承認条件を満たしたように見せてはならない。  "
+        },
+        {
+          "line": 12025,
+          "verbatim": "### **45.5.2. 承認条件**"
+        },
+        {
+          "line": 12079,
+          "verbatim": "### **45.6.2. 受容条件**"
+        },
+        {
+          "line": 12123,
+          "verbatim": "### **45.7.2. Evidence Acceptance 条件**"
+        }
+      ],
+      "unresolved_hits": []
+    },
+    "policy_author_approval_authority": {
+      "classification": "PARTIALLY_SATISFIED",
+      "defining_hits": [],
+      "structure_hits": [
+        {
+          "line": 11917,
+          "verbatim": "1. 提案者は、自らの提案だけを根拠にその提案を承認できない。  "
+        },
+        {
+          "line": 12346,
+          "verbatim": "GOV-INV-01  ProposalDoesNotImplyApproval"
+        }
+      ],
+      "unresolved_hits": []
+    },
+    "exception_requester_approval_authority": {
+      "classification": "NOT_SATISFIED",
+      "defining_hits": [],
+      "structure_hits": [],
+      "unresolved_hits": [
+        {
+          "line": 11981,
+          "verbatim": "職務分離の例外、緊急時の兼務、代替承認者の条件は未確定とする。"
+        },
+        {
+          "line": 12097,
+          "verbatim": "Risk Acceptance がこれらの条件を例外的に扱えるかどうかは、別途明示的に規定する必要がある。"
+        }
+      ]
+    },
+    "final_prohibition_conditions": {
+      "classification": "PARTIALLY_SATISFIED",
+      "defining_hits": [],
+      "structure_hits": [
+        {
+          "line": 12262,
+          "verbatim": "7. 競合する承認・拒否がある場合、優先順位を推測しない。  "
+        },
+        {
+          "line": 12334,
+          "verbatim": "| `GOV-T-12` | 競合する承認と拒否 | 未定義の優先順位を推測しない |"
+        },
+        {
+          "line": 12342,
+          "verbatim": "| `GOV-T-20` | Governance Decision の記録失敗 | 成功した承認記録と推測しない |"
+        },
+        {
+          "line": 12362,
+          "verbatim": "GOV-INV-09  UnauthorizedDecisionCannotAuthorizeChange"
+        }
+      ],
+      "unresolved_hits": [
+        {
+          "line": 12430,
+          "verbatim": "Step 45 では、提案・承認・実行・検証・Risk Acceptance・Freeze・Production Authorization を別々の決定として定義した。ただし、権限レジストリ、Risk Acceptance Policy、証拠受入規則、Freeze の正式条件は未確定である。Governance の完全性や外部規範への適合性は証明されていない。"
+        }
+      ]
+    }
+  },
+  "classification_counts": {
+    "SATISFIED": 0,
+    "PARTIALLY_SATISFIED": 4,
+    "NOT_SATISFIED": 1
+  },
+  "equivalence_verdict": "PARTIAL_EQUIVALENT",
+  "step45_self_adjudication": [
+    {
+      "line": 11861,
+      "verbatim": "STATUS                  \\= DRAFT"
+    },
+    {
+      "line": 12406,
+      "verbatim": "STEP-45                         \\= DRAFT"
+    },
+    {
+      "line": 12408,
+      "verbatim": "GOVERNANCE\\_AUTHORITY            \\= UNRESOLVED"
+    },
+    {
+      "line": 12410,
+      "verbatim": "RISK\\_ACCEPTANCE\\_POLICY          \\= UNRESOLVED"
+    },
+    {
+      "line": 12412,
+      "verbatim": "EVIDENCE\\_ACCEPTANCE\\_RULES       \\= DRAFT"
+    },
+    {
+      "line": 12414,
+      "verbatim": "CHANGE\\_APPROVAL\\_CONTRACT        \\= DRAFT"
+    }
+  ]
+}

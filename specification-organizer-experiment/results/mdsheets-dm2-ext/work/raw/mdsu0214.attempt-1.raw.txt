@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0214",
+  "line_start": 6632,
+  "line_end": 7354,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-207 — Canonical History Governance Replication Recovery / Divergence Adjudication / History Reconciliation / Conflict Resolution Contract**",
+      "STEP-207 は、STEP-206 の複製・Failover・Split-Brain Prevention 契約で検出され得る Replica Divergence と Canonical History の競合を、証拠保全、競合分類、権限ある裁定、限定的な Reconciliation、再検証によって処理するための契約を定義する。",
+      "これらを既達成の前提として扱ってはならない。"
+    ],
+    "lines": [6632, 7354]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "weak",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0130",
+  "line_start": 2360,
+  "line_end": 3642,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "下流影響を規定する。",
+      "本契約は、証明書の状態変更を検知するだけでなく",
+      "本契約に適合しない。",
+      "`MUST` — 必須要件。",
+      "`MUST NOT` — 禁止要件。"
+    ],
+    "lines": [2388, 2390, 2436, 2484, 2485]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

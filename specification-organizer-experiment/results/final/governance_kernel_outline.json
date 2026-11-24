@@ -1,0 +1,211 @@
+{
+  "schema_version": "chron-llm/governance-kernel-outline/1",
+  "generated_at": "2026-11-24",
+  "components": [
+    {
+      "component": "commit_authority_boundary",
+      "role": "sole finalization boundary over Canonical History",
+      "preserves": [
+        "P1",
+        "P2",
+        "P9"
+      ],
+      "authority_anchor": "AUT-033 Kernel (A1)",
+      "evidence_ids": [
+        "DM3-00178",
+        "DM3-00289",
+        "DM4C-00107",
+        "DM4C-00108",
+        "AUT-035(commit-ordering authority)"
+      ]
+    },
+    {
+      "component": "canonical_history_ledger",
+      "role": "append-positioned canonical record of events/commits",
+      "preserves": [
+        "P2",
+        "P7"
+      ],
+      "evidence_ids": [
+        "DM3-00010",
+        "DM3-00032"
+      ]
+    },
+    {
+      "component": "validation_gate_plane",
+      "role": "deterministic PASS/FAIL gates and validator qualification",
+      "preserves": [
+        "P4",
+        "P8"
+      ],
+      "evidence_ids": [
+        "ENT-229",
+        "AUT-028",
+        "DM4C-00141"
+      ]
+    },
+    {
+      "component": "prohibition_guard_set",
+      "role": "explicit must_not constraints attached to every permission",
+      "preserves": [
+        "P4"
+      ],
+      "evidence_ids": [
+        "DM5:DM4C-00020",
+        "DM5:DM4C-00021",
+        "DM5:DM4C-00047"
+      ],
+      "count": 66
+    },
+    {
+      "component": "uncertainty_preservation",
+      "role": "UNKNOWN/IN_DOUBT retained with resolution conditions and escalation",
+      "preserves": [
+        "P3"
+      ],
+      "evidence_ids": [
+        "DM3-00041"
+      ]
+    },
+    {
+      "component": "authorization_revocation_propagation",
+      "role": "revocation invalidation + dependent revalidation",
+      "preserves": [
+        "P5",
+        "P6"
+      ],
+      "evidence_ids": [
+        "DM3-00276"
+      ]
+    },
+    {
+      "component": "evidence_registry",
+      "role": "ledger/registry of evidence and audit records",
+      "preserves": [
+        "P5"
+      ],
+      "evidence_ids": [
+        "DM4C registry hits"
+      ]
+    },
+    {
+      "component": "adjudication_anchor",
+      "role": "review/adjudication authority over conflicts",
+      "preserves": [
+        "P8"
+      ],
+      "evidence_ids": [
+        "ENT-231",
+        "AUT-029",
+        "DM3-00118"
+      ]
+    }
+  ],
+  "component_count": 8,
+  "principle_coverage": {
+    "P1": [
+      "commit_authority_boundary"
+    ],
+    "P2": [
+      "commit_authority_boundary",
+      "canonical_history_ledger"
+    ],
+    "P3": [
+      "uncertainty_preservation"
+    ],
+    "P4": [
+      "validation_gate_plane",
+      "prohibition_guard_set"
+    ],
+    "P5": [
+      "authorization_revocation_propagation",
+      "evidence_registry"
+    ],
+    "P6": [
+      "authorization_revocation_propagation"
+    ],
+    "P7": [
+      "canonical_history_ledger"
+    ],
+    "P8": [
+      "validation_gate_plane",
+      "adjudication_anchor"
+    ],
+    "P9": [
+      "commit_authority_boundary"
+    ]
+  },
+  "kernel_note": "Components are constitutional boundaries, not pipelines: DM11 measured 0 directed transition edges, so no ordering/workflow is asserted.",
+  "completion_assessment": {
+    "normatively_present": [
+      {
+        "portion": "Root authority defined",
+        "evidence": "DM9: 1 entity classified A1 (AUT-033 Kernel); verbatim 'Canonical History への変更を確定する唯一の権限主体' (DM3-00178)"
+      },
+      {
+        "portion": "Authority classes with holders",
+        "evidence": "DM9 classes: A2 2, A3 6, A4 3, A5 1"
+      },
+      {
+        "portion": "Invariant constitution",
+        "evidence": "DM4C: 376 invariants, enforcement classes assigned"
+      },
+      {
+        "portion": "Prohibition set",
+        "evidence": "DM3: 66 ProhibitionFacts; DM5: 66 prohibition IR nodes; DM6 must_not EXPLICIT"
+      },
+      {
+        "portion": "Authorization contracts",
+        "evidence": "DM9: 292/302 statements bound"
+      },
+      {
+        "portion": "State vocabulary (adjudicated)",
+        "evidence": "DM10: 16 verified states (gate/validation/authorization outcomes)"
+      },
+      {
+        "portion": "Commit-ordering authority",
+        "evidence": "DM9 AUT-035 'Commit 順序を決める権限' (A5, STEP-39)"
+      }
+    ],
+    "referenced_not_defined": [
+      {
+        "portion": "Governance Policy for transition approval",
+        "evidence": "DM4C-00370 verbatim: '認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う' — policy itself not in corpus evidence"
+      },
+      {
+        "portion": "Scheduler authority holder",
+        "evidence": "DM9 unresolved: Scheduler — 'no scheduler/schedule token in any input file (0 hits)'"
+      },
+      {
+        "portion": "Reviewer entity as named holder",
+        "evidence": "DM9 unresolved: Reviewer (entity name) — evidence exists only as 裁定者/独立レビュー statements"
+      },
+      {
+        "portion": "Undefined authority concepts",
+        "evidence": "DM9: 22 entities classified A6 Undefined (inventory in constitution_layers.json part3)"
+      },
+      {
+        "portion": "Normative maturity",
+        "evidence": "DM2 records: 191 chapters carry VERSION 0.1.0-draft (draft normative status)"
+      },
+      {
+        "portion": "STEP-5 chapter",
+        "evidence": "system_type_adjudication.md §1: gap STEP-5 (chapters_index audit record)"
+      },
+      {
+        "portion": "Operational semantics for UNKNOWN/IN_DOUBT states",
+        "evidence": "DM3-00041 defines the obligation; DM11 shows 0 directed edges, so lifecycle behavior is referenced but not normatively closed"
+      },
+      {
+        "portion": "Trust-root/key-rotation authority holders",
+        "evidence": "Trust/Key protected (DM4C hits) but issuer/writer authority entities (AUT-025, AUT-030, AUT-032) remain A6 Undefined"
+      }
+    ]
+  },
+  "forbidden_constraints_honored": [
+    "no code",
+    "no workflows",
+    "no state machines",
+    "no transitions"
+  ]
+}

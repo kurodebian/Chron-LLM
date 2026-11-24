@@ -1,0 +1,374 @@
+{
+  "schema_version": "chron-llm/constitutional-gap-closure/1",
+  "generated_at": "2026-11-24",
+  "inputs": [
+    "DM12 gap list (governance_kernel_outline.json)",
+    "DM9",
+    "DM11",
+    "DM3/DM4C/DM5/DM10/DM11 records",
+    "final adjudication docs",
+    "md_sheets/chapters_index.md"
+  ],
+  "classification_rules": [
+    "NORMATIVELY_DEFINED: holder AND definition",
+    "PARTIALLY_DEFINED: holder OR definition OR constraint-only incl. deferral",
+    "UNDEFINED: none of holder/definition/constraint"
+  ],
+  "gaps": [
+    {
+      "gap_id": "G1",
+      "gap": "Transition-approval Governance Policy",
+      "kernel_component": "adjudication_anchor",
+      "closure_attribution_verbatim": "DM4C-00370: 別途採用された Governance Policy に従う",
+      "classification": "PARTIALLY_DEFINED",
+      "deferred": true,
+      "holder_defined": false,
+      "holders": [],
+      "definition_defined": false,
+      "constraint_count": 0,
+      "constraint_samples": [],
+      "definition_samples": [],
+      "deferral_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00026",
+          "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00370",
+          "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う"
+        }
+      ],
+      "caveat_samples": [],
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00026",
+          "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00370",
+          "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う"
+        },
+        {
+          "artifact": "DM11",
+          "id": "E-046",
+          "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う"
+        }
+      ]
+    },
+    {
+      "gap_id": "G2",
+      "gap": "Scheduler authority holder (named entity)",
+      "kernel_component": "commit_authority_boundary",
+      "closure_attribution_verbatim": "DM3-00060 prohibition: Commit 順序を決める権限を…委譲してはならない",
+      "classification": "PARTIALLY_DEFINED",
+      "deferred": false,
+      "holder_defined": false,
+      "holders": [],
+      "definition_defined": false,
+      "constraint_count": 2,
+      "constraint_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00060",
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        },
+        {
+          "artifact": "DM5",
+          "id": "DM4C-00020",
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        }
+      ],
+      "definition_samples": [],
+      "deferral_samples": [],
+      "caveat_samples": [],
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00060",
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00020",
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        },
+        {
+          "artifact": "DM5",
+          "id": "DM4C-00020",
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        }
+      ],
+      "detail": "Named Scheduler concept unresolved in DM9 (0 scheduler/schedule tokens); A5 tier holder = AUT-035 commit-ordering authority"
+    },
+    {
+      "gap_id": "G3",
+      "gap": "Named Reviewer holder",
+      "kernel_component": "adjudication_anchor",
+      "closure_attribution_verbatim": null,
+      "classification": "NORMATIVELY_DEFINED",
+      "deferred": false,
+      "holder_defined": true,
+      "holders": [
+        "裁定者",
+        "承認主体",
+        "承認者",
+        "監査者",
+        "ADJUDICATOR",
+        "裁定主体"
+      ],
+      "definition_defined": true,
+      "constraint_count": 0,
+      "constraint_samples": [],
+      "definition_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00009",
+          "phrase": "| NCI-OPEN-12 | 規範的競合の裁定主体と優先順位 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00013",
+          "phrase": "| NFA-INV-02 | 裁定主体の権限を検証できなければ確定裁定としない"
+        }
+      ],
+      "deferral_samples": [],
+      "caveat_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00012",
+          "phrase": "| NFA-T-02 | 裁定者の権限不明 | 裁定を確定しない |"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00225",
+          "phrase": "| NFA-T-02 | 裁定者の権限不明 | 裁定を確定しない |"
+        }
+      ],
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00012",
+          "phrase": "| NFA-T-02 | 裁定者の権限不明 | 裁定を確定しない |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00014",
+          "phrase": "| NFA-OPEN-01 | 裁定者の資格・役割・委任範囲 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00086",
+          "phrase": "* Acceptance の裁定者が実際に適切な判断をしたこと"
+        }
+      ],
+      "detail": "矛盾保持: DM12 の not-defined 一覧は 'Reviewer' 実体名（DM4 未解決）を挙げるが、機械判定は DM9 A3 保持者（裁定者/裁定主体/ADJUDICATOR…）+ 肯定的裁定記述を検出。NFA-T-02「裁定者の権限不明」記述は原文のまま保持（caveat_samples）。"
+    },
+    {
+      "gap_id": "G4",
+      "gap": "Undefined authority concepts (A6)",
+      "classification": "UNDEFINED",
+      "detail": "DM9 metrics: 22 entities classified A6 Undefined",
+      "entity_names": [
+        "AUTHORITY",
+        "AUTHORITY_GAP",
+        "AUTHORITY_RULE_UNRESOLVED",
+        "AUTHORIZATION",
+        "CCC-GATE-E",
+        "DEFERRED_WITH_AUTHORITY",
+        "DR-09_AUTHORITY_DRIFT",
+        "GATED",
+        "Issuer",
+        "OUT_OF_AUTHORITY",
+        "Orphaned Authorization",
+        "Writer",
+        "authority_matrix.md",
+        "authority_ref",
+        "システム",
+        "主体",
+        "報告主体",
+        "権限主体",
+        "発行主体",
+        "管理者",
+        "評価主体",
+        "認可主体"
+      ],
+      "kernel_component": null
+    },
+    {
+      "gap_id": "G5",
+      "gap": "Normative ratification (draft status)",
+      "classification": "UNDEFINED",
+      "detail": "DM2 records on disk carry VERSION 0.1.0-draft: 191 occurrences (no ratification statement in evidence)",
+      "kernel_component": null
+    },
+    {
+      "gap_id": "G6",
+      "gap": "STEP-5 chapter",
+      "classification": "UNDEFINED",
+      "detail": "chapters_index.md carries no STEP-5 content line; gap cited in system_type_adjudication.md §1",
+      "chapters_index_lines": [
+        "| **STEP-5** | yes | `1-74.md` L287 | 3 |",
+        "| 8 | `STEP-5.8` | Step 5.8 — Schema 許容値ギャップ一覧 | `1-74.md` | 863 |",
+        "| 53 | `STEP-50` | Step 50 — Contract Corpus Inventory / Baseline Manifest / Evidence-Bound Coverage Audit C… | `1-74.md` | 14831 |",
+        "| 54 | `STEP-51` | Step 51 — Semantic Corpus Classification / Normative Role Assignment / Evidence-Bound Cla… | `1-74.md` | 15499 |"
+      ],
+      "kernel_component": null
+    },
+    {
+      "gap_id": "G7",
+      "gap": "Operational lifecycle semantics for UNKNOWN/IN_DOUBT",
+      "kernel_component": "uncertainty_preservation",
+      "closure_attribution_verbatim": null,
+      "classification": "PARTIALLY_DEFINED",
+      "deferred": false,
+      "holder_defined": false,
+      "holders": [],
+      "definition_defined": true,
+      "constraint_count": 1,
+      "constraint_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00041",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        }
+      ],
+      "definition_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00049",
+          "phrase": "裁定規則が存在しない場合、矛盾を `RECONCILIATION_CONFLICTED` として保持し、権限ある主体へエスカレーションする"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00248",
+          "phrase": "次のいずれかに該当する場合、ポリシーに従って人間または権限を持つ裁定主体へエスカレーションする"
+        }
+      ],
+      "deferral_samples": [],
+      "caveat_samples": [],
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00041",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00083",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        }
+      ]
+    },
+    {
+      "gap_id": "G8",
+      "gap": "Trust-root / key-rotation authority holders",
+      "kernel_component": "evidence_registry",
+      "closure_attribution_verbatim": null,
+      "classification": "PARTIALLY_DEFINED",
+      "deferred": true,
+      "holder_defined": false,
+      "holders": [],
+      "definition_defined": false,
+      "constraint_count": 2,
+      "constraint_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00379",
+          "phrase": "暗号方式、鍵、信頼ルート、時刻証拠が不明な場合、その不確実性を保存する。欠落した時刻や信頼情報を、ファイルの更新時刻やシステム時刻で黙って代用してはならない"
+        },
+        {
+          "artifact": "DM5",
+          "id": "DM4C-00332",
+          "phrase": "暗号方式、鍵、信頼ルート、時刻証拠が不明な場合、その不確実性を保存する。欠落した時刻や信頼情報を、ファイルの更新時刻やシステム時刻で黙って代用してはならない"
+        }
+      ],
+      "definition_samples": [],
+      "deferral_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00395",
+          "phrase": "Signature検証に成功した場合も、署名主体の権限、署名時のPolicy、鍵の有効性、署名対象Claimの真偽を別途検証する"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00128",
+          "phrase": "Signature検証に成功した場合も、署名主体の権限、署名時のPolicy、鍵の有効性、署名対象Claimの真偽を別途検証する"
+        }
+      ],
+      "caveat_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00356",
+          "phrase": "必要な検証プロファイルが不明、署名鍵の信頼状態が不明、発行主体の権限根拠が欠落、あるいは取消し状態を確認できない場合、該当次元を成功と推定しない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00379",
+          "phrase": "暗号方式、鍵、信頼ルート、時刻証拠が不明な場合、その不確実性を保存する。欠落した時刻や信頼情報を、ファイルの更新時刻やシステム時刻で黙って代用してはならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00329",
+          "phrase": "必要な検証プロファイルが不明、署名鍵の信頼状態が不明、発行主体の権限根拠が欠落、あるいは取消し状態を確認できない場合、該当次元を成功と推定しない"
+        }
+      ],
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00024",
+          "phrase": "Digest は改変検出の一要素であり、作成主体の真正性、承認権限、実行の実在性、意味的正しさを単独で証明しない。真正性が要求される場合は、既存の署名・鍵管理・権限検証契約に接続する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00050",
+          "phrase": "Trust Policy の発行・改訂・承認主体は明示されなければならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00084",
+          "phrase": "Trust Anchor は、信頼判定の基準点として明示的に管理する。信頼連鎖は、その基準点から対象主体・証明書・権限情報までの検証関係を表す"
+        }
+      ]
+    }
+  ],
+  "gap_count": 8,
+  "classification_counts": {
+    "NORMATIVELY_DEFINED": 1,
+    "PARTIALLY_DEFINED": 4,
+    "UNDEFINED": 3
+  },
+  "kernel_blocking_gaps": [
+    {
+      "gap_id": "G1",
+      "kernel_component": "adjudication_anchor"
+    },
+    {
+      "gap_id": "G2",
+      "kernel_component": "commit_authority_boundary"
+    },
+    {
+      "gap_id": "G7",
+      "kernel_component": "uncertainty_preservation"
+    },
+    {
+      "gap_id": "G8",
+      "kernel_component": "evidence_registry"
+    }
+  ],
+  "closure_attributions": [
+    {
+      "gap_id": "G1",
+      "attribution": "DM4C-00370: 別途採用された Governance Policy に従う"
+    },
+    {
+      "gap_id": "G2",
+      "attribution": "DM3-00060 prohibition: Commit 順序を決める権限を…委譲してはならない"
+    }
+  ],
+  "no_repair_no_invention": true,
+  "recommended_next_phase": "DM14_AUTHORITY_RESOLUTION_EXTENSION — resolve the 22 A6 authority concepts using DM4 resolution evidence paths (PATH-A extension per project_direction_report.md); flagged as recommendation, not evidence"
+}

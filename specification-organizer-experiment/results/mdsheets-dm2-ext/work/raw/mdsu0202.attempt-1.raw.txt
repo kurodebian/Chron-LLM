@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0202",
+  "line_start": 17093,
+  "line_end": 18264,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-195 は、Canonical History の完全性・真正性・連続性に関する疑義、Anchor Conflict、WAL 不整合、Commit Receipt Conflict、Replay 不一致、鍵侵害などを検知した場合の Incident Response 契約を定義する。",
+      "以下の `STI-195-01..20` は提案不変条件であり、実装適合・テスト合格は未確認。"
+    ],
+    "lines": [
+      17125,
+      18056
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "weak",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

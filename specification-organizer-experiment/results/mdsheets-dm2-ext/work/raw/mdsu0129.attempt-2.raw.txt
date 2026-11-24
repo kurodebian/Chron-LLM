@@ -1,0 +1,44 @@
+{
+  "unit_id": "mdsu0129",
+  "line_start": 1191,
+  "line_end": 2359,
+  "source_text": "",
+  "semantic_kind": "Unclassified",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-126 — Revocation Propagation Closure / Consumer Acknowledgment Verification / Revalidation Completeness Certification Contract**",
+      "`MUST`: 必須要件。",
+      "`MUST NOT`: 禁止要件。",
+      "本契約は以下を行わない。",
+      "本 STEP-126 の責務は、失効伝播の対象範囲が完全に列挙されているか、必須コンシューマーが必要な状態を確認したか、依存先の再評価が完了しているかを検証し、その証明を管理することである。",
+      "本契約は、分散したコンシューマーや下流判断を含む環境で、失効伝播と再評価の完了を、明示的な対象集合・確認証拠・依存スナップショット・ポリシー版に基づいて検証可能にする。",
+      "依存閉包とは、対象の失効判断が直接・間接に影響し得る、規定された範囲内の依存対象を列挙した集合である。",
+      "本契約では、以下を区別する。",
+      "証明書の発行には、少なくとも以下を要求する。",
+      "各ゲートは `PASS` / `FAIL` / `BLOCKED` / `UNKNOWN` のいずれかで評価する。",
+      "必須コンシューマーの ACK が欠落している場合、以下のいずれかを明示する。",
+      "ACK がないことは、失効が適用されなかったことの証明でも、適用されたことの証明でもない。"
+    ],
+    "lines": [1191, 2359]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "heading",
+    "semantic_strength": "none",
+    "semantic_scope": "unspecified"
+  },
+  "resolution": {
+    "status": "ambiguous",
+    "reason": "multiple_plausible_interpretations",
+    "candidate_kinds": [
+      "Heading",
+      "Requirement",
+      "Constraint",
+      "Definition",
+      "Description",
+      "Procedure",
+      "State",
+      "Exception"
+    ]
+  }
+}

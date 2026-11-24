@@ -1,0 +1,435 @@
+{
+  "dm": "DM15",
+  "corpus_files": 10,
+  "governance_policy_references": [
+    {
+      "file": "100-124.md",
+      "line": 11197,
+      "class": "ADOPTION_DEFERRAL",
+      "verbatim": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う。"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11602,
+      "class": "ADOPTION_DEFERRAL",
+      "verbatim": "Policy Author が Policy を承認できるか、Exception Requester が自身の例外を承認できるかは、別途採用された Governance Policy に従う。必要な責務分離が確認できない場合、承認済みと扱わない。"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11930,
+      "class": "ADOPTION_ALIGNMENT",
+      "verbatim": "これは候補リストであり、最終的な禁止条件は正式採用された Security / Governance Policy と整合させなければならない。"
+    },
+    {
+      "file": "175-199.md",
+      "line": 21224,
+      "class": "APPLICATION_REFERENCE",
+      "verbatim": "Finding の存在だけでは、違反の重大性や裁定上の影響は確定しない。重大度・影響範囲・ブロッカー該当性は、適用される Validation Profile と Governance Policy によって決定する。"
+    }
+  ],
+  "generic_policy_deferrals": [
+    {
+      "file": "100-124.md",
+      "line": 6925,
+      "verbatim": "リスク例外を受容した Finding は、原則として「修正済み」として Closure しない。例外を保持した状態と残留リスクを明示し、別途採用されたポリシーで例外付き Closure を認める場合のみ、その区別を維持した状態を使用する。"
+    },
+    {
+      "file": "200-218.md",
+      "line": 9103,
+      "verbatim": "この分類例自体は保持期間を定義しない。各 Class の具体的な期間・保留条件・破棄権限は、正式採用された Policy によって別途定義されなければならない。"
+    },
+    {
+      "file": "200-218.md",
+      "line": 9990,
+      "verbatim": "これらの具体値・運用権限は、別途採用された規範契約で定義されなければならない。"
+    }
+  ],
+  "policy_infrastructure_headings": [
+    {
+      "file": "1-74.md",
+      "line": 4775,
+      "heading": "# **Step 28 — Commit Authority / Authorization Policy Formalization**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 5051,
+      "heading": "## **Step 29 — Policy Versioning / Revocation / Time-of-Check-to-Time-of-Use**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 5065,
+      "heading": "# **Step 29 — Policy Versioning / Revocation / TOCTOU Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 5075,
+      "heading": "## **29.1 Policy Version Identity**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 6084,
+      "heading": "## **33.3 Retention Policy Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 6855,
+      "heading": "## **35.6 Telemetry Failure Policy**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 9796,
+      "heading": "## **41.8. Replay / Checkpoint / Policy との整合性**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 13196,
+      "heading": "## **47.5. Precedence Policy**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 13413,
+      "heading": "## **47.8. Blocked Operation Policy**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 14435,
+      "heading": "## **49.6. Revalidation Policy**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 20796,
+      "heading": "## **57.9 Trust Policy Evaluation / Conflicting Trust Signals**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 21075,
+      "heading": "# **Step 58 — Evidence Registry / Trust Policy Versioning / Acceptance Decision Ledger Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 21334,
+      "heading": "## **58.7 Trust Policy Versioning / Lifecycle**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 23988,
+      "heading": "## **STEP-62 — Capability Registry / Operation Catalog / Policy Binding and Version Lifecycle Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 24006,
+      "heading": "# **STEP-62 — Capability Registry / Operation Catalog / Policy Binding and Version Lifecycle Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 24438,
+      "heading": "## **62.8. Policy Binding Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 24757,
+      "heading": "## **STEP-63 — Policy Conflict Resolution / Rule Precedence / Authorization Decision Determinism Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 24775,
+      "heading": "# **STEP-63 — Policy Conflict Resolution / Rule Precedence / Authorization Decision Determinism Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 24894,
+      "heading": "## **63.4. Policy Applicability Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 25482,
+      "heading": "## **STEP-64 — Policy Evaluation Engine / Deterministic Decision Trace / Decision Replay Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 25506,
+      "heading": "# **STEP-64 — Policy Evaluation Engine / Deterministic Decision Trace / Decision Replay Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 26718,
+      "heading": "# **STEP-66 — Authorization Enforcement / Policy Decision Point / Policy Enforcement Point / Fail-Safe Integration Contract**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 26815,
+      "heading": "## **2\\. Policy Decision Point（PDP）契約**"
+    },
+    {
+      "file": "1-74.md",
+      "line": 26901,
+      "heading": "## **3\\. Policy Enforcement Point（PEP）契約**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 5593,
+      "heading": "## **11\\. Finalization Policy: Add, Merge, Amend, or Reject**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11500,
+      "heading": "# **STEP-114 — Coverage Policy Registry / Threshold Governance / Exception Authorization Contract**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11604,
+      "heading": "## **3\\. Coverage Policy Registry 契約**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11753,
+      "heading": "## **5\\. Policy Evaluation 契約**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11826,
+      "heading": "## **6\\. Policy Conflict と権威解決**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11851,
+      "heading": "## **7\\. Policy Exception Authorization 契約**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 11949,
+      "heading": "## **8\\. Policy 変更管理と失効伝播**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 12021,
+      "heading": "## **9\\. Policy Evaluation の決定性と証拠**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 12061,
+      "heading": "## **10\\. Policy 受入ゲート**"
+    },
+    {
+      "file": "100-124.md",
+      "line": 21365,
+      "heading": "## **12\\. Trust Policy Registry**"
+    },
+    {
+      "file": "125-149.md",
+      "line": 6394,
+      "heading": "## **11\\. Automatic Safe-State Transition Policy**"
+    },
+    {
+      "file": "125-149.md",
+      "line": 8744,
+      "heading": "## **9\\. Automatic Re-Degradation Policy**"
+    },
+    {
+      "file": "125-149.md",
+      "line": 25668,
+      "heading": "## **6\\. Runtime Drift / Policy Drift の分類**"
+    },
+    {
+      "file": "150-174.md",
+      "line": 3730,
+      "heading": "# **STEP-153 — Cross-Contract Operational Safety Audit / Runtime-Policy-Authority Consistency / Residual Risk Reconciliation / End-to-End Evidence Completeness / Operational Readiness Adjudication Contract**"
+    },
+    {
+      "file": "150-174.md",
+      "line": 3986,
+      "heading": "## **6\\. Policy・Validator・Kernel の権限整合性**"
+    },
+    {
+      "file": "150-174.md",
+      "line": 13414,
+      "heading": "## **9\\. 失効・期限切れ・Policy変更による推移的影響**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 7099,
+      "heading": "# **STEP-183 — Audit Policy Versioning / Trust Root Governance / Key Rotation and Revocation / Historical Verification / Long-Term Evidence Validity Contract**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 7202,
+      "heading": "## **4\\. Audit Policy Versioning**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 7977,
+      "heading": "# **STEP-184 — Verification Engine Determinism / Reproducible Audit Execution / Policy Evaluation Trace / Independent Re-Verification / Result Attestation Contract**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 8279,
+      "heading": "## **7\\. Policy Evaluation Trace Contract**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 9516,
+      "heading": "# **STEP-186 — Validator Fleet Consistency / Distributed Policy Rollout / Attestation Revocation / Runtime Drift Detection / Fleet-Wide Audit Assurance Contract**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 9682,
+      "heading": "## **5\\. Distributed Policy Release / Adoption**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 14244,
+      "heading": "# **STEP-191 — Canonical History Decision Enforcement / Authorization Binding / Commit Admission / Policy Execution Contract**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 14467,
+      "heading": "## **7\\. Deterministic Policy Execution**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 18265,
+      "heading": "# **STEP-196 — Canonical History Governance / Policy Registry / Normative Contract Resolution / Cross-STEP Consistency Enforcement Contract**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 18468,
+      "heading": "## **5\\. Policy Registry**"
+    },
+    {
+      "file": "175-199.md",
+      "line": 20545,
+      "heading": "## **6\\. Contract Registry / Policy Registry Validation**"
+    },
+    {
+      "file": "200-218.md",
+      "line": 9901,
+      "heading": "# **STEP-210 — Canonical History Governance Assurance Continuity / Policy Evolution / Historical Decision Reassessment / Governance Change Impact Contract**"
+    },
+    {
+      "file": "200-218.md",
+      "line": 10424,
+      "heading": "## **10\\. Retroactive Policy Application**"
+    },
+    {
+      "file": "200-218.md",
+      "line": 10561,
+      "heading": "## **12\\. Policy Registry Change Manifest**"
+    },
+    {
+      "file": "200-218.md",
+      "line": 11094,
+      "heading": "# **STEP-211 — Canonical History Governance Normative Change Execution / Controlled Policy Rollout / Rollback / Post-Change Verification Contract**"
+    },
+    {
+      "file": "200-218.md",
+      "line": 11555,
+      "heading": "## **9\\. Policy Binding and Activation**"
+    },
+    {
+      "file": "200-218.md",
+      "line": 12198,
+      "heading": "# **STEP-212 — Canonical History Governance Runtime Policy Enforcement / Decision-Time Policy Resolution / Authorization Freshness / Enforcement Conformance Contract**"
+    },
+    {
+      "file": "75-99.md",
+      "line": 9369,
+      "heading": "# **STEP-84 — Dependency Impact Policy Registry / Risk-Based Revalidation Priority / Mandatory Invalidation Rules Contract**"
+    },
+    {
+      "file": "75-99.md",
+      "line": 10401,
+      "heading": "# **STEP-85 — Policy Decision Enforcement / Mandatory Action Completion / Enforcement Evidence Reconciliation Contract**"
+    },
+    {
+      "file": "75-99.md",
+      "line": 16273,
+      "heading": "## **8\\. Automatic Safe-State Reversion Policy**"
+    },
+    {
+      "file": "75-99.md",
+      "line": 18906,
+      "heading": "## **6\\. Controlled Re-Entry Policy**"
+    },
+    {
+      "file": "75-99.md",
+      "line": 23529,
+      "heading": "# **STEP-97 — Continuous Compliance Evaluation / Policy Drift Revalidation / Operational Conformance Evidence Contract**"
+    },
+    {
+      "file": "75-99.md",
+      "line": 24053,
+      "heading": "## **8\\. Policy Drift と規範変更の再評価**"
+    }
+  ],
+  "content_answer_clauses": {
+    "認定の必要条件": [],
+    "各遷移を承認する主体": [],
+    "Policy Author / Exception Requester の承認権限": [],
+    "最終的な禁止条件": []
+  },
+  "adjudication": {
+    "content_present_in_specification": false,
+    "answer_clause_count": 0,
+    "per_marker": {
+      "認定の必要条件": 0,
+      "各遷移を承認する主体": 0,
+      "Policy Author / Exception Requester の承認権限": 0,
+      "最終的な禁止条件": 0
+    },
+    "doc_status": "UNCREATED_EXTERNAL_DOCUMENT",
+    "sole_for_constitution_v1": true,
+    "sole_basis": "Constitution v1.0 minimum conditions (DM14A REQUIRED clauses) name exactly one external document: Governance Policy (G1 clause 「…別途採用された Governance Policy に従う」).",
+    "preserved_adjacent_references": {
+      "security_policy": [
+        {
+          "file": "100-124.md",
+          "line": 12532,
+          "verbatim": "8. 署名が要求される場合、署名対象、鍵の信頼根拠、鍵の有効期間、失効確認、署名検証失敗時の動作は、権威ある Security Policy に従わなければならない。  "
+        },
+        {
+          "file": "125-149.md",
+          "line": 15911,
+          "verbatim": "| `LRC-OPEN-04` | Orphaned Authorization の自動隔離を許可する条件 | Security Policy Authority |"
+        },
+        {
+          "file": "125-149.md",
+          "line": 16708,
+          "verbatim": "* 再開認可主体と実行主体の分離は、適用 Security Policy に従う。  "
+        },
+        {
+          "file": "125-149.md",
+          "line": 17803,
+          "verbatim": "主体の分離方法と例外条件は、適用 Security Policy で確定する。本表は既存実装での分離成立を意味しない。"
+        }
+      ],
+      "validation_profile": [
+        {
+          "file": "175-199.md",
+          "line": 20641,
+          "verbatim": "Genesis の再現性は、同じ論理入力だけでなく、同じ入力バイト列、Builder、Schema、Validation Profile、依存ライブラリ、シリアライズ規則など、結果に影響する条件が固定されている場合に評価する。"
+        },
+        {
+          "file": "175-199.md",
+          "line": 20666,
+          "verbatim": "| Validation Profile | 検証規則とプロファイル |"
+        },
+        {
+          "file": "175-199.md",
+          "line": 21224,
+          "verbatim": "Finding の存在だけでは、違反の重大性や裁定上の影響は確定しない。重大度・影響範囲・ブロッカー該当性は、適用される Validation Profile と Governance Policy によって決定する。"
+        },
+        {
+          "file": "175-199.md",
+          "line": 21818,
+          "verbatim": "| ST-199-11 | Validation Profile が変更される | 適用規則に基づく再評価要否を記録 |"
+        },
+        {
+          "file": "200-218.md",
+          "line": 7477,
+          "verbatim": "* 適用される Contract・Policy・Validation Profile の版。  "
+        }
+      ],
+      "note": "名前は存在するが Constitution v1.0 の最小条件条項には現れない。最小条件外の契約領域参照として原文保持。"
+    }
+  }
+}

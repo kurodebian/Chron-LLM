@@ -1,0 +1,26 @@
+{
+  "unit_id": "mdsu0199",
+  "line_start": 14908,
+  "line_end": 15484,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本契約は、STEP-191 の `Commit Admission` から Canonical History の確定までを対象に、トランザクション境界、永続化順序、Commit Receipt、障害復旧、重複実行防止を定義する。",
+      "中心となる要件は、操作の受理、Commit の試行、永続化、確定応答を同一の事実として扱わず、復旧後も Canonical History から操作の結果を一意に判定できることである。",
+      "システムは、Commit が論理的に確定する `Linearization Point` を定義しなければならない。",
+      "規範要件： 外部への成功応答は、採用された永続化契約に従い、Canonical Commit の確定を証明できる時点より前に返してはならない。"
+    ],
+    "lines": [14931, 14933, 15075, 15096]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "unit_id": "mdsu0208",
+  "line_start": 1219,
+  "line_end": 2319,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-201 defines the lifecycle for handling findings",
+      "Every material state transition MUST identify:",
+      "STEP-201 MUST preserve the distinctions established by STEP-190–200.",
+      "A finding MUST have a stable identity and traceable originating evidence."
+    ],
+    "lines": [
+      1247,
+      1466,
+      2056,
+      2080
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

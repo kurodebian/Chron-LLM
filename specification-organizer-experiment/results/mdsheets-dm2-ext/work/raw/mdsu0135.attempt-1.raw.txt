@@ -1,0 +1,45 @@
+{
+  "unit_id": "mdsu0135",
+  "line_start": 8215,
+  "line_end": 9557,
+  "source_text": "",
+  "semantic_kind": "Unclassified",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-132 — Operational Resume Execution Ledger / Post-Resume Stability Window / Automatic Re-Degradation and Recovery Loop Contract**",
+      "本案における MUST / MUST NOT は、正式採用された場合の規範要件を示す。",
+      "以下の推論は禁止する。",
+      "Stability Window は、復帰後の対象状態について、指定された時間・観測範囲・不変条件・監視信号を用いて安定性を評価する期間である。",
+      "STEP-132 は、STEP-131 によって許可された通常運用への復帰を、無条件の一括復帰として扱わず、制約付きの段階的実行として統制する。",
+      "再劣化操作の実行では、次を満たさなければならない。",
+      "論理的な状態候補：",
+      "以下は論理イベント候補であり、実装済みイベント名ではない。",
+      "例外状態："
+    ],
+    "lines": [
+      8215,
+      9557
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "other",
+    "semantic_strength": "none",
+    "semantic_scope": "unspecified"
+  },
+  "resolution": {
+    "status": "ambiguous",
+    "reason": "multiple_plausible_interpretations",
+    "candidate_kinds": [
+      "Heading",
+      "Requirement",
+      "Constraint",
+      "Definition",
+      "Description",
+      "Procedure",
+      "State",
+      "Event",
+      "Exception"
+    ]
+  }
+}

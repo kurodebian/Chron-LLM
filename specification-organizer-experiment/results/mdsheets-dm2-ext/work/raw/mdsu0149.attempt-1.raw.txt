@@ -1,0 +1,31 @@
+{
+  "unit_id": "mdsu0149",
+  "line_start": 24219,
+  "line_end": 25236,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Permit の使用、Execution Claim、実行開始、外部副作用、部分実行、失敗、補償、結果照合、証拠閉包を、相互参照可能な実行台帳として規定する。",
+      "新規の外部副作用を開始してはならない。",
+      "Permit の発行、消費、失効を独立した状態として扱う。",
+      "Permit 消費と Claim の不整合を実行可能状態とみなさない。"
+    ],
+    "lines": [
+      24244,
+      24307,
+      25001,
+      25003
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

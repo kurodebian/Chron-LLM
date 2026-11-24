@@ -1,0 +1,343 @@
+{
+  "task": "DM18_CONSTITUTION_RATIFICATION_ANALYSIS",
+  "subject_count": 16,
+  "classification_counts": {
+    "DEFINED": 1,
+    "PARTIALLY_DEFINED": 11,
+    "UNDEFINED": 4
+  },
+  "corpus_counts": {
+    "ratification_tokens": 0,
+    "draft_version_fields": 190,
+    "normative_adoption_not_authorized_lines": 7
+  },
+  "dm9_metrics": {
+    "authority_entities": 35,
+    "authority_relations": 593,
+    "authority_boundaries": 110,
+    "undefined_authorities": 24,
+    "classification_distribution": {
+      "A6 Undefined": 22,
+      "A2 Validation Authority": 2,
+      "A4 Execution Authority": 3,
+      "A3 Review Authority": 6,
+      "A1 Root Authority": 1,
+      "A5 Scheduling Authority": 1
+    },
+    "authorization_statements_total": 302,
+    "authorization_contracts_bound": 292,
+    "statements_bound_any_field": 374,
+    "dm5_authorize_nodes": 10,
+    "termination": "all dm8 Authority/Role/Validator/Gate entities + dm4c/dm5 authority-subject tokens processed; every field entry is a verbatim statement containing the entity name"
+  },
+  "subjects": [
+    {
+      "subject": "Kernel",
+      "linked_to": [
+        "commit finalization",
+        "approval authority root"
+      ],
+      "classification": "DEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          25600
+        ],
+        [
+          "md_sheets/1-74.md",
+          8605
+        ]
+      ],
+      "note": "唯一の権限主体 for Canonical Commit (AUT-033, ADL-INV-01); corpus never links Kernel to formal adoption of a normative document.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 25600,
+          "text": "Kernel                \\= 正規履歴への Commit の唯一の権限主体"
+        },
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 8605,
+          "text": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない。"
+        }
+      ]
+    },
+    {
+      "subject": "Commit ordering authority (AUT-035)",
+      "linked_to": [
+        "commit ordering guard"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          8605
+        ]
+      ],
+      "note": "functional holder defined; named entity is DM13 OPTIONAL gap G2.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 8605,
+          "text": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない。"
+        }
+      ]
+    },
+    {
+      "subject": "発行主体 (issuer subject, AUT-025)",
+      "linked_to": [
+        "adoption act authority"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/100-124.md",
+          11586
+        ]
+      ],
+      "note": "corpus requires 発行主体が対象の採用行為を実行する権限を持つか (authority verification question); no holder named.",
+      "verbatim": [
+        {
+          "file": "md_sheets/100-124.md",
+          "line": 11586,
+          "text": "| Exception Authority | 指定された範囲の例外を承認できる権限主体 |"
+        }
+      ]
+    },
+    {
+      "subject": "承認主体 (approval subject, AUT-021)",
+      "linked_to": [
+        "approval"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          12032
+        ]
+      ],
+      "note": "authority+scope verification requirement exists; holder unspecified.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 12032,
+          "text": "6. 承認主体の権限と適用範囲が検証されている。"
+        }
+      ]
+    },
+    {
+      "subject": "認可主体 (authorization subject, AUT-026)",
+      "linked_to": [
+        "authorization"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [],
+      "note": "scope-validity + revocation-reference requirements from DM9 entity scope text; holder unspecified."
+    },
+    {
+      "subject": "受入主体 (acceptance subject, ENT-227)",
+      "linked_to": [
+        "authoritative acceptance",
+        "risk acceptance"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          12085
+        ]
+      ],
+      "note": "ACCEPTED_FOR_SCOPE / ACCEPTED semantics name 権限を持つ受入主体; holder unspecified.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 12085,
+          "text": "* 受容対象・適用範囲・期間・条件が明示されている。"
+        }
+      ]
+    },
+    {
+      "subject": "裁定主体 / 裁定者 (adjudication subject)",
+      "linked_to": [
+        "adjudication"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          13100
+        ],
+        [
+          "md_sheets/100-124.md",
+          7101
+        ]
+      ],
+      "note": "role exists with verification requirements (AG-177-02); qualification/delegation scope open (NFA-OPEN-01); 裁定権限 unresolved across STEP-48/156/172 open items.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 13100,
+          "text": "Chron-LLM 内で複数の仕様書・Contract・Policy・Configuration が同一の対象について異なる規則を定めている場合に、正本、適用範囲、優先順位、裁定権限、裁定までの安全な動作を規定する。"
+        },
+        {
+          "file": "md_sheets/100-124.md",
+          "line": 7101,
+          "text": "| NFA-OPEN-02 | 裁定権限の競合解決と上訴手順 |"
+        }
+      ]
+    },
+    {
+      "subject": "Policy Author",
+      "linked_to": [
+        "policy approval"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/100-124.md",
+          11602
+        ]
+      ],
+      "note": "approval power deferred to separately adopted Governance Policy (verbatim).",
+      "verbatim": [
+        {
+          "file": "md_sheets/100-124.md",
+          "line": 11602,
+          "text": "Policy Author が Policy を承認できるか、Exception Requester が自身の例外を承認できるかは、別途採用された Governance Policy に従う。必要な責務分離が確認できない場合、承認済みと扱わない。"
+        }
+      ]
+    },
+    {
+      "subject": "Exception Authority",
+      "linked_to": [
+        "exception approval"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/100-124.md",
+          11586
+        ]
+      ],
+      "note": "role defined (指定された範囲の例外を承認できる権限主体); holder unspecified.",
+      "verbatim": [
+        {
+          "file": "md_sheets/100-124.md",
+          "line": 11586,
+          "text": "| Exception Authority | 指定された範囲の例外を承認できる権限主体 |"
+        }
+      ]
+    },
+    {
+      "subject": "Emergency Authority",
+      "linked_to": [
+        "emergency approval"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          10619
+        ]
+      ],
+      "note": "contract item 13 heading (権限と制約); holder unspecified.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 10619,
+          "text": "13. Emergency Authority — 緊急操作の権限と制約。通常の Commit 規則との関係。"
+        }
+      ]
+    },
+    {
+      "subject": "Trust Policy 発行・改訂・承認主体",
+      "linked_to": [
+        "trust policy approval"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [
+        [
+          "md_sheets/100-124.md",
+          21400
+        ]
+      ],
+      "note": "explicitness required; none named.",
+      "verbatim": [
+        {
+          "file": "md_sheets/100-124.md",
+          "line": 21400,
+          "text": "Trust Policy の発行・改訂・承認主体は明示されなければならない。"
+        }
+      ]
+    },
+    {
+      "subject": "検証者 (validator, ENT-229)",
+      "linked_to": [
+        "independent verification"
+      ],
+      "classification": "PARTIALLY_DEFINED",
+      "evidence": [],
+      "note": "independence requirements open (RSC-OPEN-19 per DM9 entity scope)."
+    },
+    {
+      "subject": "Governance Policy adoption authority (権限を持つ主体)",
+      "linked_to": [
+        "adoption/ratification"
+      ],
+      "classification": "UNDEFINED",
+      "evidence": [
+        [
+          "md_sheets/175-199.md",
+          19952
+        ]
+      ],
+      "note": "corpus requires adoption by 権限を持つ主体; no holder defined anywhere (0 named holders).",
+      "verbatim": [
+        {
+          "file": "md_sheets/175-199.md",
+          "line": 19952,
+          "text": "2. Contract Adoption — 特定の契約・バージョンが、権限を持つ主体によって正式採用されたか。"
+        }
+      ]
+    },
+    {
+      "subject": "Constitution ratification subject",
+      "linked_to": [
+        "constitutional acceptance"
+      ],
+      "classification": "UNDEFINED",
+      "evidence": [
+        [
+          "md_sheets/1-74.md",
+          30586
+        ]
+      ],
+      "note": "ratify/ratified/ratification tokens: 0 corpus hits; LSR-OPEN-20 lists adoption approval conditions as OPEN; 75-99 sheets carry 'Normative adoption: NOT AUTHORIZED'.",
+      "verbatim": [
+        {
+          "file": "md_sheets/1-74.md",
+          "line": 30586,
+          "text": "| LSR-OPEN-20 | 本契約を既存の Chron-LLM 契約体系に正式採用するための依存・承認・回帰検証条件。 |"
+        }
+      ]
+    },
+    {
+      "subject": "Reviewer (entity name)",
+      "linked_to": [
+        "review acceptance"
+      ],
+      "classification": "UNDEFINED",
+      "evidence": [],
+      "note": "DM9: no entity named Reviewer; only レビュー/独立レビュー statements (gap G3)."
+    },
+    {
+      "subject": "Scheduler",
+      "linked_to": [
+        "schedule authority"
+      ],
+      "classification": "UNDEFINED",
+      "evidence": [],
+      "note": "DM9: no scheduler/schedule token in authority inputs (A6 undefined)."
+    }
+  ]
+}

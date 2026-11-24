@@ -1,0 +1,35 @@
+{
+  "unit_id": "mdsu0209",
+  "line_start": 2320,
+  "line_end": 3377,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Any combined-role arrangement MUST be explicitly permitted by the governing policy",
+      "A work item MUST bind to the exact target and scope",
+      "`work_item_id` MUST remain stable throughout its lifecycle",
+      "Every state transition MUST bind",
+      "Queue-state changes MUST NOT mutate Canonical History",
+      "Priority MUST be computed under an explicit, versioned arbitration policy"
+    ],
+    "lines": [
+      2419,
+      2450,
+      2452,
+      2484,
+      2498,
+      2504
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

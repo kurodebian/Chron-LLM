@@ -1,0 +1,29 @@
+{
+  "unit_id": "mdsu0179",
+  "line_start": 23224,
+  "line_end": 24284,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "すべての Recovery Run は、証拠収集または変更処理の開始前に `Recovery Scope Manifest` を確定しなければならない。",
+      "復旧前の証拠は、復旧処理によって上書き・破棄されてはならない。",
+      "Canonical History の意味的変更は、Kernel の Commit 境界を通じてのみ行う。"
+    ],
+    "lines": [
+      23288,
+      23311,
+      23726
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "unit_id": "mdsu0166",
+  "line_start": 11726,
+  "line_end": 11752,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Re-Certification Integrity Contract",
+      "Recovery Certification のライフサイクルに焦点を移す",
+      "閉包条件",
+      "再評価義務",
+      "再認証ゲート",
+      "20 不変条件・20 テスト候補・20 未解決事項・20 受入ゲートによる規範化"
+    ],
+    "lines": [
+      11726,
+      11728,
+      11731,
+      11732,
+      11738,
+      11739
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "numbered-list",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

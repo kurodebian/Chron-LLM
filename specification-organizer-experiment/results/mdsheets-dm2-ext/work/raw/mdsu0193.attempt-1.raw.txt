@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0193",
+  "line_start": 9516,
+  "line_end": 10337,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Fleet-Wide Audit Assurance Contract",
+      "この段階でも、分散環境での複製・合意・再構築を、Canonical Truth の権威そのものと混同しない。"
+    ],
+    "lines": [9516, 10337]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

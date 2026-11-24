@@ -1,0 +1,26 @@
+{
+  "unit_id": "mdsu0157",
+  "line_start": 4814,
+  "line_end": 4848,
+  "source_text": "",
+  "semantic_kind": "Description",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-154 — Continuous Operational Assurance / Readiness Decision Freshness / Risk-Based Reassessment Scheduling / Revocation-Triggered Revalidation / Audit Continuity Contract",
+      "予定範囲：",
+      "1. Readiness 判定の鮮度・期限・有効条件の監視。",
+      "STEP-154 も契約ドラフトの段階では設計提案にとどめ、実際の運用監視が実装・稼働しているとは扱わない。"
+    ],
+    "lines": [4814, 4834, 4836, 4847]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "other",
+    "semantic_strength": "descriptive",
+    "semantic_scope": "component-specific"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

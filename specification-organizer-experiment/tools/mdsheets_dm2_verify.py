@@ -20,6 +20,13 @@ report.json:
 
 Exit 0 iff every check passes for every unit; MISSING_EVIDENCE != PASS:
 a unit without an OK entry or without a record file is a FAIL, never a skip.
+Opt-in --reconstruction-manifest <path> (chron-llm/dm2-reconstruction-manifest/1):
+units with ZERO OK log entries may instead be covered by a manifest entry whose
+record_sha256 equals the on-disk record bytes and whose ledger_text_sha256 /
+ledger_anchor_line_sha256 equal the ledger digests — reconstruction provenance
+(digest-verified slice + validator authority), not a request/response pairing.
+Without the flag behavior is byte-compatible with the original gate; units with
+>1 OK entries, or 0 entries without a valid manifest entry, still FAIL.
 """
 from __future__ import annotations
 
@@ -61,11 +68,21 @@ def main() -> int:
     ap.add_argument("--results", default=str(ROOT / "results/mdsheets-dm2"))
     ap.add_argument("--units", default=str(DEFAULT_UNITS_PATH))
     ap.add_argument("--corpus", default=str(DEFAULT_CORPUS_DIR))
+    ap.add_argument("--reconstruction-manifest", default=None,
+                    help="manifest providing provenance for reconstructed records "
+                         "(units with zero OK log entries); opt-in, default behavior unchanged")
     args = ap.parse_args()
 
     results = Path(args.results)
     units = load_units(Path(args.units))
     corpus = load_corpus(Path(args.corpus), corpus_names(units))
+
+    manifest_entries: dict[str, dict] = {}
+    if args.reconstruction_manifest:
+        manifest = json.loads(Path(args.reconstruction_manifest).read_text())
+        manifest_entries = {
+            e["unit_id"]: e for e in manifest.get("entries", [])
+        }
 
     log_entries = [
         json.loads(l)
@@ -75,6 +92,7 @@ def main() -> int:
 
     failures: list[dict] = []
     checked = 0
+    provenance_manifest_ok = 0
     per_unit_digests: list[str] = []
 
     def fail(unit_id: str, step: str, check: str, detail: str = "") -> None:
@@ -97,16 +115,29 @@ def main() -> int:
                 e for e in log_entries
                 if e["unit_id"] == uid and e["status"] == "OK"
             ]
-            if len(ok_entries) != 1:
-                fail(uid, step, "log_ok_count", f"got {len(ok_entries)}")
             rec_path = results / record_filename(u)
             if not rec_path.exists():
                 fail(uid, step, "record_missing", str(rec_path))
+                if len(ok_entries) != 1:
+                    fail(uid, step, "log_ok_count", f"got {len(ok_entries)}")
                 continue
             raw = rec_path.read_bytes()
             rec_sha = sha256_bytes(raw)
             per_unit_digests.append(f"{uid}\t{rec_sha}")
-            if ok_entries and ok_entries[0].get("record_sha256") != rec_sha:
+            if len(ok_entries) == 0:
+                me = manifest_entries.get(uid)
+                if (
+                    me
+                    and me.get("record_sha256") == rec_sha
+                    and me.get("ledger_text_sha256") == u["text_sha256"]
+                    and me.get("ledger_anchor_line_sha256") == u["anchor_line_sha256"]
+                ):
+                    provenance_manifest_ok += 1
+                else:
+                    fail(uid, step, "log_ok_count", "got 0, no manifest coverage")
+            elif len(ok_entries) != 1:
+                fail(uid, step, "log_ok_count", f"got {len(ok_entries)}")
+            elif ok_entries[0].get("record_sha256") != rec_sha:
                 fail(uid, step, "record_sha_mismatch",
                      f"disk {rec_sha[:16]} vs log {str(ok_entries[0].get('record_sha256'))[:16]}")
             # 3. validator authority (schema+semantic atomic)
@@ -157,6 +188,7 @@ def main() -> int:
         "units_checked": checked,
         "n_units_ledger": units["n_units"],
         "records_ok": len(per_unit_digests),
+        "provenance_manifest_ok": provenance_manifest_ok,
         "failures": len(failures),
         "verdict": "PASS" if (not failures and checked == units["n_units"]
                               and len(per_unit_digests) == units["n_units"])

@@ -1,0 +1,33 @@
+{
+  "unit_id": "mdsu0197",
+  "line_start": 13070,
+  "line_end": 14243,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "The central requirement is to prevent a valid proof of one property from being misinterpreted as proof of unrelated properties.",
+      "`MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT`, and `MAY` are proposed normative keywords.",
+      "A proof object MUST identify the claim it supports, the subject to which it applies, the verification profile, and the evidence needed to evaluate it.",
+      "Every proof MUST declare the scope over which its conclusion holds.",
+      "An audit decision MAY be a prerequisite for authorization, but MUST NOT automatically be treated as authorization unless the adopted governance contract explicitly assigns that authority to the decision mechanism."
+    ],
+    "lines": [
+      13095,
+      13146,
+      13164,
+      13248,
+      13719
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

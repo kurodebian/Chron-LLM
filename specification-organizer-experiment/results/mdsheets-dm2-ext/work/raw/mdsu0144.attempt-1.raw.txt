@@ -1,0 +1,26 @@
+{
+  "unit_id": "mdsu0144",
+  "line_start": 19326,
+  "line_end": 20274,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "この文書は、発行済み証明書の公開、Registry への登録、Consumer への配布、配布確認応答、部分配布の照合を定義するための規範候補である。",
+      "MUST: 採用後に必須となる要件。",
+      "公開処理は、最低限、次の入力を受け取る。",
+      "Registry の公開状態と配布意図の永続化は、論理上、一貫した回復可能な境界を持たなければならない。"
+    ],
+    "lines": [19355, 19361, 19517, 19624]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

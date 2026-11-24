@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0213",
+  "line_start": 5835,
+  "line_end": 6631,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-206 は、Canonical History と運用 Queue の複製、Replica Consistency、Failover Authority、Split-Brain Prevention、Writer Fencing、Failback を規定する。",
+      "依存状態が不明な場合、本 STEP の完全適合を主張してはならない。",
+      "承認対象を特定できない認可や、対象範囲を越えて再利用可能な認可を許してはならない。",
+      "Canonical History に対する同時に有効な Writer Authority は、適用される Commit Authority 契約に従い、一意でなければならない。",
+      "単一 Writer を論理的に宣言するだけでは十分ではない。旧 Writer が実際に Commit を行えないことを、システムの権限境界で強制しなければならない。"
+    ],
+    "lines": [5861, 5901, 6162, 6179, 6185]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

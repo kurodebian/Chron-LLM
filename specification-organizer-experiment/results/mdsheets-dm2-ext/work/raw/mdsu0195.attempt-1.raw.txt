@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0195",
+  "line_start": 11126,
+  "line_end": 11975,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Canonical mutation MUST be mediated by the designated Commit Authority and the applicable commit protocol.",
+      "Correction, replay, migration, and archival MUST NOT bypass that boundary."
+    ],
+    "lines": [11209]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "paragraph",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "unit_id": "mdsu0168",
+  "line_start": 12937,
+  "line_end": 12963,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-162 — Certification Dependency Graph Completeness / Transitive Impact Closure / Orphaned Authorization Detection / Global Assurance Consistency Contract",
+      "依存グラフの規範化",
+      "UNKNOWN / INCONCLUSIVE の維持",
+      "Canonical History と Derived Dependency Graph の権威境界"
+    ],
+    "lines": [
+      12937,
+      12939,
+      12941,
+      12947,
+      12949
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "numbered-list",
+    "semantic_strength": "weak",
+    "semantic_scope": "global"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

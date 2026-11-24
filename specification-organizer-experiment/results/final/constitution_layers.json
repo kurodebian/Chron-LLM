@@ -1,0 +1,1236 @@
+{
+  "schema_version": "chron-llm/constitution-layers/1",
+  "generated_at": "2026-11-24",
+  "inputs": [
+    "DM3",
+    "DM4C",
+    "DM5",
+    "DM10",
+    "DM11",
+    "DM9 entities",
+    "final/system_type_adjudication.md"
+  ],
+  "constitutional_layers": [
+    {
+      "layer": "Canonical History",
+      "evidence_count": 19,
+      "artifact_distribution": {
+        "DM3": 9,
+        "DM4C": 7,
+        "DM5": 2,
+        "DM11": 1
+      },
+      "corpus_term_counts": {
+        "Canonical History": 1706,
+        "source": "system_type_adjudication.md measured counts"
+      },
+      "representative_ids": [
+        "DM3-00010",
+        "DM3-00032",
+        "DM3-00118",
+        "DM3-00178",
+        "DM3-00188",
+        "DM3-00276",
+        "DM3-00289",
+        "DM3-00350"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00032",
+          "phrase": "状態遷移には、遷移元、遷移先、イベント種別、実行主体、権限証拠、前提条件、実行結果、Canonical History 上の位置を結び付ける"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00118",
+          "phrase": "| DMS-OPEN-16 | 競合する正準履歴を裁定する主体と証拠基準は何か"
+        }
+      ]
+    },
+    {
+      "layer": "Commit Authority",
+      "evidence_count": 8,
+      "artifact_distribution": {
+        "DM3": 4,
+        "DM4C": 3,
+        "DM5": 1
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00060",
+        "DM3-00178",
+        "DM3-00188",
+        "DM3-00289",
+        "DM4C-00020",
+        "DM4C-00211",
+        "DM4C-00215",
+        "DM4C-00020"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00060",
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00178",
+          "phrase": "| Kernel Commit Authority | Canonical History への変更を確定する唯一の権限主体"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00188",
+          "phrase": "| Kernel Commit Authority | Canonical History への変更を確定する唯一の権限主体"
+        }
+      ]
+    },
+    {
+      "layer": "Authority",
+      "evidence_count": 506,
+      "artifact_distribution": {
+        "DM3": 230,
+        "DM4C": 222,
+        "DM5": 23,
+        "DM10": 7,
+        "DM11": 24
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00002",
+        "DM3-00003",
+        "DM3-00004",
+        "DM3-00006",
+        "DM3-00007",
+        "DM3-00011",
+        "DM3-00012",
+        "DM3-00013"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00002",
+          "phrase": "| NAE-OPEN-12 | 外部システムへの採用効果の権限 | 外部連携・照合契約 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00003",
+          "phrase": "| NAE-OPEN-19 | Adoption と Freeze の独立した承認主体 | Authority Separation Policy |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00004",
+          "phrase": "* `REVOKED`: 権限を持つ主体が明示的に取り消した状態"
+        }
+      ]
+    },
+    {
+      "layer": "Validation",
+      "evidence_count": 136,
+      "artifact_distribution": {
+        "DM3": 61,
+        "DM4C": 56,
+        "DM5": 9,
+        "DM10": 2,
+        "DM11": 8
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00013",
+        "DM3-00017",
+        "DM3-00020",
+        "DM3-00021",
+        "DM3-00024",
+        "DM3-00038",
+        "DM3-00059",
+        "DM3-00062"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00013",
+          "phrase": "| NFA-INV-02 | 裁定主体の権限を検証できなければ確定裁定としない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00017",
+          "phrase": "ただし、ダイジェストだけでは、作成者の真正性、実行主体の権限、時刻の信頼性、対象ファイルの規範的権威は証明されない。必要な場合は署名、信頼できる時刻証拠、権限記録、独立検証を別途要求する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00020",
+          "phrase": "| AOI-OPEN-18 | Schema と Validator の規則競合の裁定主体 | Normative Authority Contract |"
+        }
+      ]
+    },
+    {
+      "layer": "Evidence",
+      "evidence_count": 108,
+      "artifact_distribution": {
+        "DM3": 46,
+        "DM4C": 37,
+        "DM5": 13,
+        "DM10": 1,
+        "DM11": 11
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00017",
+        "DM3-00032",
+        "DM3-00037",
+        "DM3-00046",
+        "DM3-00048",
+        "DM3-00058",
+        "DM3-00075",
+        "DM3-00115"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00017",
+          "phrase": "ただし、ダイジェストだけでは、作成者の真正性、実行主体の権限、時刻の信頼性、対象ファイルの規範的権威は証明されない。必要な場合は署名、信頼できる時刻証拠、権限記録、独立検証を別途要求する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00032",
+          "phrase": "状態遷移には、遷移元、遷移先、イベント種別、実行主体、権限証拠、前提条件、実行結果、Canonical History 上の位置を結び付ける"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00037",
+          "phrase": "各成果物は、対象スコープ、入力スナップショット、規則版、証拠、生成主体、実行状態、内容ダイジェストに束縛する。成果物名を採用したことだけで、実ファイルやスキーマが存在するとみなしてはならない"
+        }
+      ]
+    },
+    {
+      "layer": "Acceptance",
+      "evidence_count": 37,
+      "artifact_distribution": {
+        "DM3": 17,
+        "DM4C": 14,
+        "DM5": 2,
+        "DM10": 1,
+        "DM11": 3
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00055",
+        "DM3-00074",
+        "DM3-00085",
+        "DM3-00086",
+        "DM3-00093",
+        "DM3-00094",
+        "DM3-00103",
+        "DM3-00120"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00055",
+          "phrase": "定義候補：主体別権限、認可結果、Commit 状態遷移、GATED 境界、対象への認可束縛、不変条件、受入試験"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00074",
+          "phrase": "* `ACCEPTED_FOR_SCOPE` — 権限を持つ受入主体が、指定 Scope と制約の範囲で受け入れた"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00085",
+          "phrase": "Acceptance を決定する主体は、当該 Acceptance に必要な権限を有していなければならない"
+        }
+      ]
+    },
+    {
+      "layer": "Certification",
+      "evidence_count": 51,
+      "artifact_distribution": {
+        "DM3": 23,
+        "DM4C": 22,
+        "DM5": 3,
+        "DM10": 1,
+        "DM11": 2
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00017",
+        "DM3-00024",
+        "DM3-00031",
+        "DM3-00084",
+        "DM3-00090",
+        "DM3-00140",
+        "DM3-00152",
+        "DM3-00169"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00017",
+          "phrase": "ただし、ダイジェストだけでは、作成者の真正性、実行主体の権限、時刻の信頼性、対象ファイルの規範的権威は証明されない。必要な場合は署名、信頼できる時刻証拠、権限記録、独立検証を別途要求する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00024",
+          "phrase": "Digest は改変検出の一要素であり、作成主体の真正性、承認権限、実行の実在性、意味的正しさを単独で証明しない。真正性が要求される場合は、既存の署名・鍵管理・権限検証契約に接続する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00031",
+          "phrase": "| Coverage Certificate | 指定された Claim と Policy Evaluation に基づき、権限ある主体が特定の範囲について認証したことを表す記録"
+        }
+      ]
+    },
+    {
+      "layer": "Governance",
+      "evidence_count": 30,
+      "artifact_distribution": {
+        "DM3": 12,
+        "DM4C": 11,
+        "DM5": 2,
+        "DM10": 2,
+        "DM11": 3
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00009",
+        "DM3-00017",
+        "DM3-00026",
+        "DM3-00033",
+        "DM3-00093",
+        "DM3-00146",
+        "DM3-00154",
+        "DM3-00237"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00009",
+          "phrase": "| NCI-OPEN-12 | 規範的競合の裁定主体と優先順位 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00017",
+          "phrase": "ただし、ダイジェストだけでは、作成者の真正性、実行主体の権限、時刻の信頼性、対象ファイルの規範的権威は証明されない。必要な場合は署名、信頼できる時刻証拠、権限記録、独立検証を別途要求する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00026",
+          "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う"
+        }
+      ]
+    },
+    {
+      "layer": "Adjudication",
+      "evidence_count": 101,
+      "artifact_distribution": {
+        "DM3": 50,
+        "DM4C": 47,
+        "DM5": 1,
+        "DM11": 3
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00009",
+        "DM3-00011",
+        "DM3-00012",
+        "DM3-00013",
+        "DM3-00014",
+        "DM3-00020",
+        "DM3-00021",
+        "DM3-00043"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00009",
+          "phrase": "| NCI-OPEN-12 | 規範的競合の裁定主体と優先順位 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00011",
+          "phrase": "* `REJECT` の裁定が権限ある主体によって行われている"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00012",
+          "phrase": "| NFA-T-02 | 裁定者の権限不明 | 裁定を確定しない |"
+        }
+      ]
+    },
+    {
+      "layer": "Prohibition/Guard",
+      "evidence_count": 220,
+      "artifact_distribution": {
+        "DM3": 66,
+        "DM4C": 66,
+        "DM5": 66,
+        "DM10": 10,
+        "DM11": 12
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00006",
+        "DM3-00010",
+        "DM3-00036",
+        "DM3-00037",
+        "DM3-00038",
+        "DM3-00058",
+        "DM3-00059",
+        "DM3-00060"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00006",
+          "phrase": "職務分離が要求される場合、単一主体による全工程の実行を許可してはならない。具体的な分離要件が未確定の場合は、既存の権限・セキュリティ契約との整合を確認する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00036",
+          "phrase": "受理状態の更新に Canonical Commit が必要な場合、権限ある主体が Commit Protocol を通じて実施する。ローカルの受理キャッシュだけを変更して、正規の受理状態も変更されたとみなしてはならない"
+        }
+      ]
+    },
+    {
+      "layer": "Uncertainty Preservation",
+      "evidence_count": 2,
+      "artifact_distribution": {
+        "DM3": 1,
+        "DM4C": 1
+      },
+      "corpus_term_counts": {
+        "UNKNOWN": 2053,
+        "IN_DOUBT": 62,
+        "source": "system_type_adjudication.md measured counts"
+      },
+      "representative_ids": [
+        "DM3-00041",
+        "DM4C-00083"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00041",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00083",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        }
+      ]
+    },
+    {
+      "layer": "Dependency Registry",
+      "evidence_count": 25,
+      "artifact_distribution": {
+        "DM3": 10,
+        "DM4C": 8,
+        "DM5": 3,
+        "DM10": 1,
+        "DM11": 3
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00080",
+        "DM3-00110",
+        "DM3-00137",
+        "DM3-00176",
+        "DM3-00204",
+        "DM3-00212",
+        "DM3-00259",
+        "DM3-00264"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00080",
+          "phrase": "2. 独立性は、検証者、実装、方法、入力ソース、権限、共有依存関係等に照らして評価する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00110",
+          "phrase": "有限グラフ上の単純な経路探索だけでは、運用上の到達可能性を確定できない場合がある。ガードが時間、外部システム、可変ポリシー、資源競合、権限の有効期間に依存する場合、その制約を評価しない限り `OPERATIONALLY_REACHABLE` と確定してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00137",
+          "phrase": "STEP-84 が決定するのは、依存関係変更に対して必要な制御要求と、その根拠・優先順位・期限である。次工程では、これらの要求を実際の制御主体へ配送し、適用・失敗・部分完了・結果不明を検証可能な状態として管理する契約を定義する"
+        }
+      ]
+    },
+    {
+      "layer": "Replay / Determinism",
+      "evidence_count": 19,
+      "artifact_distribution": {
+        "DM3": 12,
+        "DM4C": 5,
+        "DM5": 2
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00093",
+        "DM3-00155",
+        "DM3-00163",
+        "DM3-00180",
+        "DM3-00321",
+        "DM3-00323",
+        "DM3-00324",
+        "DM3-00327"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00093",
+          "phrase": "RRA-OPEN-01  Recovery Acceptance Policy の規範的な承認主体"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00155",
+          "phrase": "STEP-124 の責務は、証拠の真正性・完全性・鮮度・適用範囲・意味的十分性・発行主体の権限を評価し、評価結果を記録することである。本 STEP-125 は、その評価結果が後続判断に採用された後、どの条件で有効性を維持し、失効し、伝播し、再評価され、Recovery の再認可へ接続されるかを規定する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00163",
+          "phrase": "再認可を複数回取得したこと、あるいは同じ再認可を複数の実行主体が参照できることだけを理由として、複数の Recovery 実行を許可してはならない"
+        }
+      ]
+    },
+    {
+      "layer": "Recovery / Safe-State",
+      "evidence_count": 46,
+      "artifact_distribution": {
+        "DM3": 24,
+        "DM4C": 12,
+        "DM5": 5,
+        "DM11": 5
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00046",
+        "DM3-00071",
+        "DM3-00093",
+        "DM3-00094",
+        "DM3-00103",
+        "DM3-00155",
+        "DM3-00163",
+        "DM3-00170"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00046",
+          "phrase": "次工程では、STEP-123の復旧判断が依拠する外部実行証拠について、真正性・完全性・鮮度・発行主体・権威性・矛盾解決を定義する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00071",
+          "phrase": "Incident Authority — 検知・封じ込め・復旧・再開を許可できる主体"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00093",
+          "phrase": "RRA-OPEN-01  Recovery Acceptance Policy の規範的な承認主体"
+        }
+      ]
+    },
+    {
+      "layer": "Audit / Observability",
+      "evidence_count": 49,
+      "artifact_distribution": {
+        "DM3": 18,
+        "DM4C": 17,
+        "DM5": 9,
+        "DM11": 5
+      },
+      "corpus_term_counts": {
+        "Audit": 627,
+        "source": "system_type_adjudication.md measured counts"
+      },
+      "representative_ids": [
+        "DM3-00010",
+        "DM3-00018",
+        "DM3-00056",
+        "DM3-00058",
+        "DM3-00059",
+        "DM3-00060",
+        "DM3-00077",
+        "DM3-00116"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00018",
+          "phrase": "監査実行主体は、対象コーパスの内容を変更しない構成で動作しなければならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00056",
+          "phrase": "未解決：実際の主体・権限モデル、承認者の信頼根拠、ポリシー失効・再評価規則、トランザクション状態機械との統合、監査証跡の永続化契約"
+        }
+      ]
+    },
+    {
+      "layer": "Registry Integrity",
+      "evidence_count": 14,
+      "artifact_distribution": {
+        "DM3": 6,
+        "DM4C": 5,
+        "DM5": 2,
+        "DM11": 1
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00173",
+        "DM3-00176",
+        "DM3-00213",
+        "DM3-00217",
+        "DM3-00354",
+        "DM3-00366",
+        "DM4C-00121",
+        "DM4C-00152"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00173",
+          "phrase": "| `CRP-OPEN-01` | Certificate Registry の正本 | 証明書状態の SSOT と権限主体"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00176",
+          "phrase": "対象範囲は、明示的な Execution Scope Registry と依存関係スナップショットによって確定する。未登録の外部システムや観測不能な副作用が存在する可能性を、対象外として黙って除外してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00213",
+          "phrase": "実際の主体・権限名は実装上の Registry で確定する。上表は責務境界の提案であり、現行実装の存在を意味しない"
+        }
+      ]
+    },
+    {
+      "layer": "Quarantine",
+      "evidence_count": 9,
+      "artifact_distribution": {
+        "DM3": 3,
+        "DM4C": 3,
+        "DM5": 1,
+        "DM11": 2
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00226",
+        "DM3-00302",
+        "DM3-00343",
+        "DM4C-00146",
+        "DM4C-00371",
+        "DM4C-00375",
+        "DM4C-00371",
+        "E-019"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00226",
+          "phrase": "| `CCI-OPEN-11` | Quarantine の権限 | 隔離・解除の決定主体、証拠、監査要件"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00302",
+          "phrase": "部分レコードの切り捨てや隔離を行う場合、対象バイト範囲、操作理由、実施主体、前後のダイジェスト、復旧判断を記録する。復旧により既存のCanonical Eventを黙って変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00343",
+          "phrase": "隔離解除には、明示的な解除条件、検証証拠、裁定主体、対象範囲、使用した Profile Version を必要とする"
+        }
+      ]
+    },
+    {
+      "layer": "Distributed Consistency",
+      "evidence_count": 14,
+      "artifact_distribution": {
+        "DM3": 6,
+        "DM4C": 4,
+        "DM5": 3,
+        "DM10": 1
+      },
+      "corpus_term_counts": null,
+      "representative_ids": [
+        "DM3-00124",
+        "DM3-00151",
+        "DM3-00247",
+        "DM3-00326",
+        "DM3-00327",
+        "DM3-00362",
+        "DM4C-00030",
+        "DM4C-00130"
+      ],
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00124",
+          "phrase": "* 下流の状態を変更する権限を、LLM、キャッシュ、Projection、レプリカ、伝播ワーカーへ委譲すること"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00151",
+          "phrase": "| STEP-75: Membership / Fencing | 古い実行主体や分断された主体による操作を制御 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00247",
+          "phrase": "ただし、外部システムが Fencing Token を検証しない場合、Token の存在だけで古い Worker の外部効果を防止できると主張してはならない"
+        }
+      ]
+    }
+  ],
+  "layer_count": 18,
+  "authority_hierarchy": {
+    "root_authority": [
+      {
+        "entity_id": "AUT-033",
+        "name": "Kernel",
+        "statement_ids": [
+          "DM4C-00025",
+          "DM4C-00026",
+          "DM4C-00107",
+          "DM4C-00108",
+          "DM4C-00134",
+          "DM4C-00189",
+          "DM4C-00207",
+          "DM4C-00211",
+          "DM4C-00212",
+          "DM4C-00213",
+          "DM4C-00214",
+          "DM4C-00215"
+        ],
+        "verbatim_root_phrases": [
+          "| Kernel Commit Authority | Canonical History への変更を確定する唯一の権限主体",
+          "| Kernel Commit Authority | Canonical History への変更を確定する唯一の権限主体",
+          "| Kernel | Canonical History への Commit を行う唯一の権限主体 |"
+        ]
+      }
+    ],
+    "validation_authority": [
+      {
+        "entity_id": "ENT-024",
+        "name": "AUTHORITY_VALIDATOR",
+        "tier": "A",
+        "statement_count": 2
+      },
+      {
+        "entity_id": "ENT-229",
+        "name": "検証者",
+        "tier": "A",
+        "statement_count": 7
+      }
+    ],
+    "review_authority": [
+      {
+        "entity_id": "ENT-231",
+        "name": "裁定者",
+        "tier": "A",
+        "statement_count": 13
+      },
+      {
+        "entity_id": "AUT-021",
+        "name": "承認主体",
+        "tier": "B",
+        "statement_count": 27
+      },
+      {
+        "entity_id": "AUT-022",
+        "name": "承認者",
+        "tier": "B",
+        "statement_count": 8
+      },
+      {
+        "entity_id": "AUT-027",
+        "name": "監査者",
+        "tier": "B",
+        "statement_count": 1
+      },
+      {
+        "entity_id": "AUT-028",
+        "name": "ADJUDICATOR",
+        "tier": "B",
+        "statement_count": 1
+      },
+      {
+        "entity_id": "AUT-029",
+        "name": "裁定主体",
+        "tier": "B",
+        "statement_count": 19
+      }
+    ],
+    "execution_authority": [
+      {
+        "entity_id": "ENT-226",
+        "name": "ワーカー",
+        "tier": "A",
+        "statement_count": 7
+      },
+      {
+        "entity_id": "ENT-228",
+        "name": "実行主体",
+        "tier": "A",
+        "statement_count": 29
+      },
+      {
+        "entity_id": "AUT-031",
+        "name": "Authorized Publisher",
+        "tier": "B",
+        "statement_count": 1
+      }
+    ],
+    "scheduling_authority": [
+      {
+        "entity_id": "AUT-035",
+        "name": "Commit 順序を決める権限",
+        "tier": "C",
+        "statement_count": 1
+      }
+    ],
+    "delegated_execution_note": "A4/A5 entities act under authorization contracts bound in DM9 (292/302 statements); delegation source = A1 statements, per DM9 method",
+    "undefined_authorities": [
+      {
+        "entity_id": "ENT-021",
+        "name": "AUTHORITY",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-022",
+        "name": "AUTHORITY_GAP",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-023",
+        "name": "AUTHORITY_RULE_UNRESOLVED",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-025",
+        "name": "AUTHORIZATION",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-028",
+        "name": "CCC-GATE-E",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-049",
+        "name": "DEFERRED_WITH_AUTHORITY",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-056",
+        "name": "DR-09_AUTHORITY_DRIFT",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-072",
+        "name": "GATED",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-149",
+        "name": "OUT_OF_AUTHORITY",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-150",
+        "name": "Orphaned Authorization",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-220",
+        "name": "authority_matrix.md",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-221",
+        "name": "authority_ref",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-225",
+        "name": "システム",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-227",
+        "name": "主体",
+        "tier": "A"
+      },
+      {
+        "entity_id": "ENT-230",
+        "name": "管理者",
+        "tier": "A"
+      },
+      {
+        "entity_id": "AUT-023",
+        "name": "評価主体",
+        "tier": "B"
+      },
+      {
+        "entity_id": "AUT-024",
+        "name": "報告主体",
+        "tier": "B"
+      },
+      {
+        "entity_id": "AUT-025",
+        "name": "発行主体",
+        "tier": "B"
+      },
+      {
+        "entity_id": "AUT-026",
+        "name": "認可主体",
+        "tier": "B"
+      },
+      {
+        "entity_id": "AUT-030",
+        "name": "Issuer",
+        "tier": "B"
+      },
+      {
+        "entity_id": "AUT-032",
+        "name": "Writer",
+        "tier": "B"
+      },
+      {
+        "entity_id": "AUT-034",
+        "name": "権限主体",
+        "tier": "C"
+      }
+    ],
+    "undefined_concepts": [
+      {
+        "concept": "Scheduler",
+        "reason": "no scheduler/schedule token in any input file (0 hits)",
+        "classification": "A6 Undefined"
+      },
+      {
+        "concept": "Reviewer (entity name)",
+        "reason": "no entity named Reviewer/reviewer; レビュー evidence exists only as 裁定者/独立レビュー statements",
+        "classification": "A6 Undefined"
+      }
+    ]
+  },
+  "protected_assets": [
+    {
+      "asset": "Canonical History / Canonical Truth",
+      "prohibition_evidence": 4,
+      "invariant_evidence": 6,
+      "requirement_evidence": 0,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": false
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00375",
+          "phrase": "検証主体は結果を報告できるが、独立検証の実施だけを根拠に Canonical History を変更してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Canonical Commit & commit ordering",
+      "prohibition_evidence": 10,
+      "invariant_evidence": 29,
+      "requirement_evidence": 2,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": true
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00036",
+          "phrase": "受理状態の更新に Canonical Commit が必要な場合、権限ある主体が Commit Protocol を通じて実施する。ローカルの受理キャッシュだけを変更して、正規の受理状態も変更されたとみなしてはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00058",
+          "phrase": "未確定の境界条件： 特定の Audit Evidence が Commit 前提条件となるシステムでは、その証拠の永続化を Commit Protocol にどう結び付けるかを別途定義する。Telemetry 一般の可用性要件から推定してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Authorization grants (revoked-state use prevention)",
+      "prohibition_evidence": 2,
+      "invariant_evidence": 22,
+      "requirement_evidence": 1,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": true
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00252",
+          "phrase": "分散システム全体での原子的な失効を、実装証拠なしに仮定してはならない。失効の伝播遅延、未応答 Consumer、停止できない In-flight 操作について、明示的なリスク評価と封じ込め条件を必要とする"
+        }
+      ]
+    },
+    {
+      "asset": "Audit trail / forensic evidence",
+      "prohibition_evidence": 16,
+      "invariant_evidence": 17,
+      "requirement_evidence": 1,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": true
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00058",
+          "phrase": "未確定の境界条件： 特定の Audit Evidence が Commit 前提条件となるシステムでは、その証拠の永続化を Commit Protocol にどう結び付けるかを別途定義する。Telemetry 一般の可用性要件から推定してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00059",
+          "phrase": "部分起動は、未検証のシステムを通常運転として扱うための例外ではない。公開される能力、禁止される操作、状態遷移、監査要件を別途定義する必要がある"
+        }
+      ]
+    },
+    {
+      "asset": "Certificates & validity windows",
+      "prohibition_evidence": 6,
+      "invariant_evidence": 21,
+      "requirement_evidence": 0,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": false
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00090",
+          "phrase": "2. アクセス権限や書込み制御が存在することを、管理者による改変が不可能である証明とみなしてはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00169",
+          "phrase": "`STALE_USE_NOT_DETECTED` は、定義済みの検査範囲で利用を検出しなかったことを意味する。対象集合の完全性が保証されない場合、システム全体で古い証明書の利用が存在しないと主張してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00303",
+          "phrase": "`expected_inventory_ref` が欠落している場合、または期待範囲を確定できない場合、システムは範囲内の完全性を証明してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Trust roots / keys",
+      "prohibition_evidence": 0,
+      "invariant_evidence": 4,
+      "requirement_evidence": 0,
+      "protection_forms": {
+        "must_not_prohibition": false,
+        "invariant": true,
+        "obligation_requirement": false
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00131",
+          "phrase": "Trust Anchor は、信頼判定の基準点として明示的に管理する。信頼連鎖は、その基準点から対象主体・証明書・権限情報までの検証関係を表す"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00132",
+          "phrase": "Trust Policy の発行・改訂・承認主体は明示されなければならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00187",
+          "phrase": "| `TRUST_REGISTRY` | 主体、Trust Anchor、Authority Assertion、Trust Assessment への参照 | 権限の独自付与、無条件の信頼認定 |"
+        }
+      ]
+    },
+    {
+      "asset": "Quarantine states",
+      "prohibition_evidence": 2,
+      "invariant_evidence": 3,
+      "requirement_evidence": 0,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": false
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00302",
+          "phrase": "部分レコードの切り捨てや隔離を行う場合、対象バイト範囲、操作理由、実施主体、前後のダイジェスト、復旧判断を記録する。復旧により既存のCanonical Eventを黙って変更してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Ledgers / registries",
+      "prohibition_evidence": 4,
+      "invariant_evidence": 5,
+      "requirement_evidence": 0,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": false
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00176",
+          "phrase": "対象範囲は、明示的な Execution Scope Registry と依存関係スナップショットによって確定する。未登録の外部システムや観測不能な副作用が存在する可能性を、対象外として黙って除外してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00217",
+          "phrase": "Registry、Outbox、Broker が単一トランザクションに参加できない場合、システムは「原子的公開が保証される」と主張してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Acceptance decisions",
+      "prohibition_evidence": 0,
+      "invariant_evidence": 14,
+      "requirement_evidence": 0,
+      "protection_forms": {
+        "must_not_prohibition": false,
+        "invariant": true,
+        "obligation_requirement": false
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00002",
+          "phrase": "* `ACCEPTED_FOR_SCOPE` — 権限を持つ受入主体が、指定 Scope と制約の範囲で受け入れた"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00015",
+          "phrase": "* Acceptance の裁定者が実際に適切な判断をしたこと"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00088",
+          "phrase": "Acceptanceを付与する主体は、対象Decisionについて採択済みGovernance規則が定める権限を持たなければならない"
+        }
+      ]
+    },
+    {
+      "asset": "Recovery / Safe-State integrity",
+      "prohibition_evidence": 8,
+      "invariant_evidence": 12,
+      "requirement_evidence": 1,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": true
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00163",
+          "phrase": "再認可を複数回取得したこと、あるいは同じ再認可を複数の実行主体が参照できることだけを理由として、複数の Recovery 実行を許可してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00180",
+          "phrase": "照合に成功した主体が、残留リスクを自動的に受容したり、Recovery 再入場を承認したりしてはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00302",
+          "phrase": "部分レコードの切り捨てや隔離を行う場合、対象バイト範囲、操作理由、実施主体、前後のダイジェスト、復旧判断を記録する。復旧により既存のCanonical Eventを黙って変更してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Dependency registry completeness",
+      "prohibition_evidence": 4,
+      "invariant_evidence": 8,
+      "requirement_evidence": 1,
+      "protection_forms": {
+        "must_not_prohibition": true,
+        "invariant": true,
+        "obligation_requirement": true
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00110",
+          "phrase": "有限グラフ上の単純な経路探索だけでは、運用上の到達可能性を確定できない場合がある。ガードが時間、外部システム、可変ポリシー、資源競合、権限の有効期間に依存する場合、その制約を評価しない限り `OPERATIONALLY_REACHABLE` と確定してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00176",
+          "phrase": "対象範囲は、明示的な Execution Scope Registry と依存関係スナップショットによって確定する。未登録の外部システムや観測不能な副作用が存在する可能性を、対象外として黙って除外してはならない"
+        }
+      ]
+    },
+    {
+      "asset": "Uncertain outcomes (OUTCOME_UNKNOWN / IN_DOUBT)",
+      "prohibition_evidence": 0,
+      "invariant_evidence": 1,
+      "requirement_evidence": 1,
+      "protection_forms": {
+        "must_not_prohibition": false,
+        "invariant": true,
+        "obligation_requirement": true
+      },
+      "verbatim_samples": [
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00083",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        }
+      ]
+    }
+  ],
+  "forbidden_constraints_honored": [
+    "no code",
+    "no workflows",
+    "no state machines",
+    "no transitions",
+    "no invented semantics",
+    "no added information beyond evidence"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0140",
+  "line_start": 14913,
+  "line_end": 16051,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-137 — Legacy Dependency Retirement Closure Certification / Orphaned Authorization Detection / Residual Reference Sweep and Post-Retirement Integrity Contract**",
+      "重点は、Closure を永続的な成功フラグとして扱わず、証明された Scope・Revision・時点・Evidence に結び付いた、再評価可能な状態として管理することである。"
+    ],
+    "lines": [14913, 16051]
+  },
+  "semantic_attributes": {
+    "modality": "prohibited",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

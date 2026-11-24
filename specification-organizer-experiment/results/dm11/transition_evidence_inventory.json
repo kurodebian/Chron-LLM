@@ -1,0 +1,1833 @@
+{
+  "schema_version": "chron-llm/dm11-transition-evidence/1",
+  "generated_at": "2026-11-24",
+  "inputs": [
+    "DM3 facts (results/dm3/dm3_fact_inventory.json)",
+    "DM4C invariants (results/dm4c/invariant_inventory.json)",
+    "DM5 kernel IR (results/dm5/kernel_ir.lisp)",
+    "DM10 state model (results/dm10/kernel_state_model.json)"
+  ],
+  "collect_markers": {
+    "transition": [
+      "遷移",
+      "移行",
+      "transition"
+    ],
+    "move_to": [
+      "move_to"
+    ],
+    "becomes": [
+      "になる",
+      "に変わる",
+      "変わる",
+      "変化する",
+      "becomes",
+      "にして"
+    ],
+    "enters": [
+      "進入",
+      "入る",
+      "到達",
+      "enters"
+    ],
+    "exits": [
+      "解除",
+      "退出",
+      "exits",
+      "revoke",
+      "取り消"
+    ],
+    "after": [
+      "後に",
+      "after",
+      "の後"
+    ],
+    "before": [
+      "前に",
+      "before"
+    ],
+    "upon": [
+      "した場合",
+      "時に",
+      "際",
+      "upon"
+    ],
+    "lifecycle": [
+      "ライフサイクル",
+      "lifecycle"
+    ],
+    "status change": [
+      "ステータス変更",
+      "ステータス変化",
+      "status change"
+    ],
+    "state change": [
+      "状態変更",
+      "状態変化",
+      "state change"
+    ]
+  },
+  "classification_rule": {
+    "priority": [
+      "T4 GateReference",
+      "T1 ExplicitTransition",
+      "T2 LifecycleReference",
+      "T3 StatusReference",
+      "T5 NonTransition"
+    ],
+    "t1_requires": {
+      "verb": [
+        "遷移",
+        "移行",
+        "取り消した",
+        "取り消",
+        "失効",
+        "解除",
+        "になる",
+        "にして",
+        "変化する",
+        "変わる",
+        "上書き"
+      ],
+      "directional": [
+        "遷移元",
+        "遷移先",
+        "元・",
+        "元、",
+        "各遷移",
+        "隔離解除",
+        "縮退解除",
+        "解除条件",
+        "解除には",
+        "解除の",
+        "取り消した",
+        "効力を取り消",
+        "記録された",
+        "にしてはならない",
+        "通過できる",
+        "上書き"
+      ],
+      "state_anchor": "状態|ステータス word or dm7/dm8/dm10 token",
+      "no_pending": [
+        "別途",
+        "別の規範定義",
+        "未解決",
+        "定義候補",
+        "候補を提案",
+        "示さない",
+        "事前に定義",
+        "open-",
+        "oi-",
+        "psm-",
+        "cci-",
+        "adl-",
+        "ecl-",
+        "dra-",
+        "sti-",
+        "t145",
+        "vdl-",
+        "ccc-"
+      ]
+    }
+  },
+  "evidence": [
+    {
+      "evidence_id": "E-001",
+      "phrase": "* `REVOKED`: 権限ある主体による失効が正式に記録された状態",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "REVOKED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00306",
+          "step": "STEP-174",
+          "lines": [
+            26147
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00012",
+          "steps": [
+            "STEP-174"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-002",
+      "phrase": "* `REVOKED`: 権限を持つ主体が明示的に取り消した状態",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "REVOKED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00004",
+          "step": "STEP-101",
+          "lines": [
+            1573
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00013",
+          "steps": [
+            "STEP-101"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-003",
+      "phrase": "* Acceptance の裁定者が実際に適切な判断をしたこと",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "裁定者"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00086",
+          "step": "STEP-57",
+          "lines": [
+            20895
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00015",
+          "steps": [
+            "STEP-57"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-004",
+      "phrase": "* ORPHANED AUTHORIZATION: 有効な根拠、対象、発行主体、権限範囲またはライフサイクル接続を確認できない認可記録",
+      "marker_groups": [
+        "lifecycle"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "AUTHORIZATION",
+        "ORPHANED",
+        "Orphaned Authorization"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00281",
+          "step": "STEP-162b",
+          "lines": [
+            13049
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00029",
+          "steps": [
+            "STEP-162b"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-005",
+      "phrase": "2. ブレーカーの実行制御主体は、ポリシーに明示されない限り、解除承認を自己付与してはならない",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00199",
+          "step": "STEP-133",
+          "lines": [
+            9729
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00055",
+          "steps": [
+            "STEP-133"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00055",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-006",
+      "phrase": "3. ブレーカー解除の許可主体は、解除の外部効果を検証済みと宣言する権限を自動的には持たない",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00200",
+          "step": "STEP-133",
+          "lines": [
+            9730
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00060",
+          "steps": [
+            "STEP-133"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-007",
+      "phrase": "4. 解除権限を持つ主体と適用ポリシーが明示されていること",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00344",
+          "step": "STEP-194",
+          "lines": [
+            16801
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00067",
+          "steps": [
+            "STEP-194"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-008",
+      "phrase": "6. `IRC-G-R` は、前段の必要条件が満たされ、正式な承認主体が承認した場合にのみ通過できる",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T4 GateReference",
+      "state_linkage": [
+        "IRC-G-R"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00187",
+          "step": "STEP-128",
+          "lines": [
+            4618
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00068",
+          "steps": [
+            "STEP-128"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00068",
+          "kind": "invariant",
+          "predicate": "authorize"
+        },
+        {
+          "source": "dm10",
+          "id": "DM10-008",
+          "state_name": "IRC-G-R",
+          "kind": "entry_condition"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-009",
+      "phrase": "6. `PASS_WITH_CONDITIONS` には条件、期限、責任主体、解除条件、再評価トリガーを必須とする",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T4 GateReference",
+      "state_linkage": [
+        "PASS",
+        "PASS_WITH_CONDITIONS"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00286",
+          "step": "STEP-162b",
+          "lines": [
+            13700
+          ],
+          "fact_type": "RequirementFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00069",
+          "steps": [
+            "STEP-162b"
+          ],
+          "fact_type": "RequirementFact",
+          "class": "I8 Validation",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-010",
+      "phrase": "`COMPLETE_WITH_LIMITATIONS` を利用できるのは、承認済み契約が限定完了を明示的に許容し、その範囲・条件・責任主体・残留リスクを検証可能にしている場合に限る",
+      "marker_groups": [
+        "becomes"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "COMPLETE_WITH_LIMITATIONS"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00141",
+          "step": "STEP-86",
+          "lines": [
+            11919
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00077",
+          "steps": [
+            "STEP-86"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I8 Validation",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-011",
+      "phrase": "ADL-OPEN-02  状態遷移を許可する権限主体",
+      "marker_groups": [
+        "transition"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "ADL-OPEN-02"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00101",
+          "step": "STEP-65",
+          "lines": [
+            26628
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00090",
+          "steps": [
+            "STEP-65"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-012",
+      "phrase": "OI-174-06: 停止要求の優先順位が競合した場合の裁定主体",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "OI-174-06"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00308",
+          "step": "STEP-174",
+          "lines": [
+            26480
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00113",
+          "steps": [
+            "STEP-174"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-013",
+      "phrase": "PASS の宣言には、対象 Scope、Baseline、Window、Policy Version、評価時点、Evidence Manifest、判定主体を付ける。未実行試験、欠測データ、未解決の矛盾を PASS の根拠にしてはならない",
+      "marker_groups": [
+        "becomes"
+      ],
+      "classification": "T4 GateReference",
+      "state_linkage": [
+        "PASS"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00243",
+          "step": "STEP-147",
+          "lines": [
+            26300
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00116",
+          "steps": [
+            "STEP-147"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00116",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        },
+        {
+          "source": "dm10",
+          "id": "DM10-012",
+          "state_name": "PASS",
+          "kind": "entry_condition"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-014",
+      "phrase": "PASS の宣言には、対象バージョン、評価時点、実行証拠、判定主体を記録する。試験未実行、外部効果未確認、未解決競合を PASS の根拠にしてはならない",
+      "marker_groups": [
+        "becomes"
+      ],
+      "classification": "T4 GateReference",
+      "state_linkage": [
+        "PASS"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00239",
+          "step": "STEP-146",
+          "lines": [
+            25100
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00117",
+          "steps": [
+            "STEP-146"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00117",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        },
+        {
+          "source": "dm10",
+          "id": "DM10-012",
+          "state_name": "PASS",
+          "kind": "entry_condition"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-015",
+      "phrase": "Residual Risk Acceptance — 復旧後に残存するリスクが明示され、権限を持つ主体によって受容または拒否されたか",
+      "marker_groups": [
+        "after"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "Risk Acceptance"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00103",
+          "step": "STEP-68",
+          "lines": [
+            28009
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00123",
+          "steps": [
+            "STEP-68"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-016",
+      "phrase": "Signature検証に成功した場合も、署名主体の権限、署名時のPolicy、鍵の有効性、署名対象Claimの真偽を別途検証する",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00395",
+          "step": "STEP-216",
+          "lines": [
+            16949
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00128",
+          "steps": [
+            "STEP-216"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-017",
+      "phrase": "STEP-134 は、個々の復旧ループが閉鎖された後にも残り得る未解決障害、未確認の外部効果、保留操作、証拠不足、依存先の不整合、再発可能性を、システム全体の残留リスクとして追跡するための契約を定義する",
+      "marker_groups": [
+        "after"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "STEP",
+        "STEP-134",
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00204",
+          "step": "STEP-134",
+          "lines": [
+            10879
+          ],
+          "fact_type": "DependencyFact"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-018",
+      "phrase": "STEP-84 が決定するのは、依存関係変更に対して必要な制御要求と、その根拠・優先順位・期限である。次工程では、これらの要求を実際の制御主体へ配送し、適用・失敗・部分完了・結果不明を検証可能な状態として管理する契約を定義する",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T3 StatusReference",
+      "state_linkage": [
+        "STEP",
+        "STEP-84"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00137",
+          "step": "STEP-84",
+          "lines": [
+            10370
+          ],
+          "fact_type": "DependencyFact"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-019",
+      "phrase": "| `CCI-OPEN-11` | Quarantine の権限 | 隔離・解除の決定主体、証拠、監査要件",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "CCI-OPEN-11"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00226",
+          "step": "STEP-142",
+          "lines": [
+            21026
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00146",
+          "steps": [
+            "STEP-142"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-020",
+      "phrase": "| `REVOKED` | 権限ある主体が有効性を取り消した | 過去の履歴消去 |",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "REVOKED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00126",
+          "step": "STEP-81",
+          "lines": [
+            6241
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00177",
+          "steps": [
+            "STEP-81"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-021",
+      "phrase": "| `REVOKED` | 権限を持つ失効主体の判断により、対象となる受理・信頼・認可の効力を取り消した状態",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "REVOKED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00156",
+          "step": "STEP-125",
+          "lines": [
+            86
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00178",
+          "steps": [
+            "STEP-125"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-022",
+      "phrase": "| Kernel | Canonical Commit の唯一の権限主体 | 未承認の状態変更 |",
+      "marker_groups": [
+        "state change"
+      ],
+      "classification": "T3 StatusReference",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00039",
+          "step": "STEP-121",
+          "lines": [
+            18426
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00214",
+          "steps": [
+            "STEP-121"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-023",
+      "phrase": "| OI-204-13 | テスト実行主体と検証主体の分離 | 実際の権限・アクセス制御 |",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "OI-204-13",
+        "実行主体"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00365",
+          "step": "STEP-204",
+          "lines": [
+            4918
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00253",
+          "steps": [
+            "STEP-204"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-024",
+      "phrase": "| PSM-OPEN-13 | 縮退解除の承認主体と必要な独立性 |",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "PSM-OPEN-13"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00108",
+          "step": "STEP-69",
+          "lines": [
+            29371
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00262",
+          "steps": [
+            "STEP-69"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-025",
+      "phrase": "| Trust / Key Lifecycle | 署名・主体・権限・取消しの検証 | `NOT_VERIFIED` |",
+      "marker_groups": [
+        "lifecycle"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "NOT",
+        "NOT_VERIFIED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00358",
+          "step": "STEP-198",
+          "lines": [
+            20981
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00270",
+          "steps": [
+            "STEP-198"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-026",
+      "phrase": "これらの役割を同一主体が兼任できるかは、既存規範と承認済み権限ポリシーに従って判定する。規則が存在しない場合、STEP-99 が独自に兼任を許可または禁止したことにしてはならず、`AUTHORITY_RULE_UNRESOLVED` として扱う",
+      "marker_groups": [
+        "becomes"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "AUTHORITY",
+        "AUTHORITY_RULE_UNRESOLVED",
+        "STEP",
+        "STEP-99"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00154",
+          "step": "STEP-99",
+          "lines": [
+            27317
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00276",
+          "steps": [
+            "STEP-99"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00276",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-027",
+      "phrase": "ただし、実行時刻、試験実行 ID、生成主体、証拠取得時刻など、実行ごとに変化するメタデータまで同一である必要はない。決定性の比較対象と除外対象は、試験開始前に定義しなければならない",
+      "marker_groups": [
+        "becomes",
+        "before"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00364",
+          "step": "STEP-204",
+          "lines": [
+            4609
+          ],
+          "fact_type": "RequirementFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00283",
+          "steps": [
+            "STEP-204"
+          ],
+          "fact_type": "RequirementFact",
+          "class": "I7 Determinism",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-028",
+      "phrase": "イベント生成主体が `EVENT_EMITTED` と報告した場合も、独立した受信証拠がなければ、収集側にイベントが到達したことを確定してはならない",
+      "marker_groups": [
+        "enters",
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "EVENT_EMITTED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00388",
+          "step": "STEP-213",
+          "lines": [
+            13522
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00284",
+          "steps": [
+            "STEP-213"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00284",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-029",
+      "phrase": "リスク評価を行う主体、受容を承認する主体、実際の再開を許可する主体は、論理上区別する",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00104",
+          "step": "STEP-68",
+          "lines": [
+            28264
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00289",
+          "steps": [
+            "STEP-68"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-030",
+      "phrase": "単一 Writer を論理的に宣言するだけでは十分ではない。旧 Writer が実際に Commit を行えないことを、システムの権限境界で強制しなければならない",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00370",
+          "step": "STEP-206",
+          "lines": [
+            6185
+          ],
+          "fact_type": "RequirementFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00305",
+          "steps": [
+            "STEP-206"
+          ],
+          "fact_type": "RequirementFact",
+          "class": "I3 Authority",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00305",
+          "kind": "requirement",
+          "predicate": "must"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-031",
+      "phrase": "単一障害点の存在を検出した場合、その存在だけを理由にシステム全体を不適合と断定する必要はない。ただし、その障害点が失われた際の検出能力、影響範囲、Fail-Safe動作、復旧可能性を明示しなければならない",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T4 GateReference",
+      "state_linkage": [
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00263",
+          "step": "STEP-156",
+          "lines": [
+            7278
+          ],
+          "fact_type": "RequirementFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00306",
+          "steps": [
+            "STEP-156"
+          ],
+          "fact_type": "RequirementFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00306",
+          "kind": "requirement",
+          "predicate": "must"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-032",
+      "phrase": "変更時には、旧版と新版のダイジェスト、変更理由、承認主体、影響対象、実行中ステージ、未完了操作、証明書・認可への影響、再評価結果を記録する",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00152",
+          "step": "STEP-94",
+          "lines": [
+            19948
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00315",
+          "steps": [
+            "STEP-94"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-033",
+      "phrase": "定義候補：主体別権限、認可結果、Commit 状態遷移、GATED 境界、対象への認可束縛、不変条件、受入試験",
+      "marker_groups": [
+        "transition"
+      ],
+      "classification": "T4 GateReference",
+      "state_linkage": [
+        "GATED"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00055",
+          "step": "STEP-28",
+          "lines": [
+            5045
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00320",
+          "steps": [
+            "STEP-28"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00320",
+          "kind": "invariant",
+          "predicate": "authorize"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-034",
+      "phrase": "実行主体が「解除した」と報告したことだけで `RESET_EFFECT_VERIFIED` にしてはならない",
+      "marker_groups": [
+        "becomes",
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "RESET_EFFECT_VERIFIED",
+        "実行主体"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00201",
+          "step": "STEP-133",
+          "lines": [
+            10168
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00321",
+          "steps": [
+            "STEP-133"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00321",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-035",
+      "phrase": "実際の主体・権限名は実装上の Registry で確定する。上表は責務境界の提案であり、現行実装の存在を意味しない",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00213",
+          "step": "STEP-138",
+          "lines": [
+            16703
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00323",
+          "steps": [
+            "STEP-138"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-036",
+      "phrase": "実際の権限主体、委任規則、署名要件は別途確定が必要である。上表は責務の論理的分離を定義するもので、既存システムに当該ロールが実装されていることを示さない",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00348",
+          "step": "STEP-196",
+          "lines": [
+            18370
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00324",
+          "steps": [
+            "STEP-196"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-037",
+      "phrase": "復旧によって新しいワーカーを割り当てても、旧ワーカーが停止したとは限らない。したがって、ワーカーのプロセス停止を安全性の唯一の根拠にしてはならない",
+      "marker_groups": [
+        "becomes"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "ワーカー"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00361",
+          "step": "STEP-203",
+          "lines": [
+            3701
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00328",
+          "steps": [
+            "STEP-203"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00328",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-038",
+      "phrase": "有限グラフ上の単純な経路探索だけでは、運用上の到達可能性を確定できない場合がある。ガードが時間、外部システム、可変ポリシー、資源競合、権限の有効期間に依存する場合、その制約を評価しない限り `OPERATIONALLY_REACHABLE` と確定してはならない",
+      "marker_groups": [
+        "enters"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "OPERATIONALLY_REACHABLE",
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00110",
+          "step": "STEP-71",
+          "lines": [
+            30302
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00333",
+          "steps": [
+            "STEP-71"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00333",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        },
+        {
+          "source": "dm10",
+          "id": "DM10-011",
+          "state_name": "OPERATIONALLY_REACHABLE",
+          "kind": "entry_condition"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-039",
+      "phrase": "未解決：実際の主体・権限モデル、承認者の信頼根拠、ポリシー失効・再評価規則、トランザクション状態機械との統合、監査証跡の永続化契約",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00056",
+          "step": "STEP-28",
+          "lines": [
+            5047
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00336",
+          "steps": [
+            "STEP-28"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-040",
+      "phrase": "本契約では、`SPLIT_BRAIN` を、排他的な権限スコープにおいて、相互に両立しない複数の主体が同時に有効な権限を行使できる状態、またはその状態が発生したと判断するための証拠が存在する状態として扱う候補を提案する",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T3 StatusReference",
+      "state_linkage": [
+        "SPLIT_BRAIN"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00115",
+          "step": "STEP-75",
+          "lines": [
+            546
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00338",
+          "steps": [
+            "STEP-75"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-041",
+      "phrase": "次STEPでは、STEP-168の修正ライフサイクルから生成される証拠を対象に、証拠連鎖の完全性、実行主体の証明、結果の真正性、監査履歴の保存、Canonical Commit適格性の判定を規定する",
+      "marker_groups": [
+        "lifecycle"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "STEP",
+        "STEP-168",
+        "実行主体"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00300",
+          "step": "STEP-168",
+          "lines": [
+            20263
+          ],
+          "fact_type": "DependencyFact"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-042",
+      "phrase": "状態遷移には、遷移元、遷移先、イベント種別、実行主体、権限証拠、前提条件、実行結果、Canonical History 上の位置を結び付ける",
+      "marker_groups": [
+        "transition"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "実行主体"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00032",
+          "step": "STEP-115",
+          "lines": [
+            12600
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00349",
+          "steps": [
+            "STEP-115"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "audit_only"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-043",
+      "phrase": "状態遷移には、遷移元・遷移先・実行主体・判定根拠・証拠参照・対象バージョンを記録する。状態の変更だけで過去の監査記録を上書きしてはならない",
+      "marker_groups": [
+        "transition"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [
+        "実行主体"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00401",
+          "step": "STEP-218a",
+          "lines": [
+            18600
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00350",
+          "steps": [
+            "STEP-218a"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00350",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-044",
+      "phrase": "耐久性保証は、実際のストレージ・ファイルシステム・同期 API・ハードウェア構成の保証に基づいて定義する。これらの保証が未確認の場合、`DURABLE` を宣言してはならない",
+      "marker_groups": [
+        "upon"
+      ],
+      "classification": "T5 NonTransition",
+      "state_linkage": [
+        "API",
+        "DURABLE",
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00341",
+          "step": "STEP-192",
+          "lines": [
+            15108
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00358",
+          "steps": [
+            "STEP-192"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00358",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-045",
+      "phrase": "自動 Safe-State 遷移を許容する場合、対象トリガー、許可操作、優先順位、認可主体、競合処理、失敗時の扱いが事前に定義されていなければならない",
+      "marker_groups": [
+        "before",
+        "transition"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00240",
+          "step": "STEP-147",
+          "lines": [
+            25903
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00360",
+          "steps": [
+            "STEP-147"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-046",
+      "phrase": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う",
+      "marker_groups": [
+        "transition"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00026",
+          "step": "STEP-113",
+          "lines": [
+            11197
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00370",
+          "steps": [
+            "STEP-113"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I3 Authority",
+          "enforcement": "human_review_required"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-047",
+      "phrase": "部分起動は、未検証のシステムを通常運転として扱うための例外ではない。公開される能力、禁止される操作、状態遷移、監査要件を別途定義する必要がある",
+      "marker_groups": [
+        "transition"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00059",
+          "step": "STEP-37",
+          "lines": [
+            7555
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00372",
+          "steps": [
+            "STEP-37"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00372",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-048",
+      "phrase": "重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T2 LifecycleReference",
+      "state_linkage": [
+        "UNASSESSED",
+        "システム"
+      ],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00287",
+          "step": "STEP-162b",
+          "lines": [
+            13826
+          ],
+          "fact_type": "ProhibitionFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00373",
+          "steps": [
+            "STEP-162b"
+          ],
+          "fact_type": "ProhibitionFact",
+          "class": "I4 Safety",
+          "enforcement": "runtime_enforced"
+        },
+        {
+          "source": "dm5",
+          "id": "DM4C-00373",
+          "kind": "prohibition",
+          "predicate": "must_not"
+        },
+        {
+          "source": "dm10",
+          "id": "DM10-016",
+          "state_name": "UNASSESSED",
+          "kind": "entry_condition"
+        },
+        {
+          "source": "dm10",
+          "id": "DM10-016",
+          "state_name": "UNASSESSED",
+          "kind": "entry_condition"
+        }
+      ]
+    },
+    {
+      "evidence_id": "E-049",
+      "phrase": "隔離解除には、明示的な解除条件、検証証拠、裁定主体、対象範囲、使用した Profile Version を必要とする",
+      "marker_groups": [
+        "exits"
+      ],
+      "classification": "T1 ExplicitTransition",
+      "state_linkage": [],
+      "sources": [
+        {
+          "source": "dm3",
+          "id": "DM3-00343",
+          "step": "STEP-193",
+          "lines": [
+            15854
+          ],
+          "fact_type": "AuthorizationFact"
+        },
+        {
+          "source": "dm4c",
+          "id": "DM4C-00375",
+          "steps": [
+            "STEP-193"
+          ],
+          "fact_type": "AuthorizationFact",
+          "class": "I8 Validation",
+          "enforcement": "human_review_required"
+        }
+      ]
+    }
+  ],
+  "endpoint_pairs": [
+    {
+      "evidence_id": "E-034",
+      "tokens": [
+        "RESET_EFFECT_VERIFIED",
+        "実行主体"
+      ],
+      "note": "token co-occurrence inside one sentence; not a directed from->to transition statement"
+    }
+  ],
+  "metrics": {
+    "collected_evidence_entries": 49,
+    "classification_counts": {
+      "T1 ExplicitTransition": 10,
+      "T5 NonTransition": 19,
+      "T2 LifecycleReference": 11,
+      "T4 GateReference": 6,
+      "T3 StatusReference": 3
+    },
+    "dm3_fact_hits": 49,
+    "dm4c_invariant_hits": 46,
+    "dm5_node_hits": 16,
+    "concrete_endpoint_pairs_named": 1,
+    "termination": "all dm3 facts + dm4c assertions + dm5 node assertions + dm10 entry/exit statements scanned; dedup by normalized phrase equality"
+  },
+  "forbidden_constraints_honored": {
+    "construct_transitions": true,
+    "construct_workflows": true,
+    "construct_state_machines": true,
+    "infer_execution_order": true,
+    "infer_dependencies": true
+  }
+}

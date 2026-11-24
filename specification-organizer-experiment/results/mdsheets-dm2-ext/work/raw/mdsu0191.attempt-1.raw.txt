@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0191",
+  "line_start": 7977,
+  "line_end": 8832,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "監査検証器の決定性、実行環境の再現性、ポリシー評価トレース、独立再検証、検証結果の証明可能なアテステーションを規範化する。",
+      "検証器の出力、実行ログ、アテステーションはいずれも監査証拠であり、それだけで Canonical History の変更や操作の成功を確定する権限を持たない。"
+    ],
+    "lines": [7979, 7981]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "weak",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

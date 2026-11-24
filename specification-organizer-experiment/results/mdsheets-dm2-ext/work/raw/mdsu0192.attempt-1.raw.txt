@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0192",
+  "line_start": 8833,
+  "line_end": 9515,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-185 — Verification Governance / Validator Qualification / Conformance Certification / Cross-Version Compatibility / Controlled Rollout and Rollback Contract",
+      "本契約は、STEP-184 の Verification Engine と検証結果を、本番の監査・判断経路に導入するためのガバナンス境界を定義する。",
+      "`MUST`、`MUST NOT`、`SHOULD`、`MAY` は、採用後の規範要件を表す。"
+    ],
+    "lines": [8833, 8856, 8898]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

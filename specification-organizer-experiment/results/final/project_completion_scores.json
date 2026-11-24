@@ -1,0 +1,213 @@
+{
+  "schema_version": "chron-llm/final-completion-scores/1",
+  "generated_at": "2026-11-24",
+  "method": "explicit rubric: component score x weight, recomputed from on-disk DM2-DM11 metrics",
+  "inputs_verified": {
+    "dm2_records": 226,
+    "dm2_units_total": 226,
+    "dm3_facts": 402,
+    "dm4c_invariants": 376,
+    "dm5_ir_nodes": 80,
+    "dm6_predicates": 3,
+    "dm7_candidates": 31,
+    "dm8_entities": 231,
+    "dm9_authorities": 35,
+    "dm10_verified_states": 16,
+    "dm11_evidence_entries": 49,
+    "dm11_directed_edges": 0
+  },
+  "completion_scores": [
+    {
+      "interpretation": "Specification Intelligence",
+      "score_percent": 62.0,
+      "components": [
+        {
+          "component": "provenance records extracted",
+          "evidence": "DM2 226/226 STEP records on disk (reconstruction adopted 2026-11-23: validator authority PASS on disk readback), ledger digests matched",
+          "score": 1.0,
+          "weight": 0.15
+        },
+        {
+          "component": "evidence-cited facts",
+          "evidence": "DM3 402 facts from 226/226 records, source-line cited",
+          "score": 1.0,
+          "weight": 0.15
+        },
+        {
+          "component": "actor resolution",
+          "evidence": "DM4 resolved 5087 / unresolved 7017",
+          "score": 0.4203,
+          "weight": 0.08
+        },
+        {
+          "component": "invariant inventory",
+          "evidence": "DM4C 376 invariants, enforcement classes complete",
+          "score": 1.0,
+          "weight": 0.1
+        },
+        {
+          "component": "kernel IR coverage",
+          "evidence": "DM5 80 nodes = kernel-ready subset of 376 invariants (unmapped_invariants 0 within scope)",
+          "score": 0.2128,
+          "weight": 0.1
+        },
+        {
+          "component": "predicate semantics",
+          "evidence": "DM6 EXPLICIT 66/80 nodes",
+          "score": 0.825,
+          "weight": 0.08
+        },
+        {
+          "component": "state model",
+          "evidence": "DM10 verified 16 / 31 candidates",
+          "score": 0.5161,
+          "weight": 0.1
+        },
+        {
+          "component": "ontology typing",
+          "evidence": "DM8 typed 22/231 entities",
+          "score": 0.0952,
+          "weight": 0.08
+        },
+        {
+          "component": "transition semantics",
+          "evidence": "DM11: 0 directed X->Y edges; sole endpoint co-occurrence is a become-prohibition sentence",
+          "score": 0.0,
+          "weight": 0.12
+        },
+        {
+          "component": "audit discipline",
+          "evidence": "per-stage audit passes, 0 violations each",
+          "score": 1.0,
+          "weight": 0.04
+        }
+      ]
+    },
+    {
+      "interpretation": "Governance Model",
+      "score_percent": 55.5,
+      "components": [
+        {
+          "component": "enforcement classification",
+          "evidence": "DM4C runtime 77 / compile 3 / audit-only 157 / human-review 139 complete",
+          "score": 1.0,
+          "weight": 0.25
+        },
+        {
+          "component": "authority typing",
+          "evidence": "DM9 classified 13/35 (A6 Undefined 22)",
+          "score": 0.3714,
+          "weight": 0.3
+        },
+        {
+          "component": "authorization contracts bound",
+          "evidence": "DM9 292/302 statements bound",
+          "score": 0.9669,
+          "weight": 0.2
+        },
+        {
+          "component": "role holder coverage",
+          "evidence": "DM9 scheduler holder absent; A5 scheduling concept has no holder; DM4b Scheduler confirmed 7 only",
+          "score": 0.0,
+          "weight": 0.15
+        },
+        {
+          "component": "ratified constitution",
+          "evidence": "no ratified constitution artifact from DM chain (adoption/ratification records cover DM2 records only)",
+          "score": 0.0,
+          "weight": 0.1
+        }
+      ]
+    },
+    {
+      "interpretation": "Knowledge Graph",
+      "score_percent": 47.9,
+      "components": [
+        {
+          "component": "entity inventory",
+          "evidence": "DM8 231 entities extracted",
+          "score": 1.0,
+          "weight": 0.3
+        },
+        {
+          "component": "entity typing",
+          "evidence": "DM8 22/231 typed",
+          "score": 0.0952,
+          "weight": 0.3
+        },
+        {
+          "component": "entity-entity relations",
+          "evidence": "DM8/DM9 record entity<->evidence links only; no typed entity<->entity edges built",
+          "score": 0.0,
+          "weight": 0.25
+        },
+        {
+          "component": "evidence linkage",
+          "evidence": "every entry verbatim substring of prior-stage evidence; audits 0 violations",
+          "score": 1.0,
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "interpretation": "Runtime Kernel",
+      "score_percent": 16.6,
+      "components": [
+        {
+          "component": "executor artifact",
+          "evidence": "no executable kernel code produced by DM2-DM11; DM5 IR is declarative record forms",
+          "score": 0.0,
+          "weight": 0.4
+        },
+        {
+          "component": "directed transitions",
+          "evidence": "DM11: 0 directed edges; state machine NOT extractable from evidence",
+          "score": 0.0,
+          "weight": 0.25
+        },
+        {
+          "component": "kernel IR coverage",
+          "evidence": "DM5 80/376 invariants mapped",
+          "score": 0.2128,
+          "weight": 0.2
+        },
+        {
+          "component": "predicate explicitness",
+          "evidence": "DM6 EXPLICIT 66/80",
+          "score": 0.825,
+          "weight": 0.15
+        }
+      ]
+    },
+    {
+      "interpretation": "Executable OS",
+      "score_percent": 0.0,
+      "components": [
+        {
+          "component": "executable code",
+          "evidence": "none produced",
+          "score": 0.0,
+          "weight": 0.3
+        },
+        {
+          "component": "runtime scheduler",
+          "evidence": "DM9: scheduler holder unresolved",
+          "score": 0.0,
+          "weight": 0.25
+        },
+        {
+          "component": "state machine",
+          "evidence": "DM11: 0 edges",
+          "score": 0.0,
+          "weight": 0.25
+        },
+        {
+          "component": "enforcement wiring",
+          "evidence": "DM4C runtime_enforceable=77 is a classification, not an enforcer",
+          "score": 0.0,
+          "weight": 0.2
+        }
+      ]
+    }
+  ]
+}

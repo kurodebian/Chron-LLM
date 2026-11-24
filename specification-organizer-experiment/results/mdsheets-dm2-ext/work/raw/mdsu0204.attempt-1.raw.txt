@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0204",
+  "line_start": 19253,
+  "line_end": 20207,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "以下は規範契約ドラフト。リポジトリ調査・実装・検証の実施報告ではない。",
+      "初期化は、探索対象が明示的に固定された Scope Declaration を必要とする。",
+      "Bootstrap の全フェーズは、Canonical History の権威を変更せずに実施しなければならない。"
+    ],
+    "lines": [19257, 19403, 19826]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

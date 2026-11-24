@@ -1,0 +1,39 @@
+{
+  "unit_id": "mdsu0226",
+  "line_start": 19180,
+  "line_end": 19241,
+  "source_text": "",
+  "semantic_kind": "Description",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-218 — DM-2 v2 Schema Adoption Decision",
+      "Record ID",
+      "Status",
+      "Normative effect",
+      "Evidence established",
+      "Decision options",
+      "Current disposition",
+      "現時点での状態"
+    ],
+    "lines": [
+      19180,
+      19182,
+      19183,
+      19184,
+      19192,
+      19202,
+      19238,
+      19240
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "other",
+    "semantic_strength": "descriptive",
+    "semantic_scope": "component-specific"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

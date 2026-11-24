@@ -1,0 +1,27 @@
+{
+  "unit_id": "mdsu0162",
+  "line_start": 7909,
+  "line_end": 8697,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-157 — Assurance Evidence Provenance / Evidence Chain of Custody / Cross-Run Comparability / Reproducible Adjudication Contract**",
+      "本契約は、STEP-150〜156で扱う Assurance、Closure、Recovery、Readiness、Failure-Injection、Control-Plane Integrity に関する証拠について、生成から判定利用、保管、失効、再判定に至るまでの来歴と完全性を規定する。",
+      "中核要件は次のとおり。",
+      "すべての証拠について、識別・出所・対象範囲・生成条件・変換履歴・検証履歴・利用履歴を追跡可能にする。",
+      "本契約において、`MUST` は必須要件、`MUST NOT` は禁止要件、`SHOULD` は合理的な例外と理由を記録した場合に限り逸脱できる推奨要件、`MAY` は許容される任意要件を表す。"
+    ],
+    "lines": [7909, 8697]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

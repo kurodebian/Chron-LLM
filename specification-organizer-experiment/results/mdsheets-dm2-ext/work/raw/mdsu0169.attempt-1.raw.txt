@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0169",
+  "line_start": 12964,
+  "line_end": 14116,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "MUST とする",
+      "MUST NOT: 禁止要件。",
+      "全体保証を `PASS` としてはならない。"
+    ],
+    "lines": [12964, 14116]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "global"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

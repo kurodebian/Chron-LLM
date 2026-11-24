@@ -1,0 +1,24 @@
+{
+  "unit_id": "mdsu0178",
+  "line_start": 22255,
+  "line_end": 23223,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-171 — Canonical History Integrity / Hash-Chain Verification / Event Ordering Assurance / Corruption Detection / Trusted Recovery Anchor Contract",
+      "本契約は、Canonical Historyの完全性、イベント順序、欠落・重複・改変の検出、検証済み履歴の起点となるTrusted Recovery Anchorを規定する。"
+    ],
+    "lines": [22255, 22292]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

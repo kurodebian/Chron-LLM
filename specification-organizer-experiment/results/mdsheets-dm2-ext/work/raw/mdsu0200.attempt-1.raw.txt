@@ -1,0 +1,33 @@
+{
+  "unit_id": "mdsu0200",
+  "line_start": 15485,
+  "line_end": 16154,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本契約は、STEP-192 の Commit Atomicity / Durable Receipt を前提として、障害後の Canonical History を検証・再構築するための WAL Recovery、Deterministic Replay、Integrity Verification、Quarantine の規範候補を定義する。",
+      "`MUST`、`MUST NOT`、`SHOULD`、`MAY` は、将来の採用時に適用される規範候補を示す。",
+      "復旧入力は、可能な範囲で以下を識別できなければならない。",
+      "同一の正規化済み入力、同一の Replay Protocol、同一の Reducer / Transition Rules、同一の明示的評価コンテキストに対して、Replay は同一の結果を生成しなければならない。",
+      "少なくとも以下の場合、対象範囲を自動復旧の対象から隔離しなければならない。"
+    ],
+    "lines": [
+      15510,
+      15567,
+      15589,
+      15706,
+      15811
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

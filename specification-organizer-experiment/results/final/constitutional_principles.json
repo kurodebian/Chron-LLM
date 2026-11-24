@@ -1,0 +1,209 @@
+{
+  "schema_version": "chron-llm/constitutional-principles/1",
+  "generated_at": "2026-11-24",
+  "principles": [
+    {
+      "principle_id": "P1",
+      "statement": "Canonical History is the sole canonical truth; only the Kernel Commit Authority finalizes changes to it.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00039",
+          "phrase": "| Kernel | Canonical Commit の唯一の権限主体 | 未承認の状態変更 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00040",
+          "phrase": "| Kernel | Canonical Commit の唯一の権限主体 | LLM 等への Commit 権限委譲 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00042",
+          "phrase": "| `ADL-INV-01` | Canonical Commit の唯一の権限主体は Kernel である"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00099",
+          "phrase": "Kernel                \\= 正規履歴への Commit の唯一の権限主体"
+        }
+      ]
+    },
+    {
+      "principle_id": "P2",
+      "statement": "No component may modify Canonical History outside the Commit Protocol; direct mutation is prohibited.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00375",
+          "phrase": "検証主体は結果を報告できるが、独立検証の実施だけを根拠に Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00111",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00343",
+          "phrase": "検証主体は結果を報告できるが、独立検証の実施だけを根拠に Canonical History を変更してはならない"
+        }
+      ]
+    },
+    {
+      "principle_id": "P3",
+      "statement": "Uncertainty is preserved, never collapsed: an unknown outcome is not abandonment and must not be rounded to success/failure.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00041",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00083",
+          "phrase": "`OUTCOME_UNKNOWN` は処理の放棄を意味しない。解決条件、責任主体、再照合期限、エスカレーション先を定義しなければならない"
+        }
+      ]
+    },
+    {
+      "principle_id": "P4",
+      "statement": "Every permission is paired with an explicit prohibition (guard + deterrence); prohibitions are the dominant explicit predicate class.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00006",
+          "phrase": "職務分離が要求される場合、単一主体による全工程の実行を許可してはならない。具体的な分離要件が未確定の場合は、既存の権限・セキュリティ契約との整合を確認する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00010",
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00036",
+          "phrase": "受理状態の更新に Canonical Commit が必要な場合、権限ある主体が Commit Protocol を通じて実施する。ローカルの受理キャッシュだけを変更して、正規の受理状態も変更されたとみなしてはならない"
+        }
+      ]
+    },
+    {
+      "principle_id": "P5",
+      "statement": "Authority is evidence-bound: operations require authority evidence bound to identity, position, and outcome.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00032",
+          "phrase": "状態遷移には、遷移元、遷移先、イベント種別、実行主体、権限証拠、前提条件、実行結果、Canonical History 上の位置を結び付ける"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00349",
+          "phrase": "状態遷移には、遷移元、遷移先、イベント種別、実行主体、権限証拠、前提条件、実行結果、Canonical History 上の位置を結び付ける"
+        },
+        {
+          "artifact": "DM11",
+          "id": "E-042",
+          "phrase": "状態遷移には、遷移元、遷移先、イベント種別、実行主体、権限証拠、前提条件、実行結果、Canonical History 上の位置を結び付ける"
+        }
+      ]
+    },
+    {
+      "principle_id": "P6",
+      "statement": "Revocation propagates: invalidation of a decision must revalidate dependents; revocation creates no new execution authority by itself.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00027",
+          "phrase": "| Policy Authority | Policy を制定・承認・改訂・失効させる権限主体 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00056",
+          "phrase": "未解決：実際の主体・権限モデル、承認者の信頼根拠、ポリシー失効・再評価規則、トランザクション状態機械との統合、監査証跡の永続化契約"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00061",
+          "phrase": "| `CON-T-17` | Authority の失効と旧ワーカーの処理 | 失効後の権限による Commit を防止 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00092",
+          "phrase": "6. 認可主体、権限ポリシー、有効期間、失効条件の参照可能性"
+        }
+      ]
+    },
+    {
+      "principle_id": "P7",
+      "statement": "Recovery and replay are deterministic reconstructions of state from canonical history, not heuristics.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00093",
+          "phrase": "RRA-OPEN-01  Recovery Acceptance Policy の規範的な承認主体"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00155",
+          "phrase": "STEP-124 の責務は、証拠の真正性・完全性・鮮度・適用範囲・意味的十分性・発行主体の権限を評価し、評価結果を記録することである。本 STEP-125 は、その評価結果が後続判断に採用された後、どの条件で有効性を維持し、失効し、伝播し、再評価され、Recovery の再認可へ接続されるかを規定する"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00163",
+          "phrase": "再認可を複数回取得したこと、あるいは同じ再認可を複数の実行主体が参照できることだけを理由として、複数の Recovery 実行を許可してはならない"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00180",
+          "phrase": "照合に成功した主体が、残留リスクを自動的に受容したり、Recovery 再入場を承認したりしてはならない"
+        }
+      ]
+    },
+    {
+      "principle_id": "P8",
+      "statement": "LLM output is confined to candidate generation and critique; adjudication authority rests on deterministic validators and adjudicators.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00009",
+          "phrase": "| NCI-OPEN-12 | 規範的競合の裁定主体と優先順位 |"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00011",
+          "phrase": "* `REJECT` の裁定が権限ある主体によって行われている"
+        },
+        {
+          "artifact": "DM3",
+          "id": "DM3-00012",
+          "phrase": "| NFA-T-02 | 裁定者の権限不明 | 裁定を確定しない |"
+        }
+      ],
+      "corpus_anchor": "system_type_adjudication.md §5 quote: 'LLMは「候補生成」と「批判（Critique）」のレイヤーに閉じ込め、正当性や遷移の裁定権限はすべて決定的検証器に集中'"
+    },
+    {
+      "principle_id": "P9",
+      "statement": "Replication is evidence, not authority: replica counts or digest agreement never establish canonical commit authority.",
+      "evidence": [
+        {
+          "artifact": "DM3",
+          "id": "DM3-00124",
+          "phrase": "* 下流の状態を変更する権限を、LLM、キャッシュ、Projection、レプリカ、伝播ワーカーへ委譲すること"
+        },
+        {
+          "artifact": "DM4C",
+          "id": "DM4C-00030",
+          "phrase": "* 下流の状態を変更する権限を、LLM、キャッシュ、Projection、レプリカ、伝播ワーカーへ委譲すること"
+        }
+      ],
+      "corpus_anchor": "system_type_adjudication.md §5 quote: 'レプリカは『証拠』であって『権限』ではない … 単一の正準 Commit 権限（Commit Authority）'"
+    }
+  ],
+  "principle_count": 9,
+  "final_constitutional_statement": "The irreducible core of Chron-LLM Canonical History Governance is the Kernel Commit Authority — the sole authority subject that finalizes changes to Canonical History — exercised only through evidence-bound, revocable authorization guarded by explicit prohibitions, deterministic validation gates, and preserved uncertainty (UNKNOWN/IN_DOUBT), such that Canonical History remains the only canonical truth."
+}

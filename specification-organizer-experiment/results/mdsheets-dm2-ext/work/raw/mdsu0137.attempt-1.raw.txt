@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0137",
+  "line_start": 10841,
+  "line_end": 12219,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "本書の MUST / MUST NOT は、正式採用された場合に適用する規範要件を表す。"
+    ],
+    "lines": [
+      10925
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

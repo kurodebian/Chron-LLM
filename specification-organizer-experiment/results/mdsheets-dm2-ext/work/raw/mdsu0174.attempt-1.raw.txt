@@ -1,0 +1,25 @@
+{
+  "unit_id": "mdsu0174",
+  "line_start": 18037,
+  "line_end": 19291,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "Normative Requirement Coverage",
+      "Omission Detection",
+      "Ambiguity Closure Contract"
+    ],
+    "lines": [18037]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

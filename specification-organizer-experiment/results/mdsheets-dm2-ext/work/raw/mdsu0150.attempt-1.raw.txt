@@ -1,0 +1,29 @@
+{
+  "unit_id": "mdsu0150",
+  "line_start": 25237,
+  "line_end": 26447,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "安定性評価を禁止する",
+      "安定性を推測してはならない",
+      "STEP-147 の適合性を受入れ候補とするには、少なくとも以下を証拠で確認する。",
+      "STEP-147 の草案完成は、安定性の実測、安定性認証、安全状態への遷移、運用再入場、Freeze のいずれも成立させない。"
+    ],
+    "lines": [
+      25237,
+      26447
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "required",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

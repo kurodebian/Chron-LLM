@@ -1,0 +1,28 @@
+{
+  "unit_id": "mdsu0188",
+  "line_start": 5374,
+  "line_end": 6275,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "STEP-181は、Recovery・Snapshot Publication・Consumer Cutoverが並行実行される環境において、古い実行主体、Lease失効後の処理、重複実行、Crash後の再開および結果不明のOperationが、新しい確定状態を不正に上書きすることを防ぐための契約を規定する。",
+      "Canonical History MUST remain the sole Canonical Truth source.",
+      "Lease grant MUST NOT independently authorize Canonical Commit."
+    ],
+    "lines": [
+      5374,
+      6275
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "system-wide"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}

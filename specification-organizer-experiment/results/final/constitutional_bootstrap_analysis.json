@@ -1,0 +1,129 @@
+{
+  "task": "DM19_AUTHORITY_OF_AUTHORITY_ADJUDICATION",
+  "classification": {
+    "primary": "C_EXTERNAL_RESPONSIBILITY",
+    "components": {
+      "A_intentional_boundary": {
+        "weight": "secondary (deliberate prohibitions, not a declaration of permanent absence)",
+        "evidence": [
+          "anti_bootstrap",
+          "anti_self_adoption",
+          "kernel_no_unverified_adoption",
+          "design_adoption_separation"
+        ],
+        "reading": "The corpus deliberately forbids internal authority-of-authorities (Bootstrap cannot ground write authority; drafts cannot self-adopt; Kernel is commit-only and must not adopt unverified proposals), but it never declares the absence permanent."
+      },
+      "B_unresolved_gap": {
+        "weight": "secondary (holder identity explicitly OPEN)",
+        "evidence": [
+          "adoption_authority_open_question",
+          "adoption_conditions_open"
+        ],
+        "reading": "The adoption-authority question is posed as an open verification item, and adoption approval conditions are tracked as OPEN (LSR-OPEN-20). DM14A keeps G1 REQUIRED, G5 REQUIRED; DM9 classifies 2 authority concepts as A6 Undefined."
+      },
+      "C_external_responsibility": {
+        "weight": "primary",
+        "evidence": [
+          "deferral_obligation",
+          "policy_author_deferral",
+          "emergency_adopted_contract_condition",
+          "runtime_values_deferral"
+        ],
+        "reading": "Corpus presupposes adopted norms as external inputs: 別途採用された x4, 採用済み x143. Every operative contract says 'a separately adopted Policy/contract defines this' — adoption is modeled as an act performed outside the described system, by a subject the system only verifies (Authority Validator), never grants."
+      },
+      "D_bootstrap_problem": {
+        "weight": "consequence of A+C",
+        "evidence": [
+          "anti_bootstrap",
+          "formalization_pending_alignment"
+        ],
+        "reading": "Circular dependency: Registry/approval authority comes from adopted governance; governance adoption needs an authority-holding subject. The corpus explicitly blocks the internal bootstrap path, so validity cannot emerge from within."
+      }
+    }
+  },
+  "counts": {
+    "別途採用された": 4,
+    "採用済み": 143
+  },
+  "questions": {
+    "Q1": "Kernel authority is fact-finalization authority inside the system (100-124.md:114 Kernel のみが実施する; sole-commit clause); norm adoption is deliberately separated from it (1-74.md:29421 設計と規範採用を分離; 125-149.md:16699 forbids Kernel-side unverified adoption). The corpus models the runtime as operating under ALREADY adopted contracts — authority-of-authorities is a precondition, not a component.",
+    "Q2": "Yes — treated as blocking/pending, not as defect-to-repair: adoption authority is an open verification question (175-199.md:20513), adoption approval conditions OPEN (LSR-OPEN-20), formalization withheld pending alignment (1-74.md:29714), VERSION fields draft-only. No corpus line asks to define a ratification authority internally.",
+    "Q3": "Yes — implicit external constitutional authority is assumed throughout: 別途採用された x4, 採用済み x143, Authority Validator verifies pre-existing authority rather than granting it, DEFERRED_WITH_AUTHORITY requires an already authority-holding subject.",
+    "Q4": "NO under current authorities only: holder undefined, self-adoption forbidden (100-124.md:12239), Bootstrap-only authority forbidden (175-199.md:19837), role separation forbids one subject covering all steps (100-124.md:2875). Validity requires the presupposed external adoption act.",
+    "Q5": "Mixed but evidence-weighted: the ABSENCE OF INTERNAL ratification authority is intentional (explicit prohibitions + separation clauses); the ABSENCE OF ANY NAMED holder (internal or external) is an unresolved specification gap (OPEN items). Overall: intentional external design with an unfinished holder specification."
+  },
+  "final_statement": "The constitutional authority model of Chron-LLM is a closed fact-finalization system (Kernel-only Canonical Commit) that deliberately forbids self-bootstrapping and presupposes norm adoption as an external act performed by a pre-existing authority it verifies but never grants — so the authority that would adopt the constitution itself exists outside the corpus and is nowhere named.",
+  "final_adjudication": {
+    "bootstrap_classification": "C primary (external responsibility); A intentional boundary; B holder gap; D deadlock consequence",
+    "intentionality": "internal absence intentional, holder absence unresolved",
+    "external_authority": "assumed corpus-wide (4 explicit deferral lines, 143 adopted-contract presuppositions)",
+    "constitutional_validity": "not achievable with currently defined authorities alone"
+  },
+  "verbatim_evidence": {
+    "anti_bootstrap": {
+      "file": "md_sheets/175-199.md",
+      "line": 19837,
+      "text": "* Bootstrap の実行主体には、Bootstrap だけを根拠とする Canonical History の書込み権限を与えない。"
+    },
+    "anti_self_adoption": {
+      "file": "md_sheets/100-124.md",
+      "line": 12239,
+      "text": "STEP-114 の契約ドラフトは完了。実際の Policy、閾値、例外承認権限、評価結果は未確認であり、いずれも確定・採用済みとは扱わない。"
+    },
+    "adoption_authority_open_question": {
+      "file": "md_sheets/175-199.md",
+      "line": 20513,
+      "text": "4. Authority — 発行主体が対象の採用行為を実行する権限を持つか。"
+    },
+    "adoption_conditions_open": {
+      "file": "md_sheets/1-74.md",
+      "line": 30586,
+      "text": "| LSR-OPEN-20 | 本契約を既存の Chron-LLM 契約体系に正式採用するための依存・承認・回帰検証条件。 |"
+    },
+    "kernel_commit_only": {
+      "file": "md_sheets/100-124.md",
+      "line": 114,
+      "text": "Canonical History の変更は、承認済みの Commit Protocol を通じて Kernel のみが実施する。採用計画、監査レポート、生成されたマニフェスト自体が直接 Canonical State を変更してはならない。"
+    },
+    "kernel_no_unverified_adoption": {
+      "file": "md_sheets/125-149.md",
+      "line": 16699,
+      "text": "| Kernel | 正規状態変更の検証・Commit | LLM 提案の無検証採用 |"
+    },
+    "design_adoption_separation": {
+      "file": "md_sheets/1-74.md",
+      "line": 29421,
+      "text": "STEP-70 でも、設計と規範採用を分離し、既存の Canonical History、Kernel Commit Authority、証拠来歴、監査ライフサイクルとの整合性を維持する。"
+    },
+    "formalization_pending_alignment": {
+      "file": "md_sheets/1-74.md",
+      "line": 29714,
+      "text": "このモデルは候補であり、既存の Kernel Commit 契約との整合性が確認されるまでは正式な状態機械として採用しない。"
+    },
+    "deferral_obligation": {
+      "file": "md_sheets/100-124.md",
+      "line": 11197,
+      "text": "認定の必要条件と、各遷移を承認する主体は、別途採用された Governance Policy に従う。"
+    },
+    "policy_author_deferral": {
+      "file": "md_sheets/100-124.md",
+      "line": 11602,
+      "text": "Policy Author が Policy を承認できるか、Exception Requester が自身の例外を承認できるかは、別途採用された Governance Policy に従う。必要な責務分離が確認できない場合、承認済みと扱わない。"
+    },
+    "emergency_adopted_contract_condition": {
+      "file": "md_sheets/200-218.md",
+      "line": 15059,
+      "text": "Incident の重大度、対応期限、エスカレーション、または管理者からの口頭・非構造化指示だけで、必要な Authorization を代替してはならない。ただし、別の採用済み契約が緊急権限を明示的に定義している場合は、その契約の範囲内で扱う。"
+    },
+    "runtime_values_deferral": {
+      "file": "md_sheets/200-218.md",
+      "line": 9990,
+      "text": "これらの具体値・運用権限は、別途採用された規範契約で定義されなければならない。"
+    }
+  },
+  "constraints_honored": {
+    "solution_design": false,
+    "authority_invention": false,
+    "authority_assignment": false
+  }
+}

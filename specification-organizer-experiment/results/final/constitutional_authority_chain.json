@@ -1,0 +1,42 @@
+{
+  "task": "DM18",
+  "chain": [
+    {
+      "link": "P1/P9 Canonical History finalization",
+      "authority": "Kernel (AUT-033)",
+      "status": "DEFINED",
+      "evidence": "ADL-INV-01 唯一の権限主体; delegation ban 1-74.md:8605"
+    },
+    {
+      "link": "Commit ordering guard",
+      "authority": "AUT-035",
+      "status": "PARTIALLY_DEFINED",
+      "evidence": "委譲禁止 clause 1-74.md:8605; named holder open (G2)"
+    },
+    {
+      "link": "Governance Decision persistence",
+      "authority": "Commit via Kernel",
+      "status": "PARTIALLY_DEFINED",
+      "evidence": "45.14-14 unresolved scope; kernel-side commit boundary defined"
+    },
+    {
+      "link": "Transition approval authority",
+      "authority": "deferred to adopted Governance Policy",
+      "status": "PENDING_ADOPTION",
+      "evidence": "100-124.md:11197 verbatim deferral obligation"
+    },
+    {
+      "link": "Policy adoption authority",
+      "authority": "権限を持つ主体 (required)",
+      "status": "UNDEFINED",
+      "evidence": "175-199.md:19952 requirement; issuer-subject authority verification question unresolved; no holder named"
+    },
+    {
+      "link": "Constitution ratification authority",
+      "authority": "(none)",
+      "status": "ABSENT",
+      "evidence": "ratification tokens 0 hits; adoption lines marked NOT AUTHORIZED; LSR-OPEN-20 open"
+    }
+  ],
+  "break_point": "Policy adoption authority holder — the chain terminates here; every downstream authority (transition approval, exception, emergency, ratification) inherits from it."
+}

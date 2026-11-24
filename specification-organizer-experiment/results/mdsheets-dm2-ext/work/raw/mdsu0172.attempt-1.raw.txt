@@ -1,0 +1,51 @@
+{
+  "unit_id": "mdsu0172",
+  "line_start": 16013,
+  "line_end": 17109,
+  "source_text": "",
+  "semantic_kind": "Unclassified",
+  "semantic_evidence": {
+    "phrases": [
+      "# **STEP-165 — Cross-Contract Normative Closure / Contradiction Resolution / Requirement Traceability / Global Acceptance Ledger Contract**",
+      "STEP-165 では、STEP-150〜164 で個別に定義してきた契約を横断し、規範の重複・矛盾・依存欠落・権限境界の不整合を検出して管理するための統合契約を定義します。",
+      "本契約は、複数の規範契約に分散する要求、制約、権限、状態遷移、証拠要件、受入条件を統一的に識別・関連付け、全体の規範閉包を評価するためのルールを定義する。",
+      "State Machine・Authority・Evidence・Scope の横断整合性。",
+      "未解決事項、例外、残留リスクの一元管理。",
+      "本契約は次の行為を自動的に許可しない。",
+      "既存契約の書換え・削除・統合。",
+      "矛盾する規範の推測による解消。",
+      "テスト未実行の要求を PASS とすること。",
+      "Acceptance Ledger の完成だけを理由に、実装適合・Readiness・Operational Re-entry・Freeze を認定すること。"
+    ],
+    "lines": [
+      16013,
+      16015,
+      16062,
+      16070,
+      16072,
+      16077,
+      16079,
+      16080,
+      16083,
+      16084
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "none",
+    "structural_form": "other",
+    "semantic_strength": "none",
+    "semantic_scope": "global"
+  },
+  "resolution": {
+    "status": "ambiguous",
+    "reason": "multiple_plausible_interpretations",
+    "candidate_kinds": [
+      "Definition",
+      "Requirement",
+      "Constraint",
+      "Description",
+      "State",
+      "Exception"
+    ]
+  }
+}

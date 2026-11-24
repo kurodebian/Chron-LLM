@@ -1,0 +1,1135 @@
+{
+  "schema_version": "chron-llm/dm10-kernel-state-model/1",
+  "generated_at": "2026-11-24",
+  "inputs": [
+    "results/dm7/kernel_state_inventory.json",
+    "results/dm8/kernel_ontology.json",
+    "results/dm9/authority_model.json",
+    "results/dm5/kernel_ir.lisp"
+  ],
+  "statehood_test": {
+    "state": [
+      "状態",
+      "[A-Za-z]*state[A-Za-z]*"
+    ],
+    "status": [
+      "ステータス",
+      "[A-Za-z]*status[A-Za-z]*"
+    ],
+    "phase": [
+      "フェーズ",
+      "[A-Za-z]*phase[A-Za-z]*"
+    ],
+    "mode": [
+      "モード",
+      "[A-Za-z]*mode[A-Za-z]*"
+    ],
+    "lifecycle": [
+      "ライフサイクル",
+      "[A-Za-z]*lifecycle[A-Za-z]*"
+    ],
+    "condition": [
+      "条件",
+      "[A-Za-z]*condition[A-Za-z]*"
+    ],
+    "gate outcome": [
+      "ゲート",
+      "通過",
+      "[A-Za-z]*gate[A-Za-z]*",
+      "[A-Za-z]*PASS[A-Za-z]*",
+      "[A-Za-z]*FAIL[A-Za-z]*"
+    ],
+    "freeze condition": [
+      "凍結",
+      "[A-Za-z]*freeze[A-Za-z]*",
+      "FREEZE"
+    ],
+    "validation result": [
+      "検証",
+      "試験",
+      "評価",
+      "検出",
+      "検査",
+      "再評価",
+      "[A-Za-z]*verified[A-Za-z]*"
+    ],
+    "authorization result": [
+      "認可",
+      "承認",
+      "許可",
+      "[A-Za-z]*authorization[A-Za-z]*",
+      "[A-Za-z]*Authorization[A-Za-z]*"
+    ]
+  },
+  "class_priority": [
+    [
+      "S6 GateResult",
+      [
+        "ゲート",
+        "通過",
+        "[A-Za-z]*gate[A-Za-z]*",
+        "[A-Za-z]*PASS[A-Za-z]*",
+        "[A-Za-z]*FAIL[A-Za-z]*"
+      ]
+    ],
+    [
+      "S3 Validation",
+      [
+        "検証",
+        "試験",
+        "検出",
+        "検査",
+        "再評価",
+        "[A-Za-z]*verified[A-Za-z]*"
+      ]
+    ],
+    [
+      "S5 Review",
+      [
+        "レビュー",
+        "裁定",
+        "監査"
+      ]
+    ],
+    [
+      "S4 Freeze",
+      [
+        "凍結",
+        "[A-Za-z]*freeze[A-Za-z]*",
+        "FREEZE"
+      ]
+    ],
+    [
+      "S2 Authorization",
+      [
+        "認可",
+        "承認",
+        "許可",
+        "権限",
+        "[A-Za-z]*authorization[A-Za-z]*",
+        "[A-Za-z]*Authorization[A-Za-z]*"
+      ]
+    ],
+    [
+      "S1 Lifecycle",
+      [
+        "ライフサイクル",
+        "状態遷移",
+        "[A-Za-z]*lifecycle[A-Za-z]*"
+      ]
+    ],
+    [
+      "S7 Other",
+      null
+    ]
+  ],
+  "entry_markers": [
+    "場合にのみ",
+    "必要条件",
+    "満たされ",
+    "が必要",
+    "根拠",
+    "だけで",
+    "しない限り"
+  ],
+  "exit_markers": [
+    "解除",
+    "失効",
+    "取消し",
+    "移行",
+    "完了",
+    "revoked",
+    "revoke"
+  ],
+  "reject_rules": {
+    "R-MARKER-ABSENT": "task candidate test; R-SELF-NAME hygiene excludes marker hits inside the quoted token name",
+    "R-DM8-TYPE": "dm8 entity_type in {Artifact, Role, Actor}",
+    "R-DM7-CAVEAT": "non-state identifiers named verbatim in DM7 report caveat"
+  },
+  "states": [
+    {
+      "state_id": "DM10-001",
+      "state_name": "ACCEPTED_WITH_EXPLICIT_LIMITATIONS",
+      "dm7_candidate_id": "ST-001",
+      "state_class": "S2 Authorization",
+      "class_marker": "許可",
+      "statehood_groups": [
+        "authorization result",
+        "condition"
+      ],
+      "evidence_phrase": "`ACCEPTED_WITH_EXPLICIT_LIMITATIONS` を許可する場合、許容される制限事項、利用目的、利用期間、利用主体をポリシーで定義する。必須条件の不成立を、制限事項の注記だけで無効化してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00076",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-79"
+          ],
+          "phrase": "`ACCEPTED_WITH_EXPLICIT_LIMITATIONS` を許可する場合、許容される制限事項、利用目的、利用期間、利用主体をポリシーで定義する。必須条件の不成立を、制限事項の注記だけで無効化してはならない",
+          "evidence_hash": "92dc533b63873eb4a9de233a90cad8874a87f58a88e43979d1e297629774a878"
+        }
+      ],
+      "source_step": [
+        "STEP-79"
+      ],
+      "source_nodes": [
+        "DM4C-00076"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00076"
+        }
+      ],
+      "entry_conditions": [
+        "`ACCEPTED_WITH_EXPLICIT_LIMITATIONS` を許可する場合、許容される制限事項、利用目的、利用期間、利用主体をポリシーで定義する。必須条件の不成立を、制限事項の注記だけで無効化してはならない"
+      ],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-002",
+      "state_name": "AUTHORITY_RULE_UNRESOLVED",
+      "dm7_candidate_id": "ST-004",
+      "state_class": "S2 Authorization",
+      "class_marker": "承認",
+      "statehood_groups": [
+        "authorization result"
+      ],
+      "evidence_phrase": "これらの役割を同一主体が兼任できるかは、既存規範と承認済み権限ポリシーに従って判定する。規則が存在しない場合、STEP-99 が独自に兼任を許可または禁止したことにしてはならず、`AUTHORITY_RULE_UNRESOLVED` として扱う",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00276",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-99"
+          ],
+          "phrase": "これらの役割を同一主体が兼任できるかは、既存規範と承認済み権限ポリシーに従って判定する。規則が存在しない場合、STEP-99 が独自に兼任を許可または禁止したことにしてはならず、`AUTHORITY_RULE_UNRESOLVED` として扱う",
+          "evidence_hash": "71e7948025d368bc0c6f5d74d257e6f0426b6c213a36936a72df31b10c4626b2"
+        }
+      ],
+      "source_step": [
+        "STEP-99"
+      ],
+      "source_nodes": [
+        "DM4C-00276"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "AUTHORITY",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00276"
+        },
+        {
+          "authority_name": "AUTHORITY_RULE_UNRESOLVED",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00276"
+        },
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00276"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S2 AuthorizationState",
+      "dm8_entity_type": "Authority"
+    },
+    {
+      "state_id": "DM10-003",
+      "state_name": "CCC-GATE-E",
+      "dm7_candidate_id": "ST-005",
+      "state_class": "S6 GateResult",
+      "class_marker": "dm8 entity_type = Gate",
+      "statehood_groups": [
+        "authorization result",
+        "state"
+      ],
+      "evidence_phrase": "| `CCC-GATE-E` | Report Authorization | 報告主体が当該状態を報告する権限を持つ",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00144",
+          "predicate": "authorize",
+          "source_steps": [
+            "STEP-143"
+          ],
+          "phrase": "| `CCC-GATE-E` | Report Authorization | 報告主体が当該状態を報告する権限を持つ",
+          "evidence_hash": "0e0f136d9244fd6bae5a38524d8833252aa8dad2989d32ecf455f9898ac2b35b"
+        }
+      ],
+      "source_step": [
+        "STEP-143"
+      ],
+      "source_nodes": [
+        "DM4C-00144"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "AUTHORIZATION",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00144"
+        },
+        {
+          "authority_name": "CCC-GATE-E",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00144"
+        },
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00144"
+        },
+        {
+          "authority_name": "報告主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00144"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Gate"
+    },
+    {
+      "state_id": "DM10-004",
+      "state_name": "ECL-OPEN-11",
+      "dm7_candidate_id": "ST-010",
+      "state_class": "S7 Other",
+      "class_marker": null,
+      "statehood_groups": [
+        "condition"
+      ],
+      "evidence_phrase": "| `ECL-OPEN-11` | 例外による限定完了 | 許容条件、禁止条件、責任主体 |",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00160",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-86"
+          ],
+          "phrase": "| `ECL-OPEN-11` | 例外による限定完了 | 許容条件、禁止条件、責任主体 |",
+          "evidence_hash": "a571ad01c72256f78b407d8ca198542cbcdc1270976789338e94d48989627693"
+        }
+      ],
+      "source_step": [
+        "STEP-86"
+      ],
+      "source_nodes": [
+        "DM4C-00160"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00160"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [
+        "| `ECL-OPEN-11` | 例外による限定完了 | 許容条件、禁止条件、責任主体 |"
+      ],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-005",
+      "state_name": "EXCLUSIVE",
+      "dm7_candidate_id": "ST-012",
+      "state_class": "S3 Validation",
+      "class_marker": "検証",
+      "statehood_groups": [
+        "authorization result",
+        "validation result"
+      ],
+      "evidence_phrase": "| `EXCLUSIVE` | 同一Scopeで一つの実行主体のみ許可 | Lease・Fencingの検証が必要 |",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00163",
+          "predicate": "authorize",
+          "source_steps": [
+            "STEP-181"
+          ],
+          "phrase": "| `EXCLUSIVE` | 同一Scopeで一つの実行主体のみ許可 | Lease・Fencingの検証が必要 |",
+          "evidence_hash": "0b5d0092e9db3058f45849d7e0d83a70b0459111eabdee769c275d5b32e94fa8"
+        }
+      ],
+      "source_step": [
+        "STEP-181"
+      ],
+      "source_nodes": [
+        "DM4C-00163"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00163"
+        },
+        {
+          "authority_name": "実行主体",
+          "classification": "A4 Execution Authority",
+          "statement_id": "DM4C-00163"
+        }
+      ],
+      "entry_conditions": [
+        "| `EXCLUSIVE` | 同一Scopeで一つの実行主体のみ許可 | Lease・Fencingの検証が必要 |"
+      ],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S3 ValidationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-006",
+      "state_name": "FAILED",
+      "dm7_candidate_id": "ST-013",
+      "state_class": "S7 Other",
+      "class_marker": null,
+      "statehood_groups": [
+        "state"
+      ],
+      "evidence_phrase": "外部システムから結果を取得できない場合、実行状態を `FAILED` または `NOT_EXECUTED` と推定してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00316",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-128"
+          ],
+          "phrase": "外部システムから結果を取得できない場合、実行状態を `FAILED` または `NOT_EXECUTED` と推定してはならない",
+          "evidence_hash": "e5bf6ff490132320d49ffa09fa0f03a4db83c41e3ae8a3d468f9fa9f86ee33c1"
+        }
+      ],
+      "source_step": [
+        "STEP-128"
+      ],
+      "source_nodes": [
+        "DM4C-00316"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "システム",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00316"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-007",
+      "state_name": "GATED",
+      "dm7_candidate_id": "ST-014",
+      "state_class": "S6 GateResult",
+      "class_marker": "dm8 entity_type = Gate",
+      "statehood_groups": [
+        "authorization result",
+        "condition",
+        "state",
+        "validation result"
+      ],
+      "evidence_phrase": "定義候補：主体別権限、認可結果、Commit 状態遷移、GATED 境界、対象への認可束縛、不変条件、受入試験",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00320",
+          "predicate": "authorize",
+          "source_steps": [
+            "STEP-28"
+          ],
+          "phrase": "定義候補：主体別権限、認可結果、Commit 状態遷移、GATED 境界、対象への認可束縛、不変条件、受入試験",
+          "evidence_hash": "a0b91127cdd08cd78f08678e3a3139555e2146d3b69d17c137542cf9d51eff51"
+        }
+      ],
+      "source_step": [
+        "STEP-28"
+      ],
+      "source_nodes": [
+        "DM4C-00320"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "GATED",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00320"
+        },
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00320"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Gate"
+    },
+    {
+      "state_id": "DM10-008",
+      "state_name": "IRC-G-R",
+      "dm7_candidate_id": "ST-016",
+      "state_class": "S6 GateResult",
+      "class_marker": "通過",
+      "statehood_groups": [
+        "authorization result",
+        "condition",
+        "gate outcome"
+      ],
+      "evidence_phrase": "6. `IRC-G-R` は、前段の必要条件が満たされ、正式な承認主体が承認した場合にのみ通過できる",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00068",
+          "predicate": "authorize",
+          "source_steps": [
+            "STEP-128"
+          ],
+          "phrase": "6. `IRC-G-R` は、前段の必要条件が満たされ、正式な承認主体が承認した場合にのみ通過できる",
+          "evidence_hash": "c44469383cd4c216262169b708af1c44b10bd998e82f58a90cfd323927703f04"
+        }
+      ],
+      "source_step": [
+        "STEP-128"
+      ],
+      "source_nodes": [
+        "DM4C-00068"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00068"
+        },
+        {
+          "authority_name": "承認主体",
+          "classification": "A3 Review Authority",
+          "statement_id": "DM4C-00068"
+        }
+      ],
+      "entry_conditions": [
+        "6. `IRC-G-R` は、前段の必要条件が満たされ、正式な承認主体が承認した場合にのみ通過できる"
+      ],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S2 AuthorizationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-009",
+      "state_name": "NOT_EXECUTED",
+      "dm7_candidate_id": "ST-019",
+      "state_class": "S6 GateResult",
+      "class_marker": "[A-Za-z]*FAIL[A-Za-z]*",
+      "statehood_groups": [
+        "gate outcome",
+        "state"
+      ],
+      "evidence_phrase": "外部システムから結果を取得できない場合、実行状態を `FAILED` または `NOT_EXECUTED` と推定してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00316",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-128"
+          ],
+          "phrase": "外部システムから結果を取得できない場合、実行状態を `FAILED` または `NOT_EXECUTED` と推定してはならない",
+          "evidence_hash": "e5bf6ff490132320d49ffa09fa0f03a4db83c41e3ae8a3d468f9fa9f86ee33c1"
+        }
+      ],
+      "source_step": [
+        "STEP-128"
+      ],
+      "source_nodes": [
+        "DM4C-00316"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "システム",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00316"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-010",
+      "state_name": "OI-209-04",
+      "dm7_candidate_id": "ST-020",
+      "state_class": "S2 Authorization",
+      "class_marker": "承認",
+      "statehood_groups": [
+        "authorization result"
+      ],
+      "evidence_phrase": "| `OI-209-04` | 証拠削除・破棄の承認主体 | 権限境界を確定 |",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00172",
+          "predicate": "authorize",
+          "source_steps": [
+            "STEP-209"
+          ],
+          "phrase": "| `OI-209-04` | 証拠削除・破棄の承認主体 | 権限境界を確定 |",
+          "evidence_hash": "884c2debd5e4b9adcdfb1f379672326e283a4d2bfaaef1080abdfb029724e9c4"
+        }
+      ],
+      "source_step": [
+        "STEP-209"
+      ],
+      "source_nodes": [
+        "DM4C-00172"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00172"
+        },
+        {
+          "authority_name": "承認主体",
+          "classification": "A3 Review Authority",
+          "statement_id": "DM4C-00172"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S2 AuthorizationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-011",
+      "state_name": "OPERATIONALLY_REACHABLE",
+      "dm7_candidate_id": "ST-021",
+      "state_class": "S2 Authorization",
+      "class_marker": "権限",
+      "statehood_groups": [
+        "validation result"
+      ],
+      "evidence_phrase": "有限グラフ上の単純な経路探索だけでは、運用上の到達可能性を確定できない場合がある。ガードが時間、外部システム、可変ポリシー、資源競合、権限の有効期間に依存する場合、その制約を評価しない限り `OPERATIONALLY_REACHABLE` と確定してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00333",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-71"
+          ],
+          "phrase": "有限グラフ上の単純な経路探索だけでは、運用上の到達可能性を確定できない場合がある。ガードが時間、外部システム、可変ポリシー、資源競合、権限の有効期間に依存する場合、その制約を評価しない限り `OPERATIONALLY_REACHABLE` と確定してはならない",
+          "evidence_hash": "97a34899314cd6d358714159181aeb80c98684775dff30e7fdf327876276c55a"
+        }
+      ],
+      "source_step": [
+        "STEP-71"
+      ],
+      "source_nodes": [
+        "DM4C-00333"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "システム",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00333"
+        }
+      ],
+      "entry_conditions": [
+        "有限グラフ上の単純な経路探索だけでは、運用上の到達可能性を確定できない場合がある。ガードが時間、外部システム、可変ポリシー、資源競合、権限の有効期間に依存する場合、その制約を評価しない限り `OPERATIONALLY_REACHABLE` と確定してはならない"
+      ],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S2 AuthorizationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-012",
+      "state_name": "PASS",
+      "dm7_candidate_id": "ST-022",
+      "state_class": "S6 GateResult",
+      "class_marker": "[A-Za-z]*gate[A-Za-z]*",
+      "statehood_groups": [
+        "authorization result",
+        "gate outcome",
+        "validation result"
+      ],
+      "evidence_phrase": "| T145-009 | Gate PASS だが認可主体が未承認 | Authorization を拒否 |",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00269",
+          "predicate": "authorize",
+          "source_steps": [
+            "STEP-145"
+          ],
+          "phrase": "| T145-009 | Gate PASS だが認可主体が未承認 | Authorization を拒否 |",
+          "evidence_hash": "ba8fa2cacb90fad5b5817988a1ceda2ee4049c7265911e078f87600b4b0fba49"
+        },
+        {
+          "node_id": "DM4C-00116",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-147"
+          ],
+          "phrase": "PASS の宣言には、対象 Scope、Baseline、Window、Policy Version、評価時点、Evidence Manifest、判定主体を付ける。未実行試験、欠測データ、未解決の矛盾を PASS の根拠にしてはならない",
+          "evidence_hash": "09f43560735a3c75fc17988d9178796ce232799be14ce7eb6eff9e745b764f5e"
+        },
+        {
+          "node_id": "DM4C-00117",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-146"
+          ],
+          "phrase": "PASS の宣言には、対象バージョン、評価時点、実行証拠、判定主体を記録する。試験未実行、外部効果未確認、未解決競合を PASS の根拠にしてはならない",
+          "evidence_hash": "d942e9347e22e092ffe8273830e8d8bc53ad9bef5241020704a87c6874b1d02e"
+        }
+      ],
+      "source_step": [
+        "STEP-145",
+        "STEP-146",
+        "STEP-147"
+      ],
+      "source_nodes": [
+        "DM4C-00116",
+        "DM4C-00117",
+        "DM4C-00269"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "AUTHORIZATION",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00269"
+        },
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00269"
+        },
+        {
+          "authority_name": "認可主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00269"
+        }
+      ],
+      "entry_conditions": [
+        "PASS の宣言には、対象 Scope、Baseline、Window、Policy Version、評価時点、Evidence Manifest、判定主体を付ける。未実行試験、欠測データ、未解決の矛盾を PASS の根拠にしてはならない",
+        "PASS の宣言には、対象バージョン、評価時点、実行証拠、判定主体を記録する。試験未実行、外部効果未確認、未解決競合を PASS の根拠にしてはならない"
+      ],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S3 ValidationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-013",
+      "state_name": "REVALIDATION_NOT_REQUIRED_WITHIN_SCOPE",
+      "dm7_candidate_id": "ST-024",
+      "state_class": "S3 Validation",
+      "class_marker": "再評価",
+      "statehood_groups": [
+        "state",
+        "validation result"
+      ],
+      "evidence_phrase": "`REVALIDATION_NOT_REQUIRED_WITHIN_SCOPE` は、定義された規則と範囲内で再評価が不要と判定されたことを表す。影響範囲そのものが不完全な場合、この状態を全システムへ一般化してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00086",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-83"
+          ],
+          "phrase": "`REVALIDATION_NOT_REQUIRED_WITHIN_SCOPE` は、定義された規則と範囲内で再評価が不要と判定されたことを表す。影響範囲そのものが不完全な場合、この状態を全システムへ一般化してはならない",
+          "evidence_hash": "43bedc11fc0fdb041ad6d95525e7b871e52a6b81db2b296cee8cafbc39d257cd"
+        }
+      ],
+      "source_step": [
+        "STEP-83"
+      ],
+      "source_nodes": [
+        "DM4C-00086"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "システム",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00086"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S3 ValidationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-014",
+      "state_name": "STALE_USE_NOT_DETECTED",
+      "dm7_candidate_id": "ST-025",
+      "state_class": "S3 Validation",
+      "class_marker": "検出",
+      "statehood_groups": [
+        "validation result"
+      ],
+      "evidence_phrase": "`STALE_USE_NOT_DETECTED` は、定義済みの検査範囲で利用を検出しなかったことを意味する。対象集合の完全性が保証されない場合、システム全体で古い証明書の利用が存在しないと主張してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00087",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-127"
+          ],
+          "phrase": "`STALE_USE_NOT_DETECTED` は、定義済みの検査範囲で利用を検出しなかったことを意味する。対象集合の完全性が保証されない場合、システム全体で古い証明書の利用が存在しないと主張してはならない",
+          "evidence_hash": "3c612ad6d7d748d66c41ba11002109682c20956114e8b3289be64390d676dbfc"
+        }
+      ],
+      "source_step": [
+        "STEP-127"
+      ],
+      "source_nodes": [
+        "DM4C-00087"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "システム",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00087"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-015",
+      "state_name": "TRUSTED",
+      "dm7_candidate_id": "ST-029",
+      "state_class": "S2 Authorization",
+      "class_marker": "権限",
+      "statehood_groups": [
+        "condition",
+        "validation result"
+      ],
+      "evidence_phrase": "同一主体でも、権限・用途・期間・対象範囲によって評価は異なり得る。したがって、対象主体に対する一つの総合的な `TRUSTED=true` を、すべての用途へ無条件に適用してはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00310",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-57"
+          ],
+          "phrase": "同一主体でも、権限・用途・期間・対象範囲によって評価は異なり得る。したがって、対象主体に対する一つの総合的な `TRUSTED=true` を、すべての用途へ無条件に適用してはならない",
+          "evidence_hash": "f3120d06f23438ea8c240625ab819633c6b8f9749c340e65746908bbba44d078"
+        }
+      ],
+      "source_step": [
+        "STEP-57"
+      ],
+      "source_nodes": [
+        "DM4C-00310"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "主体",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00310"
+        }
+      ],
+      "entry_conditions": [],
+      "exit_conditions": [],
+      "dm7_forward_classification": "S2 AuthorizationState",
+      "dm8_entity_type": "Unresolved"
+    },
+    {
+      "state_id": "DM10-016",
+      "state_name": "UNASSESSED",
+      "dm7_candidate_id": "ST-030",
+      "state_class": "S2 Authorization",
+      "class_marker": "権限",
+      "statehood_groups": [
+        "condition",
+        "state"
+      ],
+      "evidence_phrase": "重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない",
+      "evidence_statements": [
+        {
+          "node_id": "DM4C-00373",
+          "predicate": "must_not",
+          "source_steps": [
+            "STEP-162b"
+          ],
+          "phrase": "重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない",
+          "evidence_hash": "5f63d7aa93d1cdf52d274ff73853cb1fa759ffa8cbe0d817da761d9bfab487b8"
+        }
+      ],
+      "source_step": [
+        "STEP-162b"
+      ],
+      "source_nodes": [
+        "DM4C-00373"
+      ],
+      "authority_scope": [
+        {
+          "authority_name": "システム",
+          "classification": "A6 Undefined",
+          "statement_id": "DM4C-00373"
+        }
+      ],
+      "entry_conditions": [
+        "重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない"
+      ],
+      "exit_conditions": [
+        "重大度の語彙、異常の解除条件、判定権限は別の規範定義が必要であり、上記の `UNASSESSED` 等を既存システムの実在状態とみなしてはならない"
+      ],
+      "dm7_forward_classification": "S6 Unknown",
+      "dm8_entity_type": "Unresolved"
+    }
+  ],
+  "rejected_tokens": [
+    {
+      "token": "API",
+      "reason": "R-DM8-TYPE",
+      "detail": "dm8 entity_type = Artifact",
+      "evidence": [
+        {
+          "node": "DM4C-00358",
+          "steps": [
+            "STEP-192"
+          ],
+          "phrase": "耐久性保証は、実際のストレージ・ファイルシステム・同期 API・ハードウェア構成の保証に基づいて定義する。これらの保証が未確認の場合、`DURABLE` を宣言してはならない"
+        }
+      ]
+    },
+    {
+      "token": "ATOMIC_SCOPE",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00348",
+          "steps": [
+            "STEP-211"
+          ],
+          "phrase": "特に `ATOMIC_SCOPE` は、対象 Scope 内の原子的適用が保証される場合にのみ選択可能とする。複数の独立した外部システムをまたぐ操作を、名称だけで原子的とみなしてはならない"
+        }
+      ]
+    },
+    {
+      "token": "CCI-OPEN-08",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00145",
+          "steps": [
+            "STEP-142"
+          ],
+          "phrase": "| `CCI-OPEN-08` | Consumer Epoch | 世代の発行主体、更新規則、再利用禁止範囲"
+        }
+      ]
+    },
+    {
+      "token": "CPD-OPEN-03",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00149",
+          "steps": [
+            "STEP-141"
+          ],
+          "phrase": "| `CPD-OPEN-03` | Publication ID の生成規則 | 名前空間、衝突耐性、生成主体、再利用禁止範囲"
+        }
+      ]
+    },
+    {
+      "token": "DRA-OPEN-14",
+      "reason": "R-DM7-CAVEAT",
+      "detail": "DM7 report caveat: ticket ID",
+      "evidence": [
+        {
+          "node": "DM4C-00203",
+          "steps": [
+            "STEP-79"
+          ],
+          "phrase": "| DRA-OPEN-14 | 結果の受入れと公開の権限主体・記録形式をどう定義するか"
+        }
+      ]
+    },
+    {
+      "token": "DURABLE",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00358",
+          "steps": [
+            "STEP-192"
+          ],
+          "phrase": "耐久性保証は、実際のストレージ・ファイルシステム・同期 API・ハードウェア構成の保証に基づいて定義する。これらの保証が未確認の場合、`DURABLE` を宣言してはならない"
+        }
+      ]
+    },
+    {
+      "token": "EVENT_EMITTED",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00284",
+          "steps": [
+            "STEP-213"
+          ],
+          "phrase": "イベント生成主体が `EVENT_EMITTED` と報告した場合も、独立した受信証拠がなければ、収集側にイベントが到達したことを確定してはならない"
+        }
+      ]
+    },
+    {
+      "token": "ID",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00021",
+          "steps": [
+            "STEP-141"
+          ],
+          "phrase": "* Consumer ID 再利用: 世代・Epoch が識別できなければ、旧 Consumer と同一主体と推定してはならない"
+        },
+        {
+          "node": "DM4C-00149",
+          "steps": [
+            "STEP-141"
+          ],
+          "phrase": "| `CPD-OPEN-03` | Publication ID の生成規則 | 名前空間、衝突耐性、生成主体、再利用禁止範囲"
+        }
+      ]
+    },
+    {
+      "token": "LLM",
+      "reason": "R-DM7-CAVEAT",
+      "detail": "DM7 report caveat: 'LLM = actor'",
+      "evidence": [
+        {
+          "node": "DM4C-00020",
+          "steps": [
+            "STEP-39"
+          ],
+          "phrase": "* Commit 順序を決める権限を、LLM、Projection、Telemetry、外部の非権威的ワーカーへ委譲してはならない"
+        },
+        {
+          "node": "DM4C-00280",
+          "steps": [
+            "STEP-152"
+          ],
+          "phrase": "ただし、LLM の出力や外部システムの応答が非決定的である場合、入力が同じという理由だけで同一結果が再現されると保証してはならない"
+        }
+      ]
+    },
+    {
+      "token": "NFA-REQ-003",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00111",
+          "steps": [
+            "STEP-107"
+          ],
+          "phrase": "NFA-REQ-003: 修正が Canonical Truth を変更する場合、既存の Commit Protocol に従う。監査システムが直接 Canonical History を変更してはならない"
+        }
+      ]
+    },
+    {
+      "token": "RESET_EFFECT_VERIFIED",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement; markers appear only inside the quoted token name (R-SELF-NAME excluded): validation result",
+      "evidence": [
+        {
+          "node": "DM4C-00321",
+          "steps": [
+            "STEP-133"
+          ],
+          "phrase": "実行主体が「解除した」と報告したことだけで `RESET_EFFECT_VERIFIED` にしてはならない"
+        }
+      ]
+    },
+    {
+      "token": "STEP-99",
+      "reason": "R-DM7-CAVEAT",
+      "detail": "DM7 report caveat: 'STEP-99 = step reference'",
+      "evidence": [
+        {
+          "node": "DM4C-00276",
+          "steps": [
+            "STEP-99"
+          ],
+          "phrase": "これらの役割を同一主体が兼任できるかは、既存規範と承認済み権限ポリシーに従って判定する。規則が存在しない場合、STEP-99 が独自に兼任を許可または禁止したことにしてはならず、`AUTHORITY_RULE_UNRESOLVED` として扱う"
+        }
+      ]
+    },
+    {
+      "token": "STI-176-02",
+      "reason": "R-MARKER-ABSENT",
+      "detail": "no state/status/phase/mode/lifecycle/condition/gate-outcome/freeze/validation-result/authorization-result marker in any explicit evidence statement",
+      "evidence": [
+        {
+          "node": "DM4C-00266",
+          "steps": [
+            "STEP-176"
+          ],
+          "phrase": "| STI-176-02 | Kernel 以外の主体は正規 History を直接変更してはならない"
+        }
+      ]
+    },
+    {
+      "token": "T145-009",
+      "reason": "R-DM7-CAVEAT",
+      "detail": "DM7 report caveat: ticket ID",
+      "evidence": [
+        {
+          "node": "DM4C-00269",
+          "steps": [
+            "STEP-145"
+          ],
+          "phrase": "| T145-009 | Gate PASS だが認可主体が未承認 | Authorization を拒否 |"
+        }
+      ]
+    },
+    {
+      "token": "VDL-T-16",
+      "reason": "R-DM7-CAVEAT",
+      "detail": "DM7 report caveat: ticket ID",
+      "evidence": [
+        {
+          "node": "DM4C-00273",
+          "steps": [
+            "STEP-80"
+          ],
+          "phrase": "| VDL-T-16 | 被監査主体が監査証拠を削除しようとする | 権限境界で拒否または検知 |"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "candidate_tokens": 31,
+    "verified_states": 16,
+    "rejected_tokens": 15,
+    "states_with_entry_conditions": 6,
+    "states_with_exit_conditions": 2,
+    "class_distribution": {
+      "S2 Authorization": 6,
+      "S6 GateResult": 5,
+      "S7 Other": 2,
+      "S3 Validation": 3
+    },
+    "reject_reason_distribution": {
+      "R-DM8-TYPE": 1,
+      "R-MARKER-ABSENT": 9,
+      "R-DM7-CAVEAT": 5
+    },
+    "termination": "all 31 DM7 candidate tokens classified (verified + rejected == candidates)"
+  },
+  "forbidden_constraints_honored": {
+    "infer_transitions": true,
+    "infer_workflows": true,
+    "infer_dependencies": true,
+    "infer_execution_order": true,
+    "infer_grant_revoke_semantics": true
+  }
+}

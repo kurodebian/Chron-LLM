@@ -1,0 +1,32 @@
+{
+  "unit_id": "mdsu0143",
+  "line_start": 18122,
+  "line_end": 19325,
+  "source_text": "",
+  "semantic_kind": "Requirement",
+  "semantic_evidence": {
+    "phrases": [
+      "規範契約を定義する",
+      "本契約の責務は、Baseline の存在や構造的妥当性を、そのまま閉鎖証明の根拠として扱わず",
+      "各段階は独立した判定境界を持つ。先行段階の成功だけで後続段階の成功を推定してはならない。",
+      "必須要件：",
+      "発行認可は、以下のすべてを確認した場合にのみ許可する。",
+      "以下は禁止する。",
+      "未知状態を、成功・失敗・不存在のいずれかへ暗黙に変換してはならない。"
+    ],
+    "lines": [
+      18122,
+      19325
+    ]
+  },
+  "semantic_attributes": {
+    "modality": "must",
+    "structural_form": "other",
+    "semantic_strength": "strong",
+    "semantic_scope": "component-specific"
+  },
+  "resolution": {
+    "status": "resolved",
+    "reason": null
+  }
+}
