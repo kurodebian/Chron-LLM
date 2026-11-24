@@ -1,0 +1,194 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "chron-llm/sip-corpus-config/1",
+ "title": "SIP v2 corpus adapter configuration",
+ "type": "object",
+ "required": [
+  "corpus",
+  "unitizer",
+  "vocabulary",
+  "anchors",
+  "backend",
+  "expectations"
+ ],
+ "properties": {
+  "corpus": {
+   "type": "object",
+   "required": [
+    "id",
+    "root_glob",
+    "language"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "root_glob": {
+     "type": "string"
+    },
+    "language": {
+     "type": "string"
+    },
+    "lineage_prefix": {
+     "type": "string"
+    }
+   }
+  },
+  "unitizer": {
+   "type": "object",
+   "required": [
+    "unit_schema",
+    "unit_id_scheme"
+   ],
+   "properties": {
+    "unit_schema": {
+     "type": "string",
+     "description": "e.g. chron-llm/mdsheets-units/1"
+    },
+    "unit_id_scheme": {
+     "type": "string",
+     "description": "regex for unit ids, e.g. STEP-\\d+"
+    },
+    "chapter_rule": {
+     "type": "string"
+    },
+    "step_rule": {
+     "type": "string"
+    },
+    "line_anchor_mode": {
+     "enum": [
+      "computed",
+      "registry"
+     ]
+    }
+   }
+  },
+  "vocabulary": {
+   "type": "object",
+   "required": [
+    "modality_map",
+    "actor_patterns",
+    "invariant_patterns",
+    "state_lexicon",
+    "entity_type_patterns",
+    "authority_tier_lexicon",
+    "governance_terms"
+   ],
+   "properties": {
+    "modality_map": {
+     "type": "object",
+     "description": "surface term -> canonical {must, must_not, authorize}",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "actor_patterns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "no_fact_if": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "invariant_patterns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "state_lexicon": {
+     "type": "object",
+     "description": "state class -> regex (S1..S6 equivalent)",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "entity_type_patterns": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "authority_tier_lexicon": {
+     "type": "object",
+     "description": "tier -> regex; tiers may be corpus-defined",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "governance_terms": {
+     "type": "object",
+     "description": "acceptance/ratification/validation/commit surface terms",
+     "additionalProperties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "anchors": {
+   "type": "object",
+   "required": [
+    "policy_unit_selector"
+   ],
+   "properties": {
+    "policy_unit_selector": {
+     "type": "string",
+     "description": "rule selecting constitution-bearing units (replaces STEP-45 literals)"
+    },
+    "citation_registry": {
+     "type": "string",
+     "enum": [
+      "computed"
+     ]
+    },
+    "ratification_subject_source": {
+     "type": "string",
+     "enum": [
+      "dm8_dm9_artifacts"
+     ]
+    }
+   }
+  },
+  "backend": {
+   "type": "object",
+   "required": [
+    "endpoint",
+    "identity_attestation"
+   ],
+   "properties": {
+    "endpoint": {
+     "type": "string"
+    },
+    "identity_attestation": {
+     "type": "string",
+     "enum": [
+      "server_response"
+     ],
+     "description": "model identity must come from server response (DM22/memory: backend may serve a different model than requested)"
+    },
+    "fallback": {
+     "type": "string"
+    }
+   }
+  },
+  "expectations": {
+   "type": "object",
+   "required": [
+    "derived_from_upstream"
+   ],
+   "properties": {
+    "derived_from_upstream": {
+     "type": "boolean",
+     "description": "freeze asserts computed from artifacts, not literals"
+    }
+   }
+  }
+ }
+}
