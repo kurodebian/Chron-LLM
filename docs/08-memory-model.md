@@ -32,7 +32,7 @@ Stores persistent knowledge.
 Characteristics
 
 - implementation-defined storage
-- mutable only through Commit when represented as Canonical Memory
+- mutable only through Commit
 - replay compatible
 
 ## Canonical Memory

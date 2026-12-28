@@ -41,7 +41,7 @@ The Observability Runtime MAY observe:
 
 The Observability Runtime SHALL NOT modify any of them.
 
-Constitutionally observable Kernel state consists of the Canonical Graph, the Memory Store, Worlds (including their metadata), and the Registry. It does not include DeferredQueue or any other Working state.
+Constitutionally observable Kernel state consists of the Canonical Graph, the Memory Store, Worlds (including their metadata), and the Registry. It does not include DeferredQueue or any other Working state. Evidence is observed through the Canonical Graph.
 
 # 4. Non-Goals
 
@@ -94,7 +94,7 @@ Observation MUST NOT depend on:
 
 Observation is not Kernel state.
 
-Observation is non-authoritative. It is distinct from Derived as defined in the Agent Causality Constitution.
+Observation is non-authoritative. It is distinct from Derived as defined in the Agent Causality Constitution. It may include non-Canonical state, such as World metadata.
 
 Observation is a deterministic snapshot of the constitutionally observable Kernel state.
 

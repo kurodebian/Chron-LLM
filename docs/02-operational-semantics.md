@@ -21,7 +21,7 @@ Commit is the sole operation permitted to mutate Canonical.
 ## Input
 
 ```
-Event
+Accepted Candidate
 Canonical
 ```
 

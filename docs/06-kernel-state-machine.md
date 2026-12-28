@@ -45,7 +45,7 @@ Execution of RuntimeCommands belongs exclusively to the Runtime.
 
 ## Clock-Driven Execution
 
-Kernel state evolution depends solely on Canonical advancement.
+Kernel state evolution depends solely on RuntimeRequests and Canonical advancement.
 
 Wall-clock time shall not affect Kernel state transitions.
 
@@ -280,6 +280,8 @@ RuntimeCommand
 ```
 terminate
 ```
+
+A Candidate that receives retry-request, retry-penalty-request, or abort-request is a Rejected Candidate in the sense of the Constitution. Regeneration produces a new Candidate.
 
 # 7. DeferredQueue
 

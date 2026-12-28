@@ -150,6 +150,8 @@ Wall Clock Time is not deterministic.
 
 Chron-LLM separates object identity and causal position.
 
+A Canonical Event is a committed Event. payload-ref refers to its payload, and world-id, type, parent-id, causal-id, and schema-version are its metadata. The order of Events in Evidence is the WAL commit order.
+
 ## 5.1 event-id
 
 Meaning:

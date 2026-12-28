@@ -13,7 +13,7 @@ Prompt SHALL be derived from:
 
 - Summary
 - Graph
-- MemoryRef
+- MemoryView
 - Config
 
 All prompt components SHALL originate from:
@@ -21,6 +21,8 @@ All prompt components SHALL originate from:
 - Canonical
 - deterministic Derived state
 - deterministic Runtime Configuration
+
+Runtime Configuration is the Configuration component of Canonical defined in the Domain Model.
 
 # Construction
 
@@ -41,7 +43,7 @@ Summary
 
 Graph
 
-MemoryRef
+MemoryView
 
 Config
 
