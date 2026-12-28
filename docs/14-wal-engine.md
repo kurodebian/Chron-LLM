@@ -81,3 +81,10 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 - **Safe Read Policy**: S 式リード時、`*read-eval*` を `nil` に厳格束縛し、`read-from-string` による不審なコード実行攻撃を防ぐ。
 - **Return Values over Signaled Errors**: ファイル書き込み・アペンド処理において `error` コンディションの送出を回避し、`values` による二値ファクト返却（例: `(values nil :payload-too-large)`) に統一する。
 - **POSIX Flags**: 通常書込用 FD は `O_CREAT | O_WRONLY | O_APPEND` (Mode `#o644`) でオープンする。
+
+## WALとEvidenceの関係
+
+WAL は Evidence の永続化に使う記録媒体である。
+COMMIT レコードの永続化をもって Commit の確定点とする。
+Evidence に含まれるのは COMMIT された内容のみであり、その他のレコードは管理用である。
+リカバリは確定済みの状態を復元するだけで、新しい Commit を行わない。

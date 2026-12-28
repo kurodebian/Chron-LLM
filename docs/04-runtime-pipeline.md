@@ -93,7 +93,7 @@ The runtime pipeline is composed of the following stages.
 
 # 4. Commit
 
-Commit is the entry point through which authoritative Events become part of Canonical.
+Commit is the entry point through which committed Events become part of Evidence in Canonical.
 
 The operational semantics of Commit are defined by:
 
@@ -136,7 +136,7 @@ The Backend generates a Candidate from the constructed Prompt.
 
 Backend execution is explicitly non-authoritative.
 
-Its output does not become authoritative until processed by the Validation → PolicyRouter → Kernel pipeline.
+Its output does not become authoritative until it passes Validation and PolicyRouter and is committed by Commit, executed by the Kernel.
 
 # 8. Validation
 

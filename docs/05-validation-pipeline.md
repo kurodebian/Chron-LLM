@@ -267,9 +267,9 @@ ValidationReport
 RuntimeRequest
 ```
 
-# 12. Constitutional Invariants
+# 12. Validation Invariants
 
-The following principles are constitutionally frozen.
+The following principles are fixed by this specification.
 
 - Validation collects facts only.
 - ValidationReport contains facts only.
