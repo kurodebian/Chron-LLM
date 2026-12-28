@@ -43,7 +43,7 @@ Only Commit may modify CanonicalMemory.
 
 # MemoryRef
 
-MemoryRef identifies memory visible to Replay and Prompt Builder.
+MemoryRef identifies memory visible to Replay. Prompt Builder reads it through MemoryView.
 
 ```
 MemoryRef :=
@@ -54,12 +54,16 @@ canonical
 }
 ```
 
+CanonicalMemory and MemoryRef are components of Canonical.
+
+MemoryView is Derived from MemoryRef and is non-authoritative.
+
 # Intent Semantics
 
 ## memory-read
 
 ```
-Derived.MemoryRef
+Derived.MemoryView
 │
 ▼
 Prompt
@@ -70,15 +74,15 @@ No mutation occurs.
 ## memory-write
 
 ```
-Commit(Event)
+Accepted Candidate (memory-write)
 
 ↓
 
-CanonicalMemory++
+Commit
 
 ↓
 
-MemoryRef updated
+CanonicalMemory and MemoryRef updated
 ```
 
 Only Commit may update CanonicalMemory and MemoryRef.
