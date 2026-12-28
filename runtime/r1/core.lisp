@@ -4,7 +4,7 @@
 ;;;; value, so rejected/deferred candidates cannot partially change history.
 
 (defparameter +sources+ '(:user :assistant :tool :system))
-(defparameter +intents+ '(:append :reflect :tool :memory-read :memory-write :recover :summarize))
+(defparameter +intents+ '(:append :reflect :tool :memory-read :memory-write :recover :summarize :branch))
 (defparameter +actions+ '(:accept :reject :defer :retry :retry-penalty :abort))
 
 (defstruct (event (:constructor make-event (id source payload &optional metadata)))
@@ -140,10 +140,10 @@
                (stringp (event-payload event)) (= (event-id event) (next-event-id canonical)))
     (error "Invalid event for commit; Canonical is unchanged."))
   (let* ((clock (1+ (canonical-clock canonical)))
-         (metadata (append (plist-copy (event-metadata event)) (list :lamport clock)))
+         (metadata (let ((m (plist-copy (event-metadata event)))) (setf (getf m :lamport) clock) m))
          (committed (make-event (event-id event) (event-source event) (event-payload event) metadata))
-         (memory (if (member (getf metadata :intent) '(:memory-write :recover))
-                     (append (plist-copy (canonical-memory-ref canonical)) (list :version clock))
+         (memory (if (member (getf metadata :intent) '(:memory-write))
+                     (let ((m (plist-copy (canonical-memory-ref canonical)))) (setf (getf m :version) clock) m)
                      (plist-copy (canonical-memory-ref canonical)))))
     (values (make-canonical :history (append (canonical-history canonical) (list committed))
                             :config (plist-copy (canonical-config canonical))
@@ -151,9 +151,10 @@
             committed)))
 (defun candidate->event (candidate canonical)
   (make-event (next-event-id canonical) (candidate-source candidate) (candidate-payload candidate)
-              (append (plist-copy (candidate-metadata candidate))
-                      (list :candidate-id (candidate-id candidate)
-                            :intent (candidate-intent candidate)))))
+              (let ((m (plist-copy (candidate-metadata candidate))))
+                (setf (getf m :candidate-id) (candidate-id candidate)
+                      (getf m :intent) (candidate-intent candidate))
+                m)))
 (defun clear-working (state) (setf (kernel-state-working state) nil) state)
 (defun fault-for (candidate canonical)
   (list :id (format nil "fault-~D-~D" (canonical-clock canonical) (candidate-id candidate))
@@ -207,10 +208,10 @@
          (new-causal-id (or new-causal-id
                             (1+ (loop for event in (canonical-history canonical)
                                       maximize (or (getf (event-metadata event) :causal-id) 0)))))
-         (candidate (make-candidate (next-event-id canonical) :system :branch :recover "worldline branch"
+         (candidate (make-candidate (next-event-id canonical) :system :branch :branch "worldline branch"
                                     nil (list :causal-id new-causal-id))))
     (setf (kernel-state-working state) candidate)
-    (kernel-transition :accept state)))
+    (kernel-transition (policy-router (validate candidate canonical) (canonical-config canonical)) state)))
 
 ;;; Runtime integration: backend is injected and remains outside the kernel.
 (defun runtime-run-candidate (runtime candidate)
