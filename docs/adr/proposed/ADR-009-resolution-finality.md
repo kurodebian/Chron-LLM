@@ -59,6 +59,8 @@ ADR-004 の優先規則は変えない。bridge を正規の実装として維�
 - 失敗の 1 件は変更前後で同じ(`test_phase7a_phase6_extraction_audit.py::test_provenance_and_path_resolution`)。
 - `tests/test_cae_e2e.py`: 変更前後とも 5 合格。
 
+- 上記の失敗 1 件は `/tmp` の作業ツリーでだけ起きた。本来の作業ツリーでは、変更後の全件が合格した。
+
 検証の合格は、批准を意味しない。
 
 ## 批准後の作業
