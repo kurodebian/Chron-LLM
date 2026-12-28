@@ -139,3 +139,7 @@ MemoryRef architecture:
 ## World lifecycle transitions
 
 R2.0-B requires lifecycle transitions to be executed through Commit, but the Domain Model defines no intent for them. Decide whether to add an intent or to extend `branch`.
+
+## Configuration changes
+
+Runtime Configuration is a component of Canonical, so changing it requires Commit, but the Domain Model defines no intent for it. Decide how a configuration change is proposed and recorded.
