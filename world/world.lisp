@@ -71,7 +71,6 @@
     (list :world-id (world-id world)
           :head-node (world-head-node world)
           :projection-policy policy
-          :metadata (world-metadata world)
           ;; Prefill structures are implementation objects; the content address
           ;; is the canonical replay-visible representation.
           :prefill-hash (prefill-state-hash prefill))))
