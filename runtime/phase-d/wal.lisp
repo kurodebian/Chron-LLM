@@ -10,6 +10,9 @@
            :recover-from-wal
            :open-wal-file
            :close-wal-file
+           :wal-recovery-error
+           :wal-recovery-error-reason
+           :wal-recovery-error-tx-id
            :*default-wal-path*))
 
 (in-package :chron.kernel.wal)
@@ -19,7 +22,7 @@
 ;; ============================================================================
 
 (defconstant +wal-magic+ #x43485741 "Magic bytes: 'CHWA'")
-(defconstant +wal-version+ #x0201  "Format Version 2.1")
+(defconstant +wal-version+ #x0202  "Format Version 2.2 (2.1 は CRC32C ではなく XOR を格納していたため非互換)")
 
 (defconstant +rec-prepare+           #x01)
 (defconstant +rec-commit+            #x02)
@@ -65,11 +68,29 @@
     (dotimes (i 8 val)
       (setf val (logior val (ash (aref buf (+ offset i)) (* i 8)))))))
 
+(defparameter *crc32c-table*
+  (let ((table (make-array 256 :element-type '(unsigned-byte 32))))
+    (dotimes (n 256 table)
+      (let ((c n))
+        (dotimes (k 8)
+          (setf c (if (logbitp 0 c) (logxor #x82F63B78 (ash c -1)) (ash c -1))))
+        (setf (aref table n) c))))
+  "CRC32C (Castagnoli) の反転多項式テーブル")
+
 (defun compute-crc32c (vector len)
   "指定長までのバイト列から CRC32C チェックサムを計算"
   (let ((crc #xFFFFFFFF))
     (dotimes (i len (logxor crc #xFFFFFFFF))
-      (setf crc (logxor crc (aref vector i))))))
+      (setf crc (logxor (aref *crc32c-table* (logand #xFF (logxor crc (aref vector i))))
+                        (ash crc -8))))))
+
+(define-condition wal-recovery-error (error)
+  ((reason :initarg :reason :reader wal-recovery-error-reason)
+   (tx-id :initarg :tx-id :initform nil :reader wal-recovery-error-tx-id))
+  (:documentation "確定済み履歴を安全に復元できない。原因は reason で区別する。")
+  (:report (lambda (c stream)
+             (format stream "WAL recovery stopped: ~A (tx ~A)"
+                     (wal-recovery-error-reason c) (wal-recovery-error-tx-id c)))))
 
 ;; ============================================================================
 ;; 3. パッキング & POSIX アペンド
@@ -111,7 +132,8 @@
 (defun append-and-sync (fd record-bytes)
   "POSIX 低レベル write と fdatasync によるアトミック追記"
   (handler-case
-      (let ((written (sb-posix:write fd (sb-sys:vector-sap record-bytes) (length record-bytes))))
+      (let ((written (sb-sys:with-pinned-objects (record-bytes)
+                       (sb-posix:write fd (sb-sys:vector-sap record-bytes) (length record-bytes)))))
         (if (= written (length record-bytes))
             (progn
               (sb-posix:fdatasync fd)
@@ -133,16 +155,29 @@
 (defun close-wal-file (fd)
   (sb-posix:close fd))
 
+(defun payload-to-string (sexp)
+  "呼び出し側の *package* や印字設定に依存しない表現を返す"
+  (with-standard-io-syntax
+    (let ((*print-readably* nil))
+      (prin1-to-string sexp))))
+
 (defun write-prepare-record (fd tx-id tentative-clock target-hash sexp-payload)
-  (let ((utf8-bytes (sb-ext:string-to-octets (prin1-to-string sexp-payload) :external-format :utf-8)))
-    (if (> (length utf8-bytes) *max-payload-bytes*)
-        (values nil :payload-too-large)
+  (let* ((text (payload-to-string sexp-payload))
+         (utf8-bytes (sb-ext:string-to-octets text :external-format :utf-8)))
+    (cond
+      ((> (length utf8-bytes) *max-payload-bytes*)
+       (values nil :payload-too-large))
+      ;; 復旧時に読み戻せない内容は、書き込む前に拒否する
+      ((multiple-value-bind (sexp ok) (safe-read-sexp-from-utf8 utf8-bytes)
+         (not (and ok (string= text (payload-to-string sexp)))))
+       (values nil :unreadable-payload))
+      (t
         (let ((rec (pack-record :type +rec-prepare+
                                 :tx-id tx-id
                                 :tentative-clock tentative-clock
                                 :target-hash-128 target-hash
                                 :payload-bytes utf8-bytes)))
-          (append-and-sync fd rec)))))
+          (append-and-sync fd rec))))))
 
 (defun write-commit-record (fd tx-id tentative-clock)
   (let ((rec (pack-record :type +rec-commit+
@@ -167,15 +202,17 @@
 (defstruct wal-scan-result
   (tx-table     (make-hash-table) :type hash-table)
   (tx-payloads  (make-hash-table) :type hash-table)
+  (commit-order '()               :type list) ; COMMIT レコードの出現順の tx-id
   (max-tx-id    0                 :type integer)
   (valid-offset 0                 :type integer))
 
 (defun safe-read-sexp-from-utf8 (octets)
-  "環境変数 *read-eval* を nil に束縛し、不審な Lisp コード実行を防止"
-  (let ((*read-eval* nil))
-    (handler-case
-        (read-from-string (sb-ext:octets-to-string octets :external-format :utf-8))
-      (error () nil))))
+  "*read-eval* を nil に束縛して読む。第2値は読み取りに成功したかどうか。"
+  (handler-case
+      (with-standard-io-syntax
+        (let ((*read-eval* nil))
+          (values (read-from-string (sb-ext:octets-to-string octets :external-format :utf-8)) t)))
+    (error () (values nil nil))))
 
 (defun scan-wal-file (filepath)
   (let ((result (make-wal-scan-result)))
@@ -190,9 +227,10 @@
               (read-sequence header-buf stream)
 
               ;; 2. Magic & Version Match
-              (unless (and (= (read-u32-le header-buf 0) +wal-magic+)
-                           (= (read-u16-le header-buf 4) +wal-version+))
-                (return))
+              (unless (= (read-u32-le header-buf 0) +wal-magic+) (return))
+              ;; 別の版は破損ではない。退避・切り詰めの対象にせず停止する。
+              (unless (= (read-u16-le header-buf 4) +wal-version+)
+                (error 'wal-recovery-error :reason :unsupported-version))
 
               (let* ((type (aref header-buf 6))
                      (tx-id (read-u64-le header-buf 8))
@@ -231,9 +269,12 @@
                     (#.+rec-prepare+
                      (setf (gethash tx-id (wal-scan-result-tx-table result)) :prepared)
                      (let ((payload-octets (subseq full-rec-buf +header-size+ (+ +header-size+ payload-len))))
-                       (setf (gethash tx-id (wal-scan-result-tx-payloads result))
-                             (safe-read-sexp-from-utf8 payload-octets))))
+                       (multiple-value-bind (sexp ok) (safe-read-sexp-from-utf8 payload-octets)
+                         (when ok
+                           (setf (gethash tx-id (wal-scan-result-tx-payloads result)) sexp)))))
                     (#.+rec-commit+
+                     (unless (eq (gethash tx-id (wal-scan-result-tx-table result)) :committed)
+                       (push tx-id (wal-scan-result-commit-order result)))
                      (setf (gethash tx-id (wal-scan-result-tx-table result)) :committed))
                     (#.+rec-abort+
                      (setf (gethash tx-id (wal-scan-result-tx-table result)) :aborted))
@@ -242,6 +283,8 @@
 
                   (setf offset (+ offset total-rec-len))
                   (setf (wal-scan-result-valid-offset result) offset))))))))
+    (setf (wal-scan-result-commit-order result)
+          (nreverse (wal-scan-result-commit-order result)))
     result))
 
 (defun recover-from-wal (filepath canonical-apply-fn)
@@ -260,6 +303,13 @@
          (payloads (wal-scan-result-tx-payloads scan-res))
          (quarantine-path (format nil "~A.quarantine" filepath))
          (tail-octets nil))
+
+    ;; 0. 確定済みの内容をすべて適用できることを、WAL に触れる前に確かめる
+    (dolist (tx-id (wal-scan-result-commit-order scan-res))
+      (unless (eq (gethash tx-id tx-table) :committed)
+        (error 'wal-recovery-error :reason :conflicting-resolution :tx-id tx-id))
+      (unless (nth-value 1 (gethash tx-id payloads))
+        (error 'wal-recovery-error :reason :missing-committed-payload :tx-id tx-id)))
 
     ;; 1. 部分末尾の Quarantine 退避 (退避であって切り捨てではない)
     (when (probe-file filepath)
@@ -287,10 +337,9 @@
                                    (logior sb-posix:s-irusr
                                            sb-posix:s-iwusr))))
             (unwind-protect
-                (progn
-                  (sb-posix:write qfd (sb-sys:vector-sap tail-octets)
-                                  (length tail-octets))
-                  (sb-posix:fdatasync qfd))
+                ;; 退避が完全に終わるまで、WAL 本体は切り詰めない
+                (unless (append-and-sync qfd tail-octets)
+                  (error 'wal-recovery-error :reason :quarantine-failed))
               (sb-posix:close qfd)))
           ;; WAL 本体を有効末尾へ正規化 (bytes は quarantine に退避済み)。
           (sb-posix:truncate filepath valid-off))))
@@ -299,22 +348,12 @@
     (let ((fd (open-wal-file filepath)))
       (unwind-protect
            (progn
-             ;; 3. 3-Way Recovery 実行
-             (maphash
-              (lambda (tx-id state)
-                (ecase state
-                  (:prepared
-                   ;; IN_DOUBT 保全 (ADR-001/002): ABORT を書かない・適用しない・
-                   ;; 解決しない。tx-table に :prepared として残存し、呼び出し側が
-                   ;; 解決フレームまで isolation を維持する (never canonical)。
-                   nil)
-                  (:aborted nil)
-                  (:committed
-                   ;; ROLLFORWARD: State Machine に適用
-                   (let ((sexp (gethash tx-id payloads)))
-                     (when (and sexp canonical-apply-fn)
-                       (funcall canonical-apply-fn sexp))))))
-              tx-table)
+             ;; 3. ROLLFORWARD: COMMIT レコードの順に State Machine へ適用する。
+             ;; :prepared は IN_DOUBT として保全する (ADR-001/002): ABORT を書かない・
+             ;; 適用しない・解決しない。:aborted も適用しない。
+             (when canonical-apply-fn
+               (dolist (tx-id (wal-scan-result-commit-order scan-res))
+                 (funcall canonical-apply-fn (gethash tx-id payloads))))
 
              ;; 4. Recovery Complete 発行
              (let ((rec (pack-record :type +rec-recovery-complete+
@@ -322,7 +361,8 @@
                                      :tentative-clock 0
                                      :target-hash-128 0
                                      :payload-bytes #())))
-               (append-and-sync fd rec)))
+               (unless (append-and-sync fd rec)
+                 (error 'wal-recovery-error :reason :recovery-complete-write-failed))))
         (close-wal-file fd)))
 
     ;; 返り値: next-tx-id, valid-offset, 退避バイト数, quarantine パス
