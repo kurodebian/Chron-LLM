@@ -208,7 +208,7 @@
          (new-causal-id (or new-causal-id
                             (1+ (loop for event in (canonical-history canonical)
                                       maximize (or (getf (event-metadata event) :causal-id) 0)))))
-         (candidate (make-candidate (next-event-id canonical) :system :branch :branch "worldline branch"
+         (candidate (make-candidate (- (next-event-id canonical)) :system :branch :branch "worldline branch"
                                     nil (list :causal-id new-causal-id))))
     (setf (kernel-state-working state) candidate)
     (kernel-transition (policy-router (validate candidate canonical) (canonical-config canonical)) state)))
