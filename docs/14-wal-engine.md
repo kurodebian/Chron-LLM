@@ -58,7 +58,7 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 ファイル読み込み（またはリカバリ）時は、段階的検証により不完全な書き込み（Torn Writes / Partial Writes）を検出し、検出時点で即座にスキャンをストップ（Fail-Stop）する。
 
 1. **Header Boundary Check**: 残りバイト数が 48 バイト未満の場合は即座に終了。
-2. **Magic & Version Match**: `Magic == 0x43485741` かつ `Version == 0x0202` であることを検証。Magic が一致し Version だけが異なる場合は、破損とみなさず、WAL を変更せずにエラーで停止する。
+2. **Magic & Version Match**: `Magic == 0x43485741` かつ `Version == 0x0202` であることを検証。Magic が一致し Version だけが異なる場合は、破損とみなさず、WAL を変更せずにエラーで停止する (ADR-010 として提案中。批准までは暫定)。
 3. **Payload Bounds Check**: `Payload Length` が最大許容長 (`*max-payload-bytes*`, デフォルト 64KB) を超えていないか検証。
 4. **Record Length Availability**: ファイルの残りバイト数が `48 + Payload Length + 4 + Padding` 以上存在するか検証。
 5. **CRC32C Checksum Validation** (Castagnoli 多項式): ヘッダー + ペイロード部分に対する CRC32C 計算値が、レコード末尾の 4 バイト CRC32C 値と一致するか検証。
@@ -69,7 +69,7 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 
 本章は ADR-001、ADR-002、ADR-003 (2026-11-11 批准) に従う。
 
-1. **Pre-check**: COMMITTED のトランザクションすべてについて、ペイロードを読み取れることを確認する。読み取れないものがあれば、WAL を変更せず、何も適用せずにエラーで停止する。次の場合も同様に停止する。
+1. **Pre-check**: COMMITTED のトランザクションすべてについて、ペイロードを読み取れることを確認する。読み取れないものがあれば、WAL を変更せず、何も適用せずにエラーで停止する (ADR-010 として提案中。批准までは暫定)。次の場合も同様に停止する。
    - 同じ Tx-ID に、内容の異なる PREPARE がある。
    - COMMIT または ABORT で解決済みの Tx-ID に、PREPARE または矛盾する解決レコードがある (ADR-009 として提案中。批准までは暫定)。
    - 壊れたデータの後ろに正常なレコードがある。書きかけの末尾ではなく、途中の破損とみなす (ADR-010 として提案中。批准までは暫定)。
