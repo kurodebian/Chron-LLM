@@ -1,11 +1,12 @@
 # Chron-LLM R2.0-C Observability Runtime Constitution Specification
 
 **Document ID:** CHRON-R2.0-C-OBSERVABILITY-CONSTITUTION  
-**Constitution Revision:** 1.0  
-**Status:** DRAFT (Freeze Candidate)  
+**Constitution Revision:** 1.1  
+**Status:** Revision 1.1 — Freeze Candidate  
 **Classification:** Constitution-Level Specification  
 **Layer:** R2.0-C Observability Runtime  
 **Depends on:**
+- Agent Causality Constitution v1.1 (docs/00-constitution.md)
 - Chron-LLM R2.0-A Graph Runtime Core Constitution
 - Chron-LLM R2.0-B World Runtime Constitution
 
@@ -33,13 +34,14 @@ The Observability Runtime SHALL satisfy the following principles:
 
 The Observability Runtime MAY observe:
 
-- constitutionally observable Kernel state
 - Canonical Graph
 - Memory Store
 - World
 - Registry
 
 The Observability Runtime SHALL NOT modify any of them.
+
+Constitutionally observable Kernel state consists of the Canonical Graph, the Memory Store, Worlds (including their metadata), and the Registry. It does not include DeferredQueue or any other Working state.
 
 # 4. Non-Goals
 
@@ -91,6 +93,8 @@ Observation MUST NOT depend on:
 # 7. Observation Accuracy Contract
 
 Observation is not Kernel state.
+
+Observation is non-authoritative. It is distinct from Derived as defined in the Agent Causality Constitution.
 
 Observation is a deterministic snapshot of the constitutionally observable Kernel state.
 
@@ -350,6 +354,8 @@ Observation semantics MUST remain identical regardless of presentation layer.
 
 Observation Objects MUST remain immutable after creation.
 
+No public operation changes an Observation, and later changes to the observed state do not affect it. The internal representation is not part of the public interface.
+
 # 23. Conformance Requirements
 
 An implementation conforms to this Constitution iff:
@@ -394,7 +400,7 @@ Future revisions MUST NOT violate:
 
 Constitution Revision:
 ```
-1.0
+1.1
 ```
 Freeze Target Status:
 ```

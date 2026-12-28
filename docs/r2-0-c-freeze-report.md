@@ -117,3 +117,9 @@ This document records the successful constitutional freeze of Chron-LLM R2.0-C O
 - Status: FROZEN
 - This implementation is accepted as the constitutional reference implementation.
 - Future compatible revisions SHALL preserve all protected interfaces and constitutional guarantees.
+
+## Post-Freeze Note
+- This report applies only to Revision 1.0, whose frozen text is the one in commit 9bad577.
+- Later changes to the Constitution text belong to Revision 1.1, which is not frozen.
+- Revision 1.1 requires verification of D1–D7.
+- The implementation file is observability/world-snapshot.lisp (listed above as observability/observation.lisp).

@@ -113,8 +113,22 @@
                           (funcall #'chron-r2-0-c::world-observation-equal observation-b observation-a)))
                  "observation objects compare by content") t)))
 
+(defun d7-observation-immutability ()
+  (multiple-value-bind (graph store registry) (%c-fixture)
+    (declare (ignore registry))
+    (let* ((label (copy-seq "stable"))
+           (world (make-world "world" graph store "root" "head"
+                              (list :include-evaluations nil) (list :label label)))
+           (observation (describe-world world)))
+      (setf (char label 0) #\X)
+      (%c-assert (equal (world-observation-metadata observation) '(:label "stable"))
+                 "later changes to the source must not affect an observation")
+      (setf (second (world-observation-metadata observation)) "changed")
+      (%c-assert (equal (world-observation-metadata observation) '(:label "stable"))
+                 "changing an accessor result must not affect an observation") t)))
+
 (defun run-r2-0-c-tests ()
   (dolist (test '(d1-world-non-mutation d2-registry-non-mutation d3-deterministic-observation
                   d4-accurate-ancestry d5-deterministic-difference d6-representation-independence
-                  d7-value-object-equality) t)
+                  d7-value-object-equality d7-observation-immutability) t)
     (%c-assert (funcall test) test)))
