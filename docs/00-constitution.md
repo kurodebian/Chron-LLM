@@ -1,4 +1,4 @@
-# Agent Causality Constitution v1.0
+# Agent Causality Constitution v1.1
 (Baseline Constitution)
 
 ---
@@ -83,23 +83,49 @@ Evidence consists of committed Events.
 
 Evidence is causally ordered.
 
+Evidence orders Events in the order in which Commit records them.
+
+An Event SHALL be ordered after every Event it causally references.
+
 ---
 
 ## 4. Candidate
 
 A Candidate is a non-authoritative proposal.
 
-Its representation is implementation-defined.
+Its origin and representation are implementation-defined.
 
 ---
 
 ## 5. Commit
 
+Commit is an operation.
+
+The component that executes Commit is implementation-defined.
+
 Only Commit may mutate any authoritative component of Canonical.
 
-Commit incorporates Evidence into Canonical.
+Each Candidate is accepted, rejected, or deferred before it can affect Canonical.
 
-Commit establishes the next authoritative Canonical state.
+The decision mechanism is implementation-defined.
+
+Commit processes only accepted Candidates.
+
+When Commit processes an accepted Candidate, it records one or more committed Events in Evidence.
+
+Evidence is the record of Events written by Commit.
+
+A committed Event is an Event in that record.
+
+Evidence is a component of Canonical.
+
+When Commit processes an accepted Candidate, it establishes the next authoritative Canonical state.
+
+Recording these Events and establishing that state are a single Commit operation.
+
+Rejected and Deferred Candidates preserve Canonical.
+
+The subsequent handling of Rejected and Deferred Candidates is implementation-defined.
 
 Commit preserves all constitutional invariants.
 
@@ -118,13 +144,15 @@ Derive is:
 
 The derivation mechanism is implementation-defined.
 
+The timing of derivation is implementation-defined.
+
 ---
 
 ## 7. Authoritative Causality
 
 Authoritative state evolves only through Commit.
 
-No operation other than Commit may directly mutate Canonical.
+No operation other than Commit may mutate Canonical.
 
 The ordering of non-authoritative processing is implementation-defined.
 
@@ -140,8 +168,8 @@ The ordering of non-authoritative processing is implementation-defined.
 * Working is not Canonical.
 * Derived is not Canonical.
 * External is not Canonical.
-* Rejected proposals preserve Canonical.
-* Deferred proposals preserve Canonical.
+* Rejected Candidates preserve Canonical.
+* Deferred Candidates preserve Canonical.
 
 ---
 
