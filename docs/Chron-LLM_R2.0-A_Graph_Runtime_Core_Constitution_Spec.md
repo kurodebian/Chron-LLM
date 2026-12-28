@@ -4,6 +4,7 @@
 **Constitution Revision:** 1.0  
 **Status:** FROZEN CANDIDATE  
 **Classification:** Constitution-Level Specification  
+**Depends on:** Agent Causality Constitution v1.1 (docs/00-constitution.md)  
 **Layer:** R2.0-A Graph Runtime Core  
 **Target:** CodeX Implementation & Deterministic Verification Suite  
 

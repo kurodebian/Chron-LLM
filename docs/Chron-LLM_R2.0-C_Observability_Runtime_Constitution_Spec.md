@@ -342,6 +342,8 @@ Observation Objects MUST be identical.
 
 World ancestry observations MUST exactly match Runtime state.
 
+The ancestry path is a single runtime edge, given as the pair (world-id . parent-world-id). It does not list further ancestors.
+
 ## D5 — Deterministic Observation Difference
 
 Observation Difference MUST produce deterministic results.
