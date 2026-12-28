@@ -135,3 +135,7 @@ MemoryRef architecture:
 - distributed DeferredQueue
 - parallel replay
 - streaming Candidate generation
+
+## World lifecycle transitions
+
+R2.0-B requires lifecycle transitions to be executed through Commit, but the Domain Model defines no intent for them. Decide whether to add an intent or to extend `branch`.
