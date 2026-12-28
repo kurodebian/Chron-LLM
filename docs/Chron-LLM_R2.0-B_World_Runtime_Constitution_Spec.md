@@ -357,9 +357,9 @@ ARCHIVED Worlds:
 
 Reactivation requires creation of a new World.
 
-Lifecycle transitions are executed through Commit.
+World creation and archiving are executed through Commit. ACTIVE and INACTIVE only reflect the active World of the Registry and are non-authoritative.
 
-World identity, ancestry, root-node, head-node, projection-policy, and lifecycle state are components of Canonical. Only Commit may change them.
+World identity, ancestry, root-node, head-node, projection-policy, and archived status are components of Canonical. Only Commit may change them.
 
 The Memory Store holds CanonicalMemory and is a component of Canonical.
 
