@@ -69,7 +69,7 @@ Derived.MemoryView
 Prompt
 ```
 
-No mutation occurs.
+CanonicalMemory and MemoryRef are not changed. Commit still records the accepted memory-read as an Event in History.
 
 ## memory-write
 

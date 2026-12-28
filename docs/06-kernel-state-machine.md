@@ -141,6 +141,8 @@ Canonical.CanonicalMemory++
 Canonical.MemoryRef++
 ```
 
+Every accepted Candidate is recorded in History regardless of its intent. Only memory-write changes CanonicalMemory and MemoryRef.
+
 Lamport Clock advances.
 
 DeferredQueue remains unchanged.

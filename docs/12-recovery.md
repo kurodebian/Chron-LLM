@@ -11,7 +11,9 @@ Define deterministic recovery from abnormal runtime interruption.
 
 Recovery reconstructs non-authoritative runtime state.
 
-Recovery SHALL NOT mutate Canonical.
+The recovery procedure SHALL NOT mutate Canonical.
+
+When a Candidate with intent `recover` is accepted, Commit records it as an Event in History. This recording is not part of the recovery procedure.
 
 Only Commit may mutate Canonical.
 
