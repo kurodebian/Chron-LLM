@@ -113,16 +113,16 @@ Execution semantics belong to the Runtime.
 
 ## commit-request
 
-The Candidate is materialized into one or more Events.
+Commit materializes an accepted Candidate into one or more Events.
 
 ```
-Working.Candidate
+Working.Candidate (accepted)
         │
         ▼
-Event Mapping
+Commit: Event Mapping
         │
         ▼
-Commit(Event)
+Commit: Event persistence
 ```
 
 Mutation
@@ -134,9 +134,9 @@ if Event.intent ∈ {
 
     memory-write
 
-    recover
-
 }
+
+Canonical.CanonicalMemory++
 
 Canonical.MemoryRef++
 ```
@@ -265,6 +265,10 @@ Working preserved
 
 Kernel emits a deterministic FaultEvent.
 
+An aborted Candidate is a Rejected Candidate in the sense of the Constitution.
+
+FaultEvent is a diagnostic record. It is not a committed Event and is not part of Evidence.
+
 RuntimeCommand
 
 ```
@@ -280,7 +284,7 @@ Candidates are revalidated only after Canonical advances.
 Wakeup condition
 
 ```
-Commit(Event)
+Commit
 
 ↓
 
@@ -309,7 +313,7 @@ Canonical advancement consists of
 
 1. Event persistence
 2. History update
-3. MemoryRef update (when applicable)
+3. CanonicalMemory and MemoryRef update (when applicable)
 4. Lamport Clock increment
 
 Canonical advancement is the sole trigger for DeferredQueue wakeup.

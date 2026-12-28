@@ -35,7 +35,7 @@ Retries occur only within the tool execution stream.
 
 Dialogue execution remains unaffected.
 
-Retry processing SHALL NOT mutate Canonical directly.
+Retry processing SHALL NOT mutate Canonical.
 
 # Invariants
 
