@@ -29,7 +29,7 @@ def check(reply):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("documents", nargs="+", type=Path)
-    p.add_argument("--constitution", type=Path, default=Path("docs/00-constitution-v1.1-draft.md"))
+    p.add_argument("--constitution", type=Path, default=Path("docs/00-constitution.md"))
     p.add_argument("--url", default="http://10.0.0.2:8081/v1")
     p.add_argument("--model", default="qwen4-35b-a3b-ud-iq4_xs")
     p.add_argument("--max-tokens", type=int, default=8192)

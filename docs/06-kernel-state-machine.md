@@ -30,10 +30,12 @@ The Kernel performs
 
 - no validation
 - no policy interpretation
-- no external I/O
+- no external I/O, except writing WAL records as part of Commit
 - no Backend invocation
 
-Given identical inputs, the Kernel SHALL produce identical outputs.
+Given identical inputs and identical WAL write results, the Kernel SHALL produce identical outputs.
+
+If a WAL write fails, Commit does not succeed and Canonical is unchanged.
 
 ## Runtime Separation
 
@@ -62,6 +64,8 @@ KernelState contains
 - Canonical
 - DeferredQueue
 - Working
+
+DeferredQueue is non-authoritative Kernel state. It is not part of Canonical and need not survive a crash.
 
 # 4. Kernel Function
 

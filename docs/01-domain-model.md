@@ -197,6 +197,8 @@ Working {
 
 Working contains temporary information used during non-authoritative processing.
 
+The Runtime owns Working. The Kernel updates it during state transitions, and the recovery procedure reconstructs it.
+
 # Derived
 
 Derived is a non-authoritative representation derived from Canonical.
