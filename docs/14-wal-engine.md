@@ -69,7 +69,10 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 
 本章は ADR-001、ADR-002、ADR-003 (2026-11-11 批准) に従う。
 
-1. **Pre-check**: COMMITTED のトランザクションすべてについて、ペイロードを読み取れることを確認する。読み取れないものがあれば、WAL を変更せず、何も適用せずにエラーで停止する。
+1. **Pre-check**: COMMITTED のトランザクションすべてについて、ペイロードを読み取れることを確認する。読み取れないものがあれば、WAL を変更せず、何も適用せずにエラーで停止する。次の場合も同様に停止する。
+   - 同じ Tx-ID に、内容の異なる PREPARE がある。
+   - COMMIT または ABORT で解決済みの Tx-ID に、PREPARE または矛盾する解決レコードがある (ADR に定めがないため、本仕様で定める)。
+   - 壊れたデータの後ろに正常なレコードがある。書きかけの末尾ではなく、途中の破損とみなす (同上)。
 2. **Tail Quarantine**: 最後の正常な完全レコード位置 (`valid-offset`) より後ろのデータは、`<WALファイル名>.quarantine` に追記・同期して保全する。保全が完了した場合に限り、WAL 本体を `valid-offset` に正規化する。
 3. **Transaction State Classification**:
    - **PREPARED のみ** (COMMIT も ABORT も無し) $\rightarrow$ **IN_DOUBT**。未確定のまま保全し、`ABORT` を追記せず、Canonical にも適用しない。明示的な COMMIT または ABORT によってのみ解決する。
@@ -89,6 +92,6 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 ## WALとEvidenceの関係
 
 WAL は Evidence の永続化に使う記録媒体である。
-COMMIT レコードの永続化をもって Commit の確定点とする。この時点で、Event の記録と次の Canonical 状態の確立が同時に成立する。
+COMMIT レコードの永続化をもって Commit の確定点とする。これは ADR-003 が定める局所的な確定点である。Event の記録と次の Canonical 状態の確立は、一つの Commit 操作として扱う。WAL と Canonical の一致は、両者を照合して確認できた場合にだけ主張できる。
 Evidence に含まれるのは COMMIT された内容のみであり、その他のレコードは管理用である。
 リカバリは確定済みの状態を復元するだけで、新しい Commit を行わない。ROLLFORWARD は、確定済みの状態をメモリ上に反映する処理である。

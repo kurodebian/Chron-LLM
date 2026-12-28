@@ -178,6 +178,60 @@
     (assert (equal (gethash 2 (wal-scan-result-tx-payloads (scan-wal-file p))) '(:node "日本語"))))
   t)
 
+;; --- one tx-id has one payload and one resolution (same rule as bridge I3) ---
+(defun test-conflicting-records ()
+  (flet ((refused-p (reason writer)
+           (reset-dir)
+           (let* ((p (wal-path "conflict.wal")) (fd (open-wal-file p)))
+             (write-prepare-record fd 1 10 0 '(:node "A"))
+             (funcall writer fd)
+             (close-wal-file fd)
+             (%recovery-refused-p p reason))))
+    (assert (refused-p :txid-payload-conflict
+                       (lambda (fd) (write-prepare-record fd 1 11 0 '(:node "B")) (write-commit-record fd 1 12))))
+    (assert (refused-p :conflicting-resolution
+                       (lambda (fd) (write-abort-record fd 1) (write-commit-record fd 1 12))))
+    (assert (refused-p :conflicting-resolution
+                       (lambda (fd) (write-commit-record fd 1 12) (write-abort-record fd 1)))))
+  t)
+
+;; --- identical repeated records have exactly one effect (bridge I4) ---
+(defun test-repeated-commit ()
+  (reset-dir)
+  (let* ((p (wal-path "repeat.wal")) (fd (open-wal-file p)) (applied 0))
+    (write-prepare-record fd 1 10 0 '(:node "A"))
+    (write-prepare-record fd 1 10 0 '(:node "A"))
+    (write-commit-record fd 1 11)
+    (write-commit-record fd 1 12)
+    (close-wal-file fd)
+    (recover-from-wal p (lambda (sexp) (declare (ignore sexp)) (incf applied)))
+    (assert (= applied 1)))
+  t)
+
+;; --- damage before a valid record is corruption, not a torn tail ---
+(defun test-mid-log-corruption ()
+  ;; a flipped payload byte in the first record
+  (reset-dir)
+  (let* ((p (wal-path "mid.wal")) (fd (open-wal-file p)))
+    (write-prepare-record fd 1 10 0 '(:node "A"))
+    (write-prepare-record fd 2 11 0 '(:node "B"))
+    (write-commit-record fd 2 12)
+    (close-wal-file fd)
+    (with-open-file (s p :element-type '(unsigned-byte 8) :direction :io :if-exists :overwrite)
+      (file-position s 50)
+      (write-byte 0 s))
+    (assert (%recovery-refused-p p :mid-log-corruption))
+    (assert (not (probe-file (wal-path "mid.wal.quarantine")))))
+  ;; a partial write followed by later, misaligned records
+  (reset-dir)
+  (let* ((p (wal-path "partial.wal")) (fd (open-wal-file p)))
+    (append-and-sync fd (coerce '(1 2 3) '(simple-array (unsigned-byte 8) (*))))
+    (write-prepare-record fd 1 10 0 '(:node "A"))
+    (write-commit-record fd 1 11)
+    (close-wal-file fd)
+    (assert (%recovery-refused-p p :mid-log-corruption)))
+  t)
+
 (defun wal-recovery-self-test ()
   (test-in-doubt-retention)
   (test-tail-quarantine)
@@ -188,4 +242,7 @@
   (test-missing-committed-payload)
   (test-unsupported-version)
   (test-unreadable-payload)
+  (test-conflicting-records)
+  (test-repeated-commit)
+  (test-mid-log-corruption)
   t)

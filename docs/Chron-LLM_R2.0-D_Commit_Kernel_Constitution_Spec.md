@@ -339,7 +339,7 @@ WORLD_COMMITTED
 
 Internal states MUST NOT expose partial Canonical visibility.
 
-WAL_COMMITTED is the commit point. GRAPH_COMMITTED and WORLD_COMMITTED apply the already committed result.
+WAL_COMMITTED is the commit point in local scope (ADR-003). GRAPH_COMMITTED and WORLD_COMMITTED apply the already committed result.
 
 All integrity checks, including head-node reachability, MUST complete before WAL_COMMITTED.
 

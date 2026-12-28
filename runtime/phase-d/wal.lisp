@@ -202,6 +202,7 @@
 (defstruct wal-scan-result
   (tx-table     (make-hash-table) :type hash-table)
   (tx-payloads  (make-hash-table) :type hash-table)
+  (tx-octets    (make-hash-table) :type hash-table) ; 同一 tx-id の内容照合用
   (commit-order '()               :type list) ; COMMIT レコードの出現順の tx-id
   (max-tx-id    0                 :type integer)
   (valid-offset 0                 :type integer))
@@ -213,6 +214,41 @@
         (let ((*read-eval* nil))
           (values (read-from-string (sb-ext:octets-to-string octets :external-format :utf-8)) t)))
     (error () (values nil nil))))
+
+(defun valid-record-at-p (buf start)
+  "BUF の START から、検証を通る完全なレコードが始まるか"
+  (let ((avail (- (length buf) start)))
+    (and (>= avail (+ +header-size+ 4))
+         (= (read-u32-le buf start) +wal-magic+)
+         (= (read-u16-le buf (+ start 4)) +wal-version+)
+         (let* ((payload-len (read-u32-le buf (+ start 40)))
+                (crc-offset (+ +header-size+ payload-len)))
+           (and (<= payload-len *max-payload-bytes*)
+                (>= avail (+ crc-offset 4))
+                (= (read-u32-le buf (+ start crc-offset))
+                   (compute-crc32c (subseq buf start (+ start crc-offset)) crc-offset)))))))
+
+(defun check-no-record-after (filepath valid-offset)
+  "書きかけの末尾なら後ろに正常なレコードはない。あれば途中の破損なので停止する。
+部分書き込み後の追記では 8 バイト境界もずれるため、全位置を調べる。"
+  (when (probe-file filepath)
+    (with-open-file (s filepath :element-type '(unsigned-byte 8))
+      (let ((buf (make-array (- (file-length s) valid-offset) :element-type '(unsigned-byte 8))))
+        (file-position s valid-offset)
+        (read-sequence buf s)
+        (when (loop for i from 1 below (length buf) thereis (valid-record-at-p buf i))
+          (error 'wal-recovery-error :reason :mid-log-corruption))))))
+
+(defun check-transition (result tx-id type octets)
+  "同じ tx-id に、異なる内容や、解決後の矛盾するレコードがあれば停止する"
+  (let ((state (gethash tx-id (wal-scan-result-tx-table result)))
+        (known (gethash tx-id (wal-scan-result-tx-octets result))))
+    (when (and (= type +rec-prepare+) known (not (equalp known octets)))
+      (error 'wal-recovery-error :reason :txid-payload-conflict :tx-id tx-id))
+    (when (or (and (= type +rec-prepare+) (member state '(:committed :aborted)))
+              (and (= type +rec-commit+) (eq state :aborted))
+              (and (= type +rec-abort+) (eq state :committed)))
+      (error 'wal-recovery-error :reason :conflicting-resolution :tx-id tx-id))))
 
 (defun scan-wal-file (filepath)
   (let ((result (make-wal-scan-result)))
@@ -265,8 +301,11 @@
                   (setf (wal-scan-result-max-tx-id result)
                         (max (wal-scan-result-max-tx-id result) tx-id))
 
+                  (check-transition result tx-id type (subseq full-rec-buf +header-size+))
                   (ecase type
                     (#.+rec-prepare+
+                     (setf (gethash tx-id (wal-scan-result-tx-octets result))
+                           (subseq full-rec-buf +header-size+))
                      (setf (gethash tx-id (wal-scan-result-tx-table result)) :prepared)
                      (let ((payload-octets (subseq full-rec-buf +header-size+ (+ +header-size+ payload-len))))
                        (multiple-value-bind (sexp ok) (safe-read-sexp-from-utf8 payload-octets)
@@ -299,17 +338,16 @@
     採択された storage 規範 + 記録済み evidence が必要)。"
   (let* ((scan-res (scan-wal-file filepath))
          (valid-off (wal-scan-result-valid-offset scan-res))
-         (tx-table (wal-scan-result-tx-table scan-res))
          (payloads (wal-scan-result-tx-payloads scan-res))
          (quarantine-path (format nil "~A.quarantine" filepath))
          (tail-octets nil))
 
     ;; 0. 確定済みの内容をすべて適用できることを、WAL に触れる前に確かめる
     (dolist (tx-id (wal-scan-result-commit-order scan-res))
-      (unless (eq (gethash tx-id tx-table) :committed)
-        (error 'wal-recovery-error :reason :conflicting-resolution :tx-id tx-id))
       (unless (nth-value 1 (gethash tx-id payloads))
         (error 'wal-recovery-error :reason :missing-committed-payload :tx-id tx-id)))
+
+    (check-no-record-after filepath valid-off)
 
     ;; 1. 部分末尾の Quarantine 退避 (退避であって切り捨てではない)
     (when (probe-file filepath)
