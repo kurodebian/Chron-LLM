@@ -54,6 +54,8 @@ Resume execution
 
 The new causal-id SHALL be committed through Commit.
 
+The Runtime proposes the branch as a Candidate with intent `branch`. When it is accepted, Commit records it as an Event.
+
 Only Commit may mutate Canonical.
 
 # Invariants

@@ -255,7 +255,7 @@ Branching MAY
 - reconstruct Working
 - traverse causal Graph
 
-Branching SHALL NOT mutate Canonical.
+The branching procedure itself SHALL NOT mutate Canonical. An accepted branch is recorded by Commit.
 
 The new causal-id becomes authoritative only after Commit.
 

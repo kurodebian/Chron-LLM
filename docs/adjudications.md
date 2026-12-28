@@ -2,3 +2,4 @@
 - causal-id は識別子であり、因果順序の定義ではない。
 - WAL の COMMIT というレコード種別名は、操作の Commit とは別のもの。
 - Tool execution の causally isolated は実行の隔離を指し、Event の順序規則には反しない。
+- Kernel = Authority、Kernel owns truth は、Kernel が Commit を実行するという意味であれば違反ではない。

@@ -173,6 +173,8 @@ H(
 
 ## 5.2 causal-id
 
+causal-id identifies the causal position of an Event, not a worldline. In R2.0, a worldline is identified by world-id. This differs from R1 (docs/13-worldline-branching.md), where causal-id identifies a worldline.
+
 Meaning:
 
 ```

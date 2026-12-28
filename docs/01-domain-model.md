@@ -79,7 +79,8 @@ intent ∈ {
     memory-read,
     memory-write,
     recover,
-    summarize
+    summarize,
+    branch
 }
 ```
 

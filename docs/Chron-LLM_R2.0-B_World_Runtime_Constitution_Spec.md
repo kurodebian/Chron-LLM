@@ -10,7 +10,7 @@
 
 **Purpose:** Deterministic World Runtime Foundation
 
-**Depends on:** Chron-LLM_R2.0-A_Graph_Runtime_Core_Constitution_Spec.md (Constitution Revision 1.0)
+**Depends on:** Agent Causality Constitution v1.1 (docs/00-constitution.md), Chron-LLM_R2.0-A_Graph_Runtime_Core_Constitution_Spec.md (Constitution Revision 1.0)
 
 # 0. Purpose
 
@@ -221,6 +221,8 @@ Changing Projection Policy requires creating a new World.
 
 Metadata stores World-specific transient information.
 
+Metadata is non-authoritative Working state. It is not a Replay Input and MUST NOT affect Replay results.
+
 Requirements:
 
 Metadata:
@@ -247,6 +249,8 @@ No direct World-to-World mutation is permitted.
 fork-world creates a new execution view.
 
 It does not duplicate history.
+
+fork-world is executed through Commit, which records it as an Event in the Canonical Graph, including the new world.id.
 
 Requirements:
 
@@ -323,7 +327,9 @@ Registry MUST preserve:
 
 Registry MAY rebuild derived indexes.
 
-Persistent data represents truth.
+Persisted world.id and ancestry are the durable copy of Canonical data.
+
+The active World is non-authoritative operational state of the Registry.
 
 Derived indexes represent cache.
 
@@ -351,6 +357,12 @@ ARCHIVED Worlds:
 
 Reactivation requires creation of a new World.
 
+Lifecycle transitions are executed through Commit.
+
+World identity, ancestry, root-node, head-node, projection-policy, and lifecycle state are components of Canonical. Only Commit may change them.
+
+The Memory Store holds CanonicalMemory and is a component of Canonical.
+
 # 16. Replay Boundary Contract
 
 Replay Input is defined as:
@@ -371,7 +383,6 @@ World State :=
 world.id
 head-node
 projection-policy
-metadata
 ```
 
 Replay MUST NOT depend on:
