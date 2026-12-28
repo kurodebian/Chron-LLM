@@ -1,6 +1,6 @@
 # Chron-LLM WAL (Write-Ahead Logging) Engine Specification
 
-- **Version:** 2.0.0
+- **Version:** 2.2.0
 - **Status:** Draft / Implementation Phase
 - **Target Subsystem:** Phase-D Commit Kernel & Recovery Engine (`chron.kernel.wal`)
 
@@ -24,7 +24,7 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 | オフセット | サイズ | フィールド名 | 型 | 説明 |
 |---|---|---|---|---|
 | `0..3` | 4B | Magic | `uint32_le` | 固定識別子 `'CHWA'` (`0x43485741`) |
-| `4..5` | 2B | Version | `uint16_le` | フォーマットバージョン (`0x0201`) |
+| `4..5` | 2B | Version | `uint16_le` | フォーマットバージョン (`0x0202`) |
 | `6` | 1B | Record Type | `uint8` | レコード種別 (1: PREPARE, 2: COMMIT, 3: ABORT, 4: CHECKPOINT, 5: RECOVERY_COMPLETE) |
 | `7` | 1B | Flags | `uint8` | 予約領域 (現状 `0x00`) |
 | `8..15` | 8B | Tx-ID | `uint64_le` | トランザクション ID (64bit 整数) |
@@ -58,29 +58,33 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 ファイル読み込み（またはリカバリ）時は、段階的検証により不完全な書き込み（Torn Writes / Partial Writes）を検出し、検出時点で即座にスキャンをストップ（Fail-Stop）する。
 
 1. **Header Boundary Check**: 残りバイト数が 48 バイト未満の場合は即座に終了。
-2. **Magic & Version Match**: `Magic == 0x43485741` かつ `Version == 0x0201` であることを検証。
+2. **Magic & Version Match**: `Magic == 0x43485741` かつ `Version == 0x0202` であることを検証。Magic が一致し Version だけが異なる場合は、破損とみなさず、WAL を変更せずにエラーで停止する。
 3. **Payload Bounds Check**: `Payload Length` が最大許容長 (`*max-payload-bytes*`, デフォルト 64KB) を超えていないか検証。
 4. **Record Length Availability**: ファイルの残りバイト数が `48 + Payload Length + 4 + Padding` 以上存在するか検証。
-5. **CRC32C Checksum Validation**: ヘッダー + ペイロード部分に対する CRC32C 計算値が、レコード末尾の 4 バイト CRC32C 値と一致するか検証。
+5. **CRC32C Checksum Validation** (Castagnoli 多項式): ヘッダー + ペイロード部分に対する CRC32C 計算値が、レコード末尾の 4 バイト CRC32C 値と一致するか検証。
 
 ---
 
-## 5. 3-Way リカバリプロトコル (3-Way Recovery Protocol)
+## 5. リカバリプロトコル (Recovery Protocol)
 
-1. **File Truncation**: スキャンによって特定された最後の正常な完全レコード位置 (`valid-offset`) 以降の不完全データを POSIX `ftruncate` で直ちに物理切り捨て。
-2. **Transaction State Classification**:
-   - **PREPARED のみ** (COMMIT も ABORT も無し) $\rightarrow$ **ROLLBACK** (WAL に `ABORT` レコードを追記・同期)。
-   - **COMMITTED 存在** $\rightarrow$ **ROLLFORWARD** (S 式ペイロードを安全にリードし、State Machine に適用)。
+本章は ADR-001、ADR-002、ADR-003 (2026-11-11 批准) に従う。
+
+1. **Pre-check**: COMMITTED のトランザクションすべてについて、ペイロードを読み取れることを確認する。読み取れないものがあれば、WAL を変更せず、何も適用せずにエラーで停止する。
+2. **Tail Quarantine**: 最後の正常な完全レコード位置 (`valid-offset`) より後ろのデータは、`<WALファイル名>.quarantine` に追記・同期して保全する。保全が完了した場合に限り、WAL 本体を `valid-offset` に正規化する。
+3. **Transaction State Classification**:
+   - **PREPARED のみ** (COMMIT も ABORT も無し) $\rightarrow$ **IN_DOUBT**。未確定のまま保全し、`ABORT` を追記せず、Canonical にも適用しない。明示的な COMMIT または ABORT によってのみ解決する。
+   - **COMMITTED 存在** $\rightarrow$ **ROLLFORWARD** (COMMIT レコードの順に、State Machine に適用)。
    - **ABORTED 存在** $\rightarrow$ **IGNORE** (無視)。
-3. **Recovery Completion**: リカバリ完了後、WAL ファイルに `RECOVERY_COMPLETE` レコードを発行し `fdatasync` を強制。
+4. **Recovery Completion**: リカバリ完了後、WAL ファイルに `RECOVERY_COMPLETE` レコードを発行し `fdatasync` を強制。
 
 ---
 
 ## 6. セキュリティと堅牢性 (Security & Error Handling)
 
 - **Safe Read Policy**: S 式リード時、`*read-eval*` を `nil` に厳格束縛し、`read-from-string` による不審なコード実行攻撃を防ぐ。
-- **Return Values over Signaled Errors**: ファイル書き込み・アペンド処理において `error` コンディションの送出を回避し、`values` による二値ファクト返却（例: `(values nil :payload-too-large)`) に統一する。
-- **POSIX Flags**: 通常書込用 FD は `O_CREAT | O_WRONLY | O_APPEND` (Mode `#o644`) でオープンする。
+- **Return Values over Signaled Errors**: ファイル書き込み・アペンド処理において `error` コンディションの送出を回避し、`values` による二値ファクト返却（例: `(values nil :payload-too-large)`) に統一する。読み戻せないペイロードは、書き込む前に拒否する (`(values nil :unreadable-payload)`)。
+- **Recovery Errors**: リカバリを安全に続行できない場合は `wal-recovery-error` を送出する。
+- **POSIX Flags**: 通常書込用 FD は `O_CREAT | O_WRONLY | O_APPEND` (Mode `#o640`) でオープンする。
 
 ## WALとEvidenceの関係
 

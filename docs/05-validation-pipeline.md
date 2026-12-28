@@ -235,6 +235,8 @@ otherwise
 commit-request
 ```
 
+A Candidate with intent `branch` is not subject to stagnation detection, because branching is the response to stagnation.
+
 # 10. Configuration
 
 Configuration MAY define
