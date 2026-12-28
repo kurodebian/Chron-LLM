@@ -12,17 +12,18 @@
 
 **Depends on:**
 
+- Agent Causality Constitution v1.1 (docs/00-constitution.md)
 - Chron-LLM R2.0-A Graph Runtime Core Constitution
 - Chron-LLM R2.0-B World Runtime Constitution
 - Chron-LLM R2.0-C Observability Runtime Constitution
 
 # 0. Purpose
 
-This document defines the only constitutionally valid mechanism for changing the Canonical state of Chron-LLM.
+This document defines the only mechanism permitted in R2.0 for changing the Canonical state of Chron-LLM.
 
 Any state transition outside this Commit Kernel is unconstitutional.
 
-R2.0-D defines the deterministic Commit Kernel responsible for transforming validated Candidate Events into Canonical history.
+R2.0-D defines the deterministic Commit Kernel responsible for transforming accepted Candidates into Canonical history.
 
 The purpose of this Constitution is to guarantee:
 
@@ -334,6 +335,10 @@ WORLD_COMMITTED
 
 Internal states MUST NOT expose partial Canonical visibility.
 
+WAL_COMMITTED is the commit point. GRAPH_COMMITTED and WORLD_COMMITTED apply the already committed result.
+
+All integrity checks, including head-node reachability, MUST complete before WAL_COMMITTED.
+
 External behavior:
 
 ```
@@ -441,9 +446,13 @@ Status values:
 :fault
 ```
 
+`:rejected` means that an integrity check failed before WAL_COMMITTED. The Candidate is then a Rejected Candidate, and Canonical is unchanged.
+
+`:fault` means that Commit failed before WAL_COMMITTED. Canonical is unchanged. A failure after WAL_COMMITTED is resolved by rolling forward.
+
 # 13. Determinism Boundary
 
-Given identical constitutionally defined Commit inputs,
+Given identical constitutionally defined Commit inputs and identical WAL write results,
 
 the produced Commit Result MUST be identical.
 
@@ -550,7 +559,7 @@ After Freeze:
 
 # Final Statement
 
-Chron-LLM R2.0-D Commit Kernel defines the only constitutionally valid mechanism for changing the Canonical state of Chron-LLM.
+Chron-LLM R2.0-D Commit Kernel defines the only mechanism permitted in R2.0 for changing the Canonical state of Chron-LLM.
 
 It guarantees:
 

@@ -28,7 +28,7 @@ Only the Kernel may mutate
 
 The Kernel performs
 
-- no validation
+- no validation of Candidate content (integrity checks required by Commit are not Validation)
 - no policy interpretation
 - no external I/O, except writing WAL records as part of Commit
 - no Backend invocation
