@@ -71,8 +71,8 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 
 1. **Pre-check**: COMMITTED のトランザクションすべてについて、ペイロードを読み取れることを確認する。読み取れないものがあれば、WAL を変更せず、何も適用せずにエラーで停止する。次の場合も同様に停止する。
    - 同じ Tx-ID に、内容の異なる PREPARE がある。
-   - COMMIT または ABORT で解決済みの Tx-ID に、PREPARE または矛盾する解決レコードがある (ADR に定めがないため、本仕様で定める)。
-   - 壊れたデータの後ろに正常なレコードがある。書きかけの末尾ではなく、途中の破損とみなす (同上)。
+   - COMMIT または ABORT で解決済みの Tx-ID に、PREPARE または矛盾する解決レコードがある (ADR-009 として提案中。批准までは暫定)。
+   - 壊れたデータの後ろに正常なレコードがある。書きかけの末尾ではなく、途中の破損とみなす (ADR-010 として提案中。批准までは暫定)。
 2. **Tail Quarantine**: 最後の正常な完全レコード位置 (`valid-offset`) より後ろのデータは、`<WALファイル名>.quarantine` に追記・同期して保全する。保全が完了した場合に限り、WAL 本体を `valid-offset` に正規化する。
 3. **Transaction State Classification**:
    - **PREPARED のみ** (COMMIT も ABORT も無し) $\rightarrow$ **IN_DOUBT**。未確定のまま保全し、`ABORT` を追記せず、Canonical にも適用しない。明示的な COMMIT または ABORT によってのみ解決する。

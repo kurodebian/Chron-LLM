@@ -14,10 +14,12 @@ Invariants (STEP-24, 1-74.md:3936/4019-30/4055-56):
   I2 DUP_REJECT    : duplicate record_id -> WAL_RECORD_ID_DUPLICATE, frame rejected
   I3 CONFLICT-HALT : same txid + differing payload digest -> HALT (sticky, fail-closed)
   I4 REPLAY-IDEMPOTENT : repeated identical/committed frames never duplicate canonical effect
+  I5 RESOLUTION-FINAL  : COMMITTED after ABORTED, or ABORTED after COMMITTED, for the
+                         same txid -> HALT (sticky, fail-closed) [ADR-009, PROPOSED]
 
 State semantics:
   PREPARED  = IN_DOUBT   (isolated: never in canonical view or replay set)
-  COMMITTED = CANONICAL  (one effect per txid; first commit wins)
+  COMMITTED = CANONICAL  (one effect per txid; repeated commits have no further effect)
   ABORTED   = DROP       (frame dropped; txid digest tombstone kept for I3)
 
 Disciplines: MISSING_EVIDENCE != PASS (IN_DOUBT is not committed; no phantom effect).
@@ -133,7 +135,8 @@ class RecordDuplicateError(TriadViolation):
 
 
 class ConflictHaltError(TriadViolation):
-    """I3: TXID_PAYLOAD_CONFLICT — index enters sticky HALT; no further accepts."""
+    """I3: TXID_PAYLOAD_CONFLICT, or I5: TXID_RESOLUTION_CONFLICT —
+    index enters sticky HALT; no further accepts."""
 
 
 class FrameTypeViolation(TriadViolation):
@@ -142,7 +145,7 @@ class FrameTypeViolation(TriadViolation):
 
 # --------------------------------------------------------------------- index
 class WALTriadIndex:
-    """Append-only validator over WAL frames enforcing I1..I4 and state isolation.
+    """Append-only validator over WAL frames enforcing I1..I5 and state isolation.
 
     canonical_frames(): COMMITTED effects, exactly one envelope per txid
     in_doubt_frames():  PREPARED frames pending resolution (isolated)
@@ -169,7 +172,7 @@ class WALTriadIndex:
     ) -> Dict[str, Any]:
         """Validate + index one frame. Payload bytes are never modified."""
         if self.halted:
-            # fail-closed: after I3 nothing is accepted until external recovery.
+            # fail-closed: after I3/I5 nothing is accepted until external recovery.
             raise ConflictHaltError(f"HALT: {self._halt_reason}")
 
         snapshot = copy.deepcopy(payload)
@@ -191,6 +194,19 @@ class WALTriadIndex:
             self._halt_reason = (
                 f"TXID_PAYLOAD_CONFLICT txid={txid} "
                 f"known={known[:16]}.. new={env['content_hash'][:16]}.."
+            )
+            raise ConflictHaltError(self._halt_reason)
+
+        # I5: a contradictory terminal frame -> HALT (sticky). The frame is not
+        # registered, so neither outcome is chosen on its behalf.
+        contradicts = (
+            frame_type == "COMMITTED"
+            and any(e["txid"] == txid for e in self._aborted.values())
+        ) or (frame_type == "ABORTED" and txid in self._committed)
+        if contradicts:
+            self.halted = True
+            self._halt_reason = (
+                f"TXID_RESOLUTION_CONFLICT txid={txid} new={frame_type}"
             )
             raise ConflictHaltError(self._halt_reason)
 
