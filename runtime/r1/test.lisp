@@ -47,4 +47,16 @@
         (assert (= (+ n 2) (length (canonical-history (current)))))
         (assert (eq :branch (getf (event-metadata (last-event (current))) :intent)))
         (assert (eql before (version)))))
+    ;; Branching works on an empty history, repeatedly, and out of stagnation;
+    ;; Runtime candidates are still accepted afterwards.
+    (flet ((branched-p (state)
+             (eq :proceed (runtime-command-kind (nth-value 1 (branch-worldline state))))))
+      (assert (branched-p (make-kernel-state :canonical (make-canonical))))
+      (assert (branched-p (make-kernel-state
+                           :canonical (make-canonical
+                                       :history (list (make-event 1 :assistant "same")
+                                                      (make-event 2 :assistant "same"))))))
+      (dotimes (i 3) (assert (branched-p (runtime-state runtime))))
+      (dotimes (i 5)
+        (assert (eq :accept (nth-value 2 (runtime-submit runtime :user (format nil "after ~D" i)))))))
     t))

@@ -104,7 +104,9 @@
          (result nil))
     (when (and assistant (string= payload (car (last assistant))))
       (push (observation :echo 1.0 threshold :retry) result))
-    (when (and (= (length last-two) 2) (apply #'string= last-two))
+    ;; A branch is the remedy for stagnation, so stagnation must not block it.
+    (when (and (not (eq (candidate-intent candidate) :branch))
+               (= (length last-two) 2) (apply #'string= last-two))
       (push (observation :stagnation 1.0 threshold :retry-penalty) result))
     (when (getf (candidate-metadata candidate) :discontinuity)
       (push (observation :discontinuity 1.0 threshold :abort) result))
@@ -202,13 +204,15 @@
   (let ((derived (replay canonical)))
     (list :derived derived :memory-ref (plist-copy (canonical-memory-ref canonical))
           :prefill (build-prompt derived (canonical-memory-ref canonical) (canonical-config canonical)))))
+(defparameter +branch-candidate-id-base+ (expt 2 62)
+  "Branch candidates use ids above this base, so they never collide with Runtime ids.")
 (defun branch-worldline (state &optional new-causal-id)
   "Branch metadata becomes authoritative only through the normal Commit path."
 (let* ((canonical (kernel-state-canonical state))
          (new-causal-id (or new-causal-id
-                            (1+ (loop for event in (canonical-history canonical)
+                            (1+ (loop for event in (cons (make-event 0 :system "") (canonical-history canonical))
                                       maximize (or (getf (event-metadata event) :causal-id) 0)))))
-         (candidate (make-candidate (- (next-event-id canonical)) :system :branch :branch "worldline branch"
+         (candidate (make-candidate (+ +branch-candidate-id-base+ (next-event-id canonical)) :system :branch :branch "worldline branch"
                                     nil (list :causal-id new-causal-id))))
     (setf (kernel-state-working state) candidate)
     (kernel-transition (policy-router (validate candidate canonical) (canonical-config canonical)) state)))
