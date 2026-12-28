@@ -264,3 +264,11 @@ Ownership specifies the component responsible for creating or mutating the corre
 Producer / Consumer relationships describe the architectural flow of conceptual objects.
 
 Operational semantics are defined by the corresponding specifications.
+
+# Canonical Component Names
+
+History is another name for Evidence.
+
+MemoryRef is another name for MemoryReference.
+
+CanonicalMemory is a component of Canonical.

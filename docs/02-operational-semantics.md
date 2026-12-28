@@ -40,7 +40,7 @@ Canonical'
 
 ## Preconditions
 
-- The originating Candidate has passed Validation.
+- The originating Candidate has passed Validation and has been accepted.
 - PolicyRouter has produced a `commit-request`.
 
 ## Postconditions

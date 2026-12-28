@@ -11,7 +11,7 @@ Define deterministic runtime scheduling.
 
 ## IngressQueue
 
-Receives external Events.
+Receives external inputs.
 
 ## ReadyQueue
 

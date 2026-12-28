@@ -85,6 +85,6 @@ Chron-LLM の 2PC (Two-Phase Commit) トランザクション永続化および�
 ## WALとEvidenceの関係
 
 WAL は Evidence の永続化に使う記録媒体である。
-COMMIT レコードの永続化をもって Commit の確定点とする。
+COMMIT レコードの永続化をもって Commit の確定点とする。この時点で、Event の記録と次の Canonical 状態の確立が同時に成立する。
 Evidence に含まれるのは COMMIT された内容のみであり、その他のレコードは管理用である。
-リカバリは確定済みの状態を復元するだけで、新しい Commit を行わない。
+リカバリは確定済みの状態を復元するだけで、新しい Commit を行わない。ROLLFORWARD は、確定済みの状態をメモリ上に反映する処理である。

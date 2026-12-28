@@ -130,7 +130,7 @@ Mutation
 ```
 Canonical.History++
 
-if Event.intent ∈ {
+if Candidate.intent ∈ {
 
     memory-write
 

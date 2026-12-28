@@ -34,9 +34,13 @@ def main():
     p.add_argument("--model", default="qwen4-35b-a3b-ud-iq4_xs")
     p.add_argument("--max-tokens", type=int, default=8192)
     p.add_argument("--timeout", type=int, default=1800)
+    p.add_argument("--notes", type=Path, help="裁定済みの解釈を書いたファイル")
     a = p.parse_args()
 
     base = a.constitution.read_text(encoding="utf-8-sig")
+    notes = a.notes.read_text(encoding="utf-8-sig") if a.notes else ""
+    if notes:
+        cc.PROMPT += "\n「裁定済みの解釈」の条件に当てはまる記述は指摘しないこと。条件から外れる場合は指摘すること。"
     out = Path("result-comply") / re.sub(r"[^\w.-]", "_", a.model)
     (out / "cache").mkdir(parents=True, exist_ok=True)
     md = ["# 憲章との照合(LLMの推定。要確認)"]
@@ -45,6 +49,8 @@ def main():
             continue
         text = doc.read_text(encoding="utf-8-sig")
         user = f"=== 憲章 ===\n{base}\n=== 対象文書: {doc.name} ===\n{text}"
+        if notes:
+            user = f"=== 裁定済みの解釈 ===\n{notes}\n{user}"
         cache = out / "cache" / (hashlib.sha256((cc.PROMPT + user).encode()).hexdigest() + ".json")
         found = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else None
         error = ""
